@@ -1,0 +1,25 @@
+{
+  "typical_logit_gap_between_classes": 17.375,
+  "real_with_extra_pass": {
+    "mean_logit_change": 0.221,
+    "median_logit_change": 0.188,
+    "verdicts_changed": 0.0096
+  },
+  "generated_with_extra_pass": {
+    "mean_logit_change": -0.001,
+    "median_logit_change": 0.0,
+    "verdicts_changed": 0.0072
+  },
+  "generated_without_matching_pass": {
+    "mean_logit_change": 0.306,
+    "median_logit_change": 0.188,
+    "verdicts_changed": 0.0064
+  },
+  "roc_auc": {
+    "prepared": 0.9946,
+    "extra_pass_on_both": 0.9945,
+    "extra_pass_on_real_only": 0.9943,
+    "extra_pass_on_generated_only": 0.9948,
+    "generated_as_original_png": 0.9953
+  }
+}

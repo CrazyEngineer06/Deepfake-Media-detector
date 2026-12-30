@@ -20,7 +20,7 @@ from detectors.image.preprocessing import (
 
 
 def load_rows(root: Path, split: str) -> list[dict]:
-    columns = ["path", "label", "generator", "split"]
+    columns = ["path", "original_path", "label", "generator", "split"]
     rows = pq.read_table(root / "manifest.parquet", columns=columns).to_pylist()
     return [r for r in rows if r["split"] == split]
 
