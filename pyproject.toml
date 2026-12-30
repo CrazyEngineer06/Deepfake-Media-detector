@@ -12,6 +12,7 @@ dependencies = [
     "pyarrow>=27.0.0",
     "pydantic-settings",
     "python-multipart",
+    "pyyaml>=6.0.5",
     "scikit-learn>=1.10.0",
     "scipy>=1.18.1",
     "timm",
@@ -47,6 +48,7 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "S"]
+ignore = ["S603"]  # we only run fixed commands, passed as lists
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S101", "S106"]

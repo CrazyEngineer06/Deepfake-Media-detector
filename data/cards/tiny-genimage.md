@@ -9,6 +9,7 @@
 ## Known biases and limits
 
 - Real images are JPEGs of varied sizes; generated images are mostly fixed-size PNGs. Detectors can learn this instead of generation artifacts (<https://arxiv.org/abs/2403.17608>). See playbook step 2.2.
+- The real images are from ImageNet, on which our starting weights were also trained. The model may partly recognise them, which could flatter results here. External test sets are needed to check this.
 - BigGAN images are 128 px, smaller than the 224 px model input, so they are always enlarged.
 - We drop 3 duplicates and 1,392 real images that are greyscale or under 224 px, because no seen generator has such images.
 - The generators are old. Results say nothing about current ones.

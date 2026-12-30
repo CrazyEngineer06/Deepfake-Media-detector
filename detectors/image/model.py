@@ -1,0 +1,25 @@
+"""Image classifier: a pretrained backbone with one output logit."""
+
+import timm
+import torch
+from torch import nn
+
+
+class ImageClassifier(nn.Module):
+    """Takes uint8 images and applies the normalisation its backbone expects."""
+
+    def __init__(self, architecture: str, pretrained: bool) -> None:
+        super().__init__()
+        self.backbone = timm.create_model(architecture, pretrained=pretrained, num_classes=1)
+        config = timm.data.resolve_model_data_config(self.backbone)
+        self.register_buffer("mean", torch.tensor(config["mean"]).view(1, 3, 1, 1) * 255)
+        self.register_buffer("std", torch.tensor(config["std"]).view(1, 3, 1, 1) * 255)
+
+    def forward(self, images: torch.Tensor) -> torch.Tensor:
+        return self.backbone((images.float() - self.mean) / self.std).squeeze(1)
+
+    def freeze_backbone(self, frozen: bool) -> None:
+        for parameter in self.backbone.parameters():
+            parameter.requires_grad = not frozen
+        for parameter in self.backbone.get_classifier().parameters():
+            parameter.requires_grad = True

@@ -1,6 +1,6 @@
 # Project Playbook: Multimodal Deepfake Detection & Digital Forensics Engine
 
-Status: **Phase 1 complete. Phase 2 in progress: data prepared, shortcut check under review.** Facts checked 30 December 2026.
+Status: **Phase 1 complete. Phase 2 in progress: data prepared, image models in training.** Facts checked 30 December 2026.
 
 How to use this: read Part 1 and make the decisions in it. Then work through the phases in Part 4 in order. Each phase ends in a gate, and you don't start the next phase until the gate passes.
 
@@ -63,7 +63,7 @@ Calibrating on a 50/50 dataset means "0.87" is only correct where half the input
 | D2 | Commercial use? | **Settled: non-commercial** (resume project). Most of the useful datasets require it |
 | D3 | Face-swap datasets | **Settled: not used.** FaceForensics++ and DeepSpeak ask for a supervisor, which this project does not have. Never enter false details. We make our own training fakes instead (Phase 4). If a professor agrees to supervise, request access then |
 | D4 | First image baseline | ViT-Small/16 at 224 px, compared with EfficientNet-B0 (step 2.3) |
-| D5 | Large training runs | Start locally; use Kaggle or Colab only if measured epoch time is unacceptable |
+| D5 | Large training runs | **Settled for Phase 2: local**, measured at 2 to 4 minutes per epoch. Later phases: start locally; use Kaggle or Colab only if measured epoch time is unacceptable |
 
 ---
 
@@ -239,7 +239,8 @@ Step 1 is dataset preparation only. Step 2 is the shared preprocessing that infe
 *Proof 1, metadata:* before training the detector, train a logistic regression on **metadata only** (width, height, file size, JPEG quality).
 
 - Before normalisation, a high ROC-AUC confirms the shortcut exists.
-- After normalisation, ROC-AUC should be close to 0.5. If it isn't, fix the data before training anything.
+- After normalisation, ROC-AUC **without file size** should be close to 0.5. If it isn't, fix the data before training anything.
+- File size at fixed dimensions and matched quality mostly reflects how much detail a picture contains, so it cannot be removed without compressing the classes differently. Its score is instead a **baseline the detector must clearly beat**.
 
 *Measured on validation data:* 1.000 before, 0.634 after (95% interval 0.612 to 0.656). Without file size it is 0.506 (0.483 to 0.530). See `experiments/tiny_genimage/metadata_shortcut.json`.
 
@@ -290,7 +291,8 @@ Before the full run, confirm the model can overfit 64 images. If it can't, there
 
 **Gate**
 
-- [ ] Metadata-only baseline is near chance after normalisation
+- [x] Metadata-only baseline without file size is near chance after normalisation (0.506)
+- [ ] Detector clearly beats the baseline that includes file size (0.634)
 - [ ] Extra-JPEG-pass test shows the model does not rely on compression history
 - [ ] Both architectures evaluated on seen and unseen generators, with confidence intervals
 - [ ] Calibration measured before and after
@@ -455,7 +457,7 @@ If no face is found, return `inconclusive` with the reason rather than a confide
 
 **Phase 2: Image**
 - [x] Manifest, deduplication, generator-based splits
-- [ ] Compression matching, normalisation and metadata check
+- [x] Compression matching, normalisation and metadata check
 - [ ] Train ViT-Small and EfficientNet-B0
 - [ ] Extra-JPEG-pass test
 - [ ] Calibration, evaluation, robustness

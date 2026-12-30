@@ -20,10 +20,15 @@ from sklearn.preprocessing import StandardScaler
 
 from common.config import REPO_ROOT, get_settings
 from data.hashing import jpeg_quality
-from detectors.image.preprocessing import crop_at, ensure_min_side, jpeg_bytes, to_rgb
+from detectors.image.preprocessing import (
+    TRAIN_QUALITY,
+    crop_at,
+    ensure_min_side,
+    jpeg_bytes,
+    to_rgb,
+)
 
 FEATURES = ["width", "height", "file_size", "jpeg_quality"]
-QUALITY_RANGE = (60, 95)
 
 
 def processed_features(path: Path, x: float, y: float, quality: int) -> list[int]:
@@ -71,7 +76,7 @@ def main() -> None:
 
     rng = np.random.default_rng(0)
     x, y = rng.random((2, len(rows))).tolist()
-    qualities = rng.integers(QUALITY_RANGE[0], QUALITY_RANGE[1] + 1, len(rows)).tolist()
+    qualities = rng.integers(TRAIN_QUALITY[0], TRAIN_QUALITY[1] + 1, len(rows)).tolist()
     paths = [root / r["path"] for r in rows]
     with ProcessPoolExecutor(4) as pool:
         after = list(pool.map(processed_features, paths, x, y, qualities, chunksize=100))
