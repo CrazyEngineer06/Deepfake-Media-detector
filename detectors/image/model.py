@@ -1,7 +1,11 @@
 """Image classifier: a pretrained backbone with one output logit."""
 
+import json
+from pathlib import Path
+
 import timm
 import torch
+from safetensors.torch import load_file
 from torch import nn
 
 
@@ -28,3 +32,11 @@ class ImageClassifier(nn.Module):
             parameter.requires_grad = not frozen
         for parameter in self.backbone.get_classifier().parameters():
             parameter.requires_grad = True
+
+
+def load_model(folder: Path, device: torch.device) -> ImageClassifier:
+    """Load a trained checkpoint folder, ready for prediction."""
+    config = json.loads((folder / "config.json").read_text(encoding="utf-8"))
+    model = ImageClassifier(config["architecture"], pretrained=False)
+    model.load_state_dict(load_file(folder / "model.safetensors"))
+    return model.to(device).eval()

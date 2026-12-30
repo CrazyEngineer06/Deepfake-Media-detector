@@ -1,0 +1,53 @@
+{
+  "authentic_below": -2.5783,
+  "manipulated_above": 0.8751,
+  "test_seen": {
+    "ADM": {
+      "likely_authentic": 0.02,
+      "inconclusive": 0.072,
+      "likely_manipulated": 0.908
+    },
+    "GLIDE": {
+      "likely_authentic": 0.004,
+      "inconclusive": 0.012,
+      "likely_manipulated": 0.984
+    },
+    "Real": {
+      "likely_authentic": 0.9574,
+      "inconclusive": 0.0348,
+      "likely_manipulated": 0.0078
+    },
+    "SD15": {
+      "likely_authentic": 0.0,
+      "inconclusive": 0.012,
+      "likely_manipulated": 0.988
+    },
+    "VQDM": {
+      "likely_authentic": 0.008,
+      "inconclusive": 0.028,
+      "likely_manipulated": 0.964
+    },
+    "Wukong": {
+      "likely_authentic": 0.0,
+      "inconclusive": 0.032,
+      "likely_manipulated": 0.968
+    }
+  },
+  "test_unseen": {
+    "BigGAN": {
+      "likely_authentic": 0.01,
+      "inconclusive": 0.0628,
+      "likely_manipulated": 0.9272
+    },
+    "Midjourney": {
+      "likely_authentic": 0.1048,
+      "inconclusive": 0.378,
+      "likely_manipulated": 0.5172
+    },
+    "Real": {
+      "likely_authentic": 0.9461,
+      "inconclusive": 0.0443,
+      "likely_manipulated": 0.0096
+    }
+  }
+}

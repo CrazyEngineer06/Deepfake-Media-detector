@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Multimodal deepfake detection and digital forensics engine (non-commercial)"
 requires-python = "==3.12.*"
 dependencies = [
+    "alembic>=1.20.1",
     "fastapi",
     "huggingface-hub>=2.8.0",
     "numpy",
@@ -15,6 +16,7 @@ dependencies = [
     "pyyaml>=6.0.5",
     "scikit-learn>=1.10.0",
     "scipy>=1.18.1",
+    "sqlalchemy>=2.1.10",
     "timm",
     "torch==2.14.1",
     "torchvision==0.29.1",

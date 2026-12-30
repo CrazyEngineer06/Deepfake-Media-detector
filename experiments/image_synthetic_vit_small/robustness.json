@@ -1,0 +1,122 @@
+{
+  "undamaged": {
+    "images": 2400,
+    "roc_auc": 0.9983,
+    "recall": 0.9624,
+    "false_positive_rate": 0.0078,
+    "with_quality_rules": {
+      "recall": 0.9424,
+      "false_positive_rate": 0.0078,
+      "real_not_judged": 0.0026,
+      "generated_not_judged": 0.02
+    }
+  },
+  "jpeg_90": {
+    "images": 2400,
+    "roc_auc": 0.9955,
+    "recall": 0.9056,
+    "false_positive_rate": 0.0078,
+    "with_quality_rules": {
+      "recall": 0.8904,
+      "false_positive_rate": 0.0078,
+      "real_not_judged": 0.0026,
+      "generated_not_judged": 0.0168
+    }
+  },
+  "jpeg_70": {
+    "images": 2400,
+    "roc_auc": 0.9977,
+    "recall": 0.9536,
+    "false_positive_rate": 0.007,
+    "with_quality_rules": {
+      "recall": 0.9344,
+      "false_positive_rate": 0.007,
+      "real_not_judged": 0.0026,
+      "generated_not_judged": 0.0192
+    }
+  },
+  "jpeg_50": {
+    "images": 2400,
+    "roc_auc": 0.997,
+    "recall": 0.92,
+    "false_positive_rate": 0.0078,
+    "with_quality_rules": {
+      "recall": 0.9056,
+      "false_positive_rate": 0.0078,
+      "real_not_judged": 0.0035,
+      "generated_not_judged": 0.016
+    }
+  },
+  "jpeg_30": {
+    "images": 2400,
+    "roc_auc": 0.9923,
+    "recall": 0.8784,
+    "false_positive_rate": 0.0078,
+    "with_quality_rules": {
+      "recall": 0.8704,
+      "false_positive_rate": 0.0078,
+      "real_not_judged": 0.0035,
+      "generated_not_judged": 0.0096
+    }
+  },
+  "resize_0.75": {
+    "images": 2400,
+    "roc_auc": 0.9957,
+    "recall": 0.88,
+    "false_positive_rate": 0.0078,
+    "with_quality_rules": {
+      "recall": 0.3304,
+      "false_positive_rate": 0.0043,
+      "real_not_judged": 0.0548,
+      "generated_not_judged": 0.6
+    }
+  },
+  "resize_0.5": {
+    "images": 2400,
+    "roc_auc": 0.9478,
+    "recall": 0.8264,
+    "false_positive_rate": 0.0739,
+    "with_quality_rules": {
+      "recall": 0.2408,
+      "false_positive_rate": 0.0043,
+      "real_not_judged": 0.8696,
+      "generated_not_judged": 0.6
+    }
+  },
+  "crop_0.75": {
+    "images": 2400,
+    "roc_auc": 0.9955,
+    "recall": 0.9328,
+    "false_positive_rate": 0.0104,
+    "with_quality_rules": {
+      "recall": 0.3928,
+      "false_positive_rate": 0.0052,
+      "real_not_judged": 0.0583,
+      "generated_not_judged": 0.6008
+    }
+  },
+  "blur_1.0": {
+    "images": 2400,
+    "roc_auc": 0.9888,
+    "recall": 0.9696,
+    "false_positive_rate": 0.0678,
+    "with_quality_rules": {
+      "recall": 0.7632,
+      "false_positive_rate": 0.0591,
+      "real_not_judged": 0.0643,
+      "generated_not_judged": 0.2088
+    }
+  },
+  "blur_2.0": {
+    "images": 2400,
+    "roc_auc": 0.9424,
+    "recall": 0.996,
+    "false_positive_rate": 0.7583,
+    "with_quality_rules": {
+      "recall": 0.0312,
+      "false_positive_rate": 0.007,
+      "real_not_judged": 0.9817,
+      "generated_not_judged": 0.968
+    }
+  }
+}

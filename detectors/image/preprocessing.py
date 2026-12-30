@@ -8,6 +8,7 @@ from PIL import Image, ImageOps
 CROP_SIZE = 224
 TRAIN_QUALITY = (60, 95)  # inclusive range for the shared JPEG pass
 EVAL_QUALITY = 85
+CROPS = [(0.5, 0.5), (0.0, 0.0), (1.0, 0.0), (0.0, 1.0), (1.0, 1.0)]  # centre and corners
 
 
 def to_rgb(image: Image.Image) -> Image.Image:
@@ -41,3 +42,9 @@ def crop_at(image: Image.Image, x: float, y: float, size: int = CROP_SIZE) -> Im
 def finalise(crop: Image.Image, quality: int) -> np.ndarray:
     """Last shared step: one JPEG pass, returned as height x width x 3 bytes."""
     return np.asarray(Image.open(io.BytesIO(jpeg_bytes(crop, quality))))
+
+
+def five_crops(image: Image.Image) -> np.ndarray:
+    """The views scored for one image: 5 x height x width x 3 bytes."""
+    image = ensure_min_side(to_rgb(image))
+    return np.stack([finalise(crop_at(image, x, y), EVAL_QUALITY) for x, y in CROPS])

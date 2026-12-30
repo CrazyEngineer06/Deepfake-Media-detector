@@ -8,10 +8,15 @@ from common.config import Settings
 LIMIT = 1000
 
 
+class StubDetector:
+    name, version = "stub", "v0"
+
+
 @pytest.fixture
 def client(monkeypatch):
     monkeypatch.setattr(main, "database_is_available", lambda _: True)
-    app = main.create_app(Settings(_env_file=None, device="cpu", max_request_bytes=LIMIT))
+    settings = Settings(_env_file=None, device="cpu", max_request_bytes=LIMIT)
+    app = main.create_app(settings, image_detector=StubDetector())
 
     @app.post("/echo-size")
     async def echo_size(request: Request) -> int:
@@ -42,7 +47,7 @@ def test_health_reports_device_and_database(client):
         "status": "ok",
         "database": "ok",
         "device": {"type": "cpu", "name": "CPU"},
-        "models": {},
+        "models": {"stub": "v0"},
     }
 
 

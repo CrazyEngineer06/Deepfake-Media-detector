@@ -1,6 +1,6 @@
 # Project Playbook: Multimodal Deepfake Detection & Digital Forensics Engine
 
-Status: **Phase 1 complete. Phase 2 in progress: image models trained and tested; robustness, explanations and API remain.** Facts checked 30 December 2026.
+Status: **Phase 1 complete. Phase 2 complete. Phase 3 not started.** Facts checked 30 December 2026.
 
 How to use this: read Part 1 and make the decisions in it. Then work through the phases in Part 4 in order. Each phase ends in a gate, and you don't start the next phase until the gate passes.
 
@@ -296,8 +296,8 @@ Before the full run, confirm the model can overfit 64 images. If it can't, there
 - [x] Extra-JPEG-pass test shows the model does not rely on compression history
 - [x] Both architectures evaluated on seen and unseen generators, with confidence intervals
 - [x] Calibration measured before and after
-- [ ] API result for a file matches the offline evaluation result
-- [ ] Results and weaknesses written in the README, including poor ones
+- [x] API result for a file matches the offline evaluation result
+- [x] Results and weaknesses written in the README, including poor ones
 
 **Results, 30 December 2026.** ViT-Small was chosen on validation data (ROC-AUC 0.995 against 0.976). The threshold gives 1% false positives on validation images. Full metrics with confidence intervals are in `experiments/image_synthetic_*/evaluation.json`.
 
@@ -309,10 +309,12 @@ Before the full run, confirm the model can overfit 64 images. If it can't, there
 | BigGAN against equally small real images | 0.914 | 92.7% | **31.6%** | 0.767 |
 
 - About half of Midjourney images are missed at this threshold.
-- Real images shrunk to 128 px and enlarged again are wrongly flagged 31.6% of the time. Until this is fixed, the API must return `inconclusive` for images with a side under 224 px. The normal BigGAN result is partly due to this effect.
+- Real images shrunk to 128 px and enlarged again are wrongly flagged 31.6% of the time, so the API returns `inconclusive` for images with a side under 224 px.
+- Strongly blurred real images were wrongly flagged 75.8% of the time. A sharpness rule set on validation data lowers this to 0.7% by returning `inconclusive`. Mild blur remains a weakness (5.9%).
+- The heatmap passes the deletion test: hiding the hottest fifth of patches weakens the verdict 1.9 times as much as hiding a random fifth, and matters more in 68% of images. The normal BigGAN result is partly due to this effect.
 - Calibration changed little (temperature 0.995), and probabilities are poorly calibrated on Midjourney (calibration error 0.12).
 
-**Next improvement:** add CommunityForensics-Small shards. Many generators usually matter more than many images from a few.
+**Next improvement:** add CommunityForensics-Small shards and stronger blur augmentation. Many generators usually matter more than many images from a few.
 
 **Protect the unseen test first.** With 4,803 generators, these shards may include the held-out ones. Before training:
 
@@ -474,9 +476,9 @@ If no face is found, return `inconclusive` with the reason rather than a confide
 - [x] Train ViT-Small and EfficientNet-B0
 - [x] Extra-JPEG-pass test
 - [x] Calibration and evaluation
-- [ ] Robustness
-- [ ] Grad-CAM and deletion test
-- [ ] Image API
+- [x] Robustness
+- [x] Grad-CAM and deletion test
+- [x] Image API
 - [ ] Generator exclusion list, before adding CommunityForensics shards
 
 **Phase 3: Text**

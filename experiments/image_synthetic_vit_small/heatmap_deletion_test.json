@@ -1,0 +1,6 @@
+{
+  "images": 640,
+  "mean_support_lost_hottest": 1.603,
+  "mean_support_lost_random": 0.85,
+  "share_where_hottest_matters_more": 0.68
+}

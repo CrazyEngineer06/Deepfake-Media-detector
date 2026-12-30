@@ -1,17 +1,22 @@
-"""FastAPI application. Run with: uv run uvicorn backend.main:app"""
+"""FastAPI application. Run with: uv run uvicorn --factory backend.main:create_app"""
 
+import logging
 from typing import Literal
 
 from fastapi import APIRouter, FastAPI, Request
 from pydantic import BaseModel
+from sqlalchemy import Engine
 
-from backend.database import database_is_available
+from backend import analyses
+from backend.database import database_is_available, make_engine
 from backend.errors import install_error_handlers
-from backend.limits import RequestSizeLimitMiddleware
+from backend.limits import RateLimiter, RequestSizeLimitMiddleware
 from common.config import Settings, get_settings
 from common.device import describe_device, select_device
 from common.logging import configure_logging
+from detectors.base import ImageDetector
 
+logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/v1")
 
 
@@ -31,28 +36,44 @@ class Health(BaseModel):
 @router.get("/health")
 def health(request: Request) -> Health:
     state = request.app.state
-    database_ok = database_is_available(state.settings)
+    database_ok = database_is_available(state.engine)
+    detector = state.image_detector
     return Health(
-        status="ok" if database_ok else "degraded",
+        status="ok" if database_ok and detector else "degraded",
         database="ok" if database_ok else "unavailable",
         device=DeviceInfo(type=state.device.type, name=describe_device(state.device)),
-        models=state.models,
+        models={detector.name: detector.version} if detector else {},
     )
 
 
-def create_app(settings: Settings | None = None) -> FastAPI:
+def load_image_detector(settings: Settings, device) -> ImageDetector | None:
+    folder = settings.model_dir / settings.image_model
+    if not (folder / "model.safetensors").exists():
+        logger.warning("No image model in %s; image detection is off", folder)
+        return None
+    from detectors.image.inference import SyntheticImageDetector
+
+    return SyntheticImageDetector(folder, device)
+
+
+def create_app(
+    settings: Settings | None = None,
+    image_detector: ImageDetector | None = None,
+    engine: Engine | None = None,
+) -> FastAPI:
+    """Build the application. Tests pass their own detector and engine."""
     settings = settings or get_settings()
     configure_logging(settings.log_level)
 
-    app = FastAPI(title="Deepfake Detection & Digital Forensics Engine", version="0.1.0")
+    app = FastAPI(title="Deepfake Detection & Digital Forensics Engine", version="0.2.0")
     app.state.settings = settings
     app.state.device = select_device(settings.device)
-    app.state.models = {}  # name -> version, filled as detectors are added
+    app.state.engine = engine or make_engine(settings.database_url)
+    app.state.image_detector = image_detector or load_image_detector(settings, app.state.device)
+    app.state.rate_limiter = RateLimiter(settings.detections_per_minute)
 
     app.add_middleware(RequestSizeLimitMiddleware, max_bytes=settings.max_request_bytes)
     install_error_handlers(app)
     app.include_router(router)
+    app.include_router(analyses.router)
     return app
-
-
-app = create_app()

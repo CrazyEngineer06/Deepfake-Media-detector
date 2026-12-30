@@ -12,14 +12,13 @@ import json
 import numpy as np
 import torch
 from PIL import Image
-from safetensors.torch import load_file
 from sklearn.metrics import roc_auc_score
 from torch.utils.data import DataLoader, Dataset
 
 from common.config import REPO_ROOT, get_settings
 from common.device import select_device
 from detectors.image.dataset import load_rows
-from detectors.image.model import ImageClassifier
+from detectors.image.model import load_model
 from detectors.image.preprocessing import (
     EVAL_QUALITY,
     crop_at,
@@ -61,10 +60,7 @@ def main() -> None:
     device = select_device(settings.device)
     root = settings.data_dir / "tiny-genimage"
     folder = settings.model_dir / args.name
-    config = json.loads((folder / "config.json").read_text(encoding="utf-8"))
-    model = ImageClassifier(config["architecture"], pretrained=False)
-    model.load_state_dict(load_file(folder / "model.safetensors"))
-    model.to(device)
+    model = load_model(folder, device)
 
     rows = load_rows(root, "validation")
     fake = np.array([r["label"] for r in rows]) == 1

@@ -8,39 +8,23 @@ calibration split, and the threshold set for a 1% false positive rate on validat
 
 import argparse
 import io
-import json
 from pathlib import Path
 
 import numpy as np
 import torch
 from PIL import Image
-from safetensors.torch import load_file
 from torch.utils.data import DataLoader, Dataset
 
 from common.config import REPO_ROOT, get_settings
 from common.device import select_device
 from detectors.image.dataset import load_rows
-from detectors.image.model import ImageClassifier
-from detectors.image.preprocessing import (
-    EVAL_QUALITY,
-    crop_at,
-    ensure_min_side,
-    finalise,
-    jpeg_bytes,
-    to_rgb,
-)
+from detectors.image.model import ImageClassifier, load_model
+from detectors.image.preprocessing import CROPS, five_crops, jpeg_bytes, to_rgb
 from detectors.image.train import autocast, write_json
 from evaluation.metrics import all_metrics, fit_temperature, threshold_at_fpr, with_confidence
 
-CROPS = [(0.5, 0.5), (0.0, 0.0), (1.0, 0.0), (0.0, 1.0), (1.0, 1.0)]
 TARGET_FPR = 0.01
 BIGGAN_SIZE = 128
-
-
-def five_crops(image: Image.Image) -> torch.Tensor:
-    image = ensure_min_side(to_rgb(image))
-    crops = np.stack([finalise(crop_at(image, x, y), EVAL_QUALITY) for x, y in CROPS])
-    return torch.from_numpy(crops).permute(0, 3, 1, 2)
 
 
 class FiveCropDataset(Dataset):
@@ -50,7 +34,7 @@ class FiveCropDataset(Dataset):
     def __len__(self) -> int:
         return len(self.rows)
 
-    def __getitem__(self, index: int) -> torch.Tensor:
+    def load(self, index: int) -> Image.Image:
         with Image.open(self.root / self.rows[index]["path"]) as file:
             image = to_rgb(file)
         if self.shrink:  # give real images the size and enlargement that BigGAN images have
@@ -58,7 +42,10 @@ class FiveCropDataset(Dataset):
             size = tuple(max(BIGGAN_SIZE, round(side * scale)) for side in image.size)
             image = image.resize(size, Image.Resampling.LANCZOS)
             image = Image.open(io.BytesIO(jpeg_bytes(image, 96)))
-        return five_crops(image)
+        return image
+
+    def __getitem__(self, index: int) -> torch.Tensor:
+        return torch.from_numpy(five_crops(self.load(index))).permute(0, 3, 1, 2)
 
 
 @torch.inference_mode()
@@ -80,10 +67,7 @@ def main() -> None:
     device = select_device(settings.device)
     root = settings.data_dir / "tiny-genimage"
     folder = settings.model_dir / args.name
-    config = json.loads((folder / "config.json").read_text(encoding="utf-8"))
-    model = ImageClassifier(config["architecture"], pretrained=False)
-    model.load_state_dict(load_file(folder / "model.safetensors"))
-    model.to(device)
+    model = load_model(folder, device)
 
     splits = ["validation", "calibration", "test_seen", "test_unseen"]
     rows = {split: load_rows(root, split) for split in splits}
