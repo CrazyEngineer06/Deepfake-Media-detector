@@ -1,0 +1,24 @@
+# Environments and secrets
+.venv/
+.env
+
+# Caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Model weights and datasets live outside the repository; never commit them
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.parquet
+
+# Frontend
+node_modules/
+dist/
+
+# Editors
+.vscode/
+.idea/

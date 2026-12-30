@@ -1,0 +1,47 @@
+[project]
+name = "deepfake-detector-engine"
+version = "0.1.0"
+description = "Multimodal deepfake detection and digital forensics engine (non-commercial)"
+requires-python = "==3.12.*"
+dependencies = [
+    "fastapi",
+    "numpy",
+    "psycopg[binary]",
+    "pydantic-settings",
+    "python-multipart",
+    "timm",
+    "torch==2.14.1",
+    "torchvision==0.29.1",
+    "uvicorn",
+]
+
+[dependency-groups]
+dev = ["httpx", "pytest", "ruff"]
+
+[tool.uv]
+package = false
+# Windows can refuse hardlinks from the uv cache, so copy files instead
+link-mode = "copy"
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+torchvision = { index = "pytorch-cu126" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S106"]

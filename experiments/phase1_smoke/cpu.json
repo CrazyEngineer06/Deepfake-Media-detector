@@ -1,0 +1,13 @@
+{
+  "model": "vit_small_patch16_224",
+  "torch": "2.14.1+cu126",
+  "device": "cpu",
+  "device_name": "CPU",
+  "precision": "float32",
+  "batch_size": 16,
+  "steps": 3,
+  "first_step_seconds": 2.729,
+  "last_step_seconds": 2.368,
+  "peak_vram_allocated_mib": null,
+  "peak_vram_reserved_mib": null
+}
