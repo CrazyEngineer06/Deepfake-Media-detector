@@ -1,0 +1,51 @@
+{
+  "features": [
+    "width",
+    "height",
+    "file_size",
+    "jpeg_quality"
+  ],
+  "validation_images": 2400,
+  "before": {
+    "roc_auc": 1.0,
+    "ci95": [
+      1.0,
+      1.0
+    ],
+    "by_generator": {
+      "ADM": 1.0,
+      "GLIDE": 1.0,
+      "SD15": 1.0,
+      "VQDM": 1.0,
+      "Wukong": 1.0
+    }
+  },
+  "after": {
+    "roc_auc": 0.634,
+    "ci95": [
+      0.612,
+      0.656
+    ],
+    "by_generator": {
+      "ADM": 0.663,
+      "GLIDE": 0.838,
+      "SD15": 0.54,
+      "VQDM": 0.623,
+      "Wukong": 0.507
+    }
+  },
+  "after_without_file_size": {
+    "roc_auc": 0.506,
+    "ci95": [
+      0.483,
+      0.53
+    ],
+    "by_generator": {
+      "ADM": 0.504,
+      "GLIDE": 0.526,
+      "SD15": 0.496,
+      "VQDM": 0.492,
+      "Wukong": 0.512
+    }
+  }
+}

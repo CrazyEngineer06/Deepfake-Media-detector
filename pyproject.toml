@@ -5,10 +5,15 @@ description = "Multimodal deepfake detection and digital forensics engine (non-c
 requires-python = "==3.12.*"
 dependencies = [
     "fastapi",
+    "huggingface-hub>=2.8.0",
     "numpy",
+    "pillow>=13.0.0",
     "psycopg[binary]",
+    "pyarrow>=27.0.0",
     "pydantic-settings",
     "python-multipart",
+    "scikit-learn>=1.10.0",
+    "scipy>=1.18.1",
     "timm",
     "torch==2.14.1",
     "torchvision==0.29.1",

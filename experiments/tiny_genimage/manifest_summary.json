@@ -1,0 +1,48 @@
+{
+  "manifest_sha256": "29b32e1db8b0ddca09b42e6f55096ee19f0382283a0caeec48d763b001d0ecd3",
+  "seed": 0,
+  "counts": {
+    "downloaded": 35000,
+    "after_deduplication": 34997,
+    "after_removing_unsuitable_real_images": 33605
+  },
+  "splits": {
+    "train": {
+      "ADM": 1750,
+      "GLIDE": 1750,
+      "Real": 8053,
+      "SD15": 1750,
+      "VQDM": 1750,
+      "Wukong": 1750
+    },
+    "validation": {
+      "ADM": 250,
+      "GLIDE": 250,
+      "Real": 1150,
+      "SD15": 250,
+      "VQDM": 250,
+      "Wukong": 250
+    },
+    "calibration": {
+      "ADM": 250,
+      "GLIDE": 250,
+      "Real": 1150,
+      "SD15": 250,
+      "VQDM": 250,
+      "Wukong": 250
+    },
+    "test_seen": {
+      "ADM": 250,
+      "GLIDE": 250,
+      "Real": 1150,
+      "SD15": 250,
+      "VQDM": 250,
+      "Wukong": 250
+    },
+    "test_unseen": {
+      "BigGAN": 2499,
+      "Midjourney": 2500,
+      "Real": 4603
+    }
+  }
+}

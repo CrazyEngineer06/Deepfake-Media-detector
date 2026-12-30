@@ -1,6 +1,6 @@
 # Project Playbook: Multimodal Deepfake Detection & Digital Forensics Engine
 
-Status: **Phase 1 complete. Phase 2 not started.** Facts checked 30 December 2026.
+Status: **Phase 1 complete. Phase 2 in progress: data prepared, shortcut check under review.** Facts checked 30 December 2026.
 
 How to use this: read Part 1 and make the decisions in it. Then work through the phases in Part 4 in order. Each phase ends in a gate, and you don't start the next phase until the gate passes.
 
@@ -168,7 +168,7 @@ One `analyses` table: `id`, `created_at`, `completed_at`, `modality`, `status`, 
 
 | Dataset | Use | Licence / access | Download | Notes |
 |---|---|---|---|---|
-| **Tiny-GenImage** | First image model | CC BY-NC-SA 4.0, open | 8.4 GB | 35,000 images; 8 generators, each labelled |
+| **Tiny-GenImage** | First image model | CC BY-NC-SA 4.0, open | 8.4 GB | 35,000 images: 17,500 real and 2,500 from each of 7 generators. SD 1.4 is listed but absent |
 | **CommunityForensics-Small** | Better generalisation | CC BY-NC-SA 4.0, open | 260 GB | 278K generated images from 4,803 generators, plus 278K real. Use selected shards only, after filtering out held-out generators (Phase 2, next improvement) |
 | **CommunityForensics-Eval** | External image test | CC BY-NC-SA 4.0, open | 206 GB | 21 generators. Stream a fixed sample |
 | **OpenFake** | Test on newer generators | CC BY-NC 4.0, open | 3.4 TB (core) | Stream a small sample only |
@@ -222,10 +222,10 @@ A random split would put the same generators in training and test, measuring mem
 
 | Split | Generators | Purpose |
 |---|---|---|
-| Train, validation, calibration, seen-test | ADM, GLIDE, VQDM, SD 1.4, SD 1.5, Wukong | Learn, tune, calibrate, report familiar data |
+| Train, validation, calibration, seen-test | ADM, GLIDE, VQDM, SD 1.5, Wukong | Learn, tune, calibrate, report familiar data |
 | Unseen-test | **BigGAN, Midjourney** | Generalisation to a GAN and to a commercial model |
 
-SD 1.4, SD 1.5 and Wukong are closely related, so holding out only one of them would not be a true unseen test. Real images are divided so that none appears in two splits.
+SD 1.5 and Wukong are closely related, so holding out only one of them would not be a true unseen test. Report BigGAN and Midjourney separately: BigGAN images are 128 px and must be enlarged for the model, which leaves traces of its own. Real images are divided so that none appears in two splits.
 
 #### 2.2 Remove the shortcut, and prove it
 
@@ -240,6 +240,8 @@ Step 1 is dataset preparation only. Step 2 is the shared preprocessing that infe
 
 - Before normalisation, a high ROC-AUC confirms the shortcut exists.
 - After normalisation, ROC-AUC should be close to 0.5. If it isn't, fix the data before training anything.
+
+*Measured on validation data:* 1.000 before, 0.634 after (95% interval 0.612 to 0.656). Without file size it is 0.506 (0.483 to 0.530). See `experiments/tiny_genimage/metadata_shortcut.json`.
 
 *Proof 2, pixels:* metadata cannot reveal compression history, so test it directly once a detector is trained. Score the same validation images with and without one extra JPEG pass before the shared processing, for each class separately. Scores should barely move. If images compressed once score clearly more "fake" than the same images compressed twice, the model has learned compression history: fix the data and retrain.
 
@@ -452,7 +454,7 @@ If no face is found, return `inconclusive` with the reason rather than a confide
 - [x] API skeleton, tests, Docker check, dataset cards
 
 **Phase 2: Image**
-- [ ] Manifest, deduplication, generator-based splits
+- [x] Manifest, deduplication, generator-based splits
 - [ ] Compression matching, normalisation and metadata check
 - [ ] Train ViT-Small and EfficientNet-B0
 - [ ] Extra-JPEG-pass test
