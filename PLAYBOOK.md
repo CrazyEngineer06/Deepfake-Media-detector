@@ -1,6 +1,6 @@
 # Project Playbook: Multimodal Deepfake Detection & Digital Forensics Engine
 
-Status: **Phase 1 complete. Phase 2 in progress: data prepared, image models in training.** Facts checked 30 December 2026.
+Status: **Phase 1 complete. Phase 2 in progress: image models trained and tested; robustness, explanations and API remain.** Facts checked 30 December 2026.
 
 How to use this: read Part 1 and make the decisions in it. Then work through the phases in Part 4 in order. Each phase ends in a gate, and you don't start the next phase until the gate passes.
 
@@ -292,12 +292,25 @@ Before the full run, confirm the model can overfit 64 images. If it can't, there
 **Gate**
 
 - [x] Metadata-only baseline without file size is near chance after normalisation (0.506)
-- [ ] Detector clearly beats the baseline that includes file size (0.634)
-- [ ] Extra-JPEG-pass test shows the model does not rely on compression history
-- [ ] Both architectures evaluated on seen and unseen generators, with confidence intervals
-- [ ] Calibration measured before and after
+- [x] Detector clearly beats the baseline that includes file size (0.634)
+- [x] Extra-JPEG-pass test shows the model does not rely on compression history
+- [x] Both architectures evaluated on seen and unseen generators, with confidence intervals
+- [x] Calibration measured before and after
 - [ ] API result for a file matches the offline evaluation result
 - [ ] Results and weaknesses written in the README, including poor ones
+
+**Results, 30 December 2026.** ViT-Small was chosen on validation data (ROC-AUC 0.995 against 0.976). The threshold gives 1% false positives on validation images. Full metrics with confidence intervals are in `experiments/image_synthetic_*/evaluation.json`.
+
+| Test | ViT-Small ROC-AUC | ViT-Small recall | ViT-Small FPR | EfficientNet-B0 ROC-AUC |
+|---|---|---|---|---|
+| Seen generators | 0.998 | 96.2% | 0.8% | 0.989 |
+| Midjourney (unseen) | 0.976 | 51.7% | 1.0% | 0.953 |
+| BigGAN (unseen) | 0.997 | 92.7% | 1.0% | 0.972 |
+| BigGAN against equally small real images | 0.914 | 92.7% | **31.6%** | 0.767 |
+
+- About half of Midjourney images are missed at this threshold.
+- Real images shrunk to 128 px and enlarged again are wrongly flagged 31.6% of the time. Until this is fixed, the API must return `inconclusive` for images with a side under 224 px. The normal BigGAN result is partly due to this effect.
+- Calibration changed little (temperature 0.995), and probabilities are poorly calibrated on Midjourney (calibration error 0.12).
 
 **Next improvement:** add CommunityForensics-Small shards. Many generators usually matter more than many images from a few.
 
@@ -458,9 +471,10 @@ If no face is found, return `inconclusive` with the reason rather than a confide
 **Phase 2: Image**
 - [x] Manifest, deduplication, generator-based splits
 - [x] Compression matching, normalisation and metadata check
-- [ ] Train ViT-Small and EfficientNet-B0
-- [ ] Extra-JPEG-pass test
-- [ ] Calibration, evaluation, robustness
+- [x] Train ViT-Small and EfficientNet-B0
+- [x] Extra-JPEG-pass test
+- [x] Calibration and evaluation
+- [ ] Robustness
 - [ ] Grad-CAM and deletion test
 - [ ] Image API
 - [ ] Generator exclusion list, before adding CommunityForensics shards
