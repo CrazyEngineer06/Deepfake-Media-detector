@@ -11,6 +11,11 @@ class ImageClassifier(nn.Module):
     def __init__(self, architecture: str, pretrained: bool) -> None:
         super().__init__()
         self.backbone = timm.create_model(architecture, pretrained=pretrained, num_classes=1)
+        # timm starts EfficientNet's head about 30 times larger than ViT's when there is one output,
+        # which gives extreme first predictions. Start every architecture with the same small head.
+        head = self.backbone.get_classifier()
+        nn.init.trunc_normal_(head.weight, std=0.02)
+        nn.init.zeros_(head.bias)
         config = timm.data.resolve_model_data_config(self.backbone)
         self.register_buffer("mean", torch.tensor(config["mean"]).view(1, 3, 1, 1) * 255)
         self.register_buffer("std", torch.tensor(config["std"]).view(1, 3, 1, 1) * 255)

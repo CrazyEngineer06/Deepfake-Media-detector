@@ -33,3 +33,10 @@ def test_only_the_head_trains_when_the_backbone_is_frozen():
     model.freeze_backbone(False)
     assert all(p.requires_grad for p in model.parameters())
     assert model(torch.zeros(2, 3, 224, 224, dtype=torch.uint8)).shape == (2,)
+
+
+@pytest.mark.parametrize("architecture", ["vit_small_patch16_224", "efficientnet_b0"])
+def test_untrained_head_starts_small(architecture):
+    head = ImageClassifier(architecture, pretrained=False).backbone.get_classifier()
+    assert head.weight.abs().max() < 0.1
+    assert head.bias.item() == 0
