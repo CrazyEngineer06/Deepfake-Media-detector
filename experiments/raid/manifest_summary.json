@@ -1,0 +1,84 @@
+{
+  "texts": 113172,
+  "texts_sha256": "0e95d3b2a889b78e6b959a4ec90efa9400124158a60825380b8c95dfc9f996fb",
+  "held_out_families": [
+    "cohere",
+    "mistral"
+  ],
+  "held_out_domain": "reviews",
+  "dropped": {
+    "other settings": 216565,
+    "held out, outside the test groups": 137424,
+    "AI names itself or refuses": 448,
+    "too short": 331,
+    "duplicate text": 45
+  },
+  "splits": {
+    "calibration": {
+      "chatgpt": 599,
+      "gpt2": 597,
+      "gpt3": 597,
+      "gpt4": 598,
+      "human": 598,
+      "llama-chat": 596,
+      "mpt": 585,
+      "mpt-chat": 595
+    },
+    "test_seen": {
+      "chatgpt": 1902,
+      "gpt2": 1894,
+      "gpt3": 1891,
+      "gpt4": 1902,
+      "human": 1896,
+      "llama-chat": 1896,
+      "mpt": 1872,
+      "mpt-chat": 1899
+    },
+    "test_unseen_domain": {
+      "chatgpt": 941,
+      "gpt2": 938,
+      "gpt3": 940,
+      "gpt4": 941,
+      "human": 937,
+      "llama-chat": 939,
+      "mpt": 930,
+      "mpt-chat": 939
+    },
+    "test_unseen_llm": {
+      "cohere": 1900,
+      "cohere-chat": 1901,
+      "mistral": 1902,
+      "mistral-chat": 1898
+    },
+    "train": {
+      "chatgpt": 8587,
+      "gpt2": 8567,
+      "gpt3": 8552,
+      "gpt4": 8582,
+      "human": 8565,
+      "llama-chat": 8558,
+      "mpt": 8472,
+      "mpt-chat": 8558
+    },
+    "validation": {
+      "chatgpt": 1218,
+      "gpt2": 1216,
+      "gpt3": 1213,
+      "gpt4": 1217,
+      "human": 1213,
+      "llama-chat": 1215,
+      "mpt": 1204,
+      "mpt-chat": 1212
+    }
+  },
+  "domains": {
+    "abstracts": 1766,
+    "books": 1779,
+    "news": 1711,
+    "poetry": 1700,
+    "recipes": 1771,
+    "reddit": 1766,
+    "reviews": 937,
+    "wiki": 1779
+  }
+}

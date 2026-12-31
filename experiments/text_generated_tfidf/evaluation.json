@@ -1,0 +1,1390 @@
+{
+  "combine_windows": {
+    "chosen": "mean",
+    "validation_roc_auc_long_texts": {}
+  },
+  "temperature": 1.0431,
+  "limits_as_probability": [
+    0.1412,
+    0.9553
+  ],
+  "by_length_validation": {
+    "25": {
+      "roc_auc": 0.8314,
+      "human": {
+        "texts": 1213,
+        "called_authentic": 0.2391,
+        "inconclusive": 0.756,
+        "flagged_ai": 0.0049
+      },
+      "ai": {
+        "texts": 1995,
+        "called_authentic": 0.0381,
+        "inconclusive": 0.7388,
+        "flagged_ai": 0.2231
+      }
+    },
+    "50": {
+      "roc_auc": 0.8928,
+      "human": {
+        "texts": 1213,
+        "called_authentic": 0.38,
+        "inconclusive": 0.6175,
+        "flagged_ai": 0.0025
+      },
+      "ai": {
+        "texts": 1951,
+        "called_authentic": 0.0364,
+        "inconclusive": 0.6602,
+        "flagged_ai": 0.3034
+      }
+    },
+    "75": {
+      "roc_auc": 0.9209,
+      "human": {
+        "texts": 1213,
+        "called_authentic": 0.4691,
+        "inconclusive": 0.5301,
+        "flagged_ai": 0.0008
+      },
+      "ai": {
+        "texts": 1881,
+        "called_authentic": 0.0287,
+        "inconclusive": 0.5859,
+        "flagged_ai": 0.3854
+      }
+    },
+    "100": {
+      "roc_auc": 0.9418,
+      "human": {
+        "texts": 1213,
+        "called_authentic": 0.5153,
+        "inconclusive": 0.4839,
+        "flagged_ai": 0.0008
+      },
+      "ai": {
+        "texts": 1741,
+        "called_authentic": 0.0327,
+        "inconclusive": 0.5336,
+        "flagged_ai": 0.4337
+      }
+    },
+    "150": {
+      "roc_auc": 0.9526,
+      "human": {
+        "texts": 1115,
+        "called_authentic": 0.5552,
+        "inconclusive": 0.4448,
+        "flagged_ai": 0.0
+      },
+      "ai": {
+        "texts": 1428,
+        "called_authentic": 0.028,
+        "inconclusive": 0.4496,
+        "flagged_ai": 0.5224
+      }
+    },
+    "200": {
+      "roc_auc": 0.9605,
+      "human": {
+        "texts": 766,
+        "called_authentic": 0.6123,
+        "inconclusive": 0.3877,
+        "flagged_ai": 0.0
+      },
+      "ai": {
+        "texts": 1199,
+        "called_authentic": 0.0275,
+        "inconclusive": 0.3928,
+        "flagged_ai": 0.5796
+      }
+    }
+  },
+  "min_words": 150,
+  "tests": {
+    "test_seen": {
+      "metrics": {
+        "roc_auc": {
+          "value": 0.9691,
+          "ci95": [
+            0.9666,
+            0.9715
+          ]
+        },
+        "recall_at_1pct_fpr": {
+          "value": 0.7794,
+          "ci95": [
+            0.7504,
+            0.7947
+          ]
+        },
+        "false_positive_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "recall": {
+          "value": 0.6328,
+          "ci95": [
+            0.6246,
+            0.6416
+          ]
+        },
+        "precision": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "f1": {
+          "value": 0.7751,
+          "ci95": [
+            0.7689,
+            0.7817
+          ]
+        },
+        "accuracy": {
+          "value": 0.6787,
+          "ci95": [
+            0.6716,
+            0.6864
+          ]
+        },
+        "brier": {
+          "value": 0.0634,
+          "ci95": [
+            0.0609,
+            0.0659
+          ]
+        },
+        "ece": {
+          "value": 0.0829,
+          "ci95": [
+            0.0796,
+            0.0866
+          ]
+        },
+        "brier_uncalibrated": {
+          "value": 0.0634,
+          "ci95": [
+            0.0609,
+            0.0659
+          ]
+        },
+        "ece_uncalibrated": {
+          "value": 0.0814,
+          "ci95": [
+            0.0781,
+            0.0851
+          ]
+        }
+      },
+      "human": {
+        "texts": 1896,
+        "called_authentic": 0.5939,
+        "inconclusive": 0.4061,
+        "flagged_ai": 0.0
+      },
+      "ai": {
+        "texts": 13256,
+        "called_authentic": 0.0184,
+        "inconclusive": 0.3488,
+        "flagged_ai": 0.6328
+      },
+      "generator": {
+        "AI: chatgpt": {
+          "texts": 1902,
+          "called_authentic": 0.0021,
+          "inconclusive": 0.0841,
+          "flagged_ai": 0.9138
+        },
+        "AI: gpt2": {
+          "texts": 1894,
+          "called_authentic": 0.0407,
+          "inconclusive": 0.661,
+          "flagged_ai": 0.2983
+        },
+        "AI: gpt3": {
+          "texts": 1891,
+          "called_authentic": 0.0402,
+          "inconclusive": 0.6663,
+          "flagged_ai": 0.2935
+        },
+        "AI: gpt4": {
+          "texts": 1902,
+          "called_authentic": 0.0011,
+          "inconclusive": 0.1667,
+          "flagged_ai": 0.8323
+        },
+        "AI: llama-chat": {
+          "texts": 1896,
+          "called_authentic": 0.0011,
+          "inconclusive": 0.1023,
+          "flagged_ai": 0.8966
+        },
+        "AI: mpt": {
+          "texts": 1872,
+          "called_authentic": 0.0406,
+          "inconclusive": 0.4925,
+          "flagged_ai": 0.4669
+        },
+        "AI: mpt-chat": {
+          "texts": 1899,
+          "called_authentic": 0.0037,
+          "inconclusive": 0.2733,
+          "flagged_ai": 0.723
+        },
+        "human: human": {
+          "texts": 1896,
+          "called_authentic": 0.5939,
+          "inconclusive": 0.4061,
+          "flagged_ai": 0.0
+        }
+      },
+      "domain": {
+        "AI: abstracts": {
+          "texts": 1925,
+          "called_authentic": 0.0151,
+          "inconclusive": 0.3792,
+          "flagged_ai": 0.6057
+        },
+        "AI: books": {
+          "texts": 1974,
+          "called_authentic": 0.0096,
+          "inconclusive": 0.2391,
+          "flagged_ai": 0.7513
+        },
+        "AI: news": {
+          "texts": 1845,
+          "called_authentic": 0.0206,
+          "inconclusive": 0.4455,
+          "flagged_ai": 0.5339
+        },
+        "AI: poetry": {
+          "texts": 1815,
+          "called_authentic": 0.0342,
+          "inconclusive": 0.4138,
+          "flagged_ai": 0.5521
+        },
+        "AI: recipes": {
+          "texts": 1827,
+          "called_authentic": 0.0159,
+          "inconclusive": 0.1637,
+          "flagged_ai": 0.8205
+        },
+        "AI: reddit": {
+          "texts": 2060,
+          "called_authentic": 0.017,
+          "inconclusive": 0.4291,
+          "flagged_ai": 0.5539
+        },
+        "AI: wiki": {
+          "texts": 1810,
+          "called_authentic": 0.0177,
+          "inconclusive": 0.368,
+          "flagged_ai": 0.6144
+        },
+        "human: abstracts": {
+          "texts": 276,
+          "called_authentic": 0.5145,
+          "inconclusive": 0.4855,
+          "flagged_ai": 0.0
+        },
+        "human: books": {
+          "texts": 283,
+          "called_authentic": 0.5866,
+          "inconclusive": 0.4134,
+          "flagged_ai": 0.0
+        },
+        "human: news": {
+          "texts": 261,
+          "called_authentic": 0.5747,
+          "inconclusive": 0.4253,
+          "flagged_ai": 0.0
+        },
+        "human: poetry": {
+          "texts": 259,
+          "called_authentic": 0.5946,
+          "inconclusive": 0.4054,
+          "flagged_ai": 0.0
+        },
+        "human: recipes": {
+          "texts": 262,
+          "called_authentic": 0.916,
+          "inconclusive": 0.084,
+          "flagged_ai": 0.0
+        },
+        "human: reddit": {
+          "texts": 296,
+          "called_authentic": 0.5169,
+          "inconclusive": 0.4831,
+          "flagged_ai": 0.0
+        },
+        "human: wiki": {
+          "texts": 259,
+          "called_authentic": 0.4672,
+          "inconclusive": 0.5328,
+          "flagged_ai": 0.0
+        }
+      }
+    },
+    "test_unseen_llm": {
+      "metrics": {
+        "roc_auc": {
+          "value": 0.907,
+          "ci95": [
+            0.901,
+            0.912
+          ]
+        },
+        "recall_at_1pct_fpr": {
+          "value": 0.542,
+          "ci95": [
+            0.5104,
+            0.5656
+          ]
+        },
+        "false_positive_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "recall": {
+          "value": 0.391,
+          "ci95": [
+            0.3809,
+            0.4013
+          ]
+        },
+        "precision": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "f1": {
+          "value": 0.5622,
+          "ci95": [
+            0.5516,
+            0.5727
+          ]
+        },
+        "accuracy": {
+          "value": 0.5126,
+          "ci95": [
+            0.5045,
+            0.5208
+          ]
+        },
+        "brier": {
+          "value": 0.1503,
+          "ci95": [
+            0.1463,
+            0.1549
+          ]
+        },
+        "ece": {
+          "value": 0.1781,
+          "ci95": [
+            0.1729,
+            0.185
+          ]
+        },
+        "brier_uncalibrated": {
+          "value": 0.1514,
+          "ci95": [
+            0.1472,
+            0.1561
+          ]
+        },
+        "ece_uncalibrated": {
+          "value": 0.1778,
+          "ci95": [
+            0.1724,
+            0.1847
+          ]
+        }
+      },
+      "human": {
+        "texts": 1896,
+        "called_authentic": 0.5939,
+        "inconclusive": 0.4061,
+        "flagged_ai": 0.0
+      },
+      "ai": {
+        "texts": 7601,
+        "called_authentic": 0.0739,
+        "inconclusive": 0.5351,
+        "flagged_ai": 0.391
+      },
+      "generator": {
+        "AI: cohere": {
+          "texts": 1900,
+          "called_authentic": 0.1474,
+          "inconclusive": 0.6884,
+          "flagged_ai": 0.1642
+        },
+        "AI: cohere-chat": {
+          "texts": 1901,
+          "called_authentic": 0.0558,
+          "inconclusive": 0.555,
+          "flagged_ai": 0.3893
+        },
+        "AI: mistral": {
+          "texts": 1902,
+          "called_authentic": 0.0904,
+          "inconclusive": 0.6562,
+          "flagged_ai": 0.2534
+        },
+        "AI: mistral-chat": {
+          "texts": 1898,
+          "called_authentic": 0.0021,
+          "inconclusive": 0.2403,
+          "flagged_ai": 0.7576
+        },
+        "human: human": {
+          "texts": 1896,
+          "called_authentic": 0.5939,
+          "inconclusive": 0.4061,
+          "flagged_ai": 0.0
+        }
+      },
+      "domain": {
+        "AI: abstracts": {
+          "texts": 1103,
+          "called_authentic": 0.0888,
+          "inconclusive": 0.5594,
+          "flagged_ai": 0.3518
+        },
+        "AI: books": {
+          "texts": 1131,
+          "called_authentic": 0.0822,
+          "inconclusive": 0.3846,
+          "flagged_ai": 0.5332
+        },
+        "AI: news": {
+          "texts": 1055,
+          "called_authentic": 0.0701,
+          "inconclusive": 0.6635,
+          "flagged_ai": 0.2664
+        },
+        "AI: poetry": {
+          "texts": 1043,
+          "called_authentic": 0.1189,
+          "inconclusive": 0.5609,
+          "flagged_ai": 0.3202
+        },
+        "AI: recipes": {
+          "texts": 1048,
+          "called_authentic": 0.0181,
+          "inconclusive": 0.3445,
+          "flagged_ai": 0.6374
+        },
+        "AI: reddit": {
+          "texts": 1185,
+          "called_authentic": 0.0869,
+          "inconclusive": 0.6152,
+          "flagged_ai": 0.2979
+        },
+        "AI: wiki": {
+          "texts": 1036,
+          "called_authentic": 0.0492,
+          "inconclusive": 0.6178,
+          "flagged_ai": 0.333
+        },
+        "human: abstracts": {
+          "texts": 276,
+          "called_authentic": 0.5145,
+          "inconclusive": 0.4855,
+          "flagged_ai": 0.0
+        },
+        "human: books": {
+          "texts": 283,
+          "called_authentic": 0.5866,
+          "inconclusive": 0.4134,
+          "flagged_ai": 0.0
+        },
+        "human: news": {
+          "texts": 261,
+          "called_authentic": 0.5747,
+          "inconclusive": 0.4253,
+          "flagged_ai": 0.0
+        },
+        "human: poetry": {
+          "texts": 259,
+          "called_authentic": 0.5946,
+          "inconclusive": 0.4054,
+          "flagged_ai": 0.0
+        },
+        "human: recipes": {
+          "texts": 262,
+          "called_authentic": 0.916,
+          "inconclusive": 0.084,
+          "flagged_ai": 0.0
+        },
+        "human: reddit": {
+          "texts": 296,
+          "called_authentic": 0.5169,
+          "inconclusive": 0.4831,
+          "flagged_ai": 0.0
+        },
+        "human: wiki": {
+          "texts": 259,
+          "called_authentic": 0.4672,
+          "inconclusive": 0.5328,
+          "flagged_ai": 0.0
+        }
+      }
+    },
+    "test_unseen_domain": {
+      "metrics": {
+        "roc_auc": {
+          "value": 0.9217,
+          "ci95": [
+            0.9154,
+            0.9284
+          ]
+        },
+        "recall_at_1pct_fpr": {
+          "value": 0.5493,
+          "ci95": [
+            0.5112,
+            0.6183
+          ]
+        },
+        "false_positive_rate": {
+          "value": 0.0181,
+          "ci95": [
+            0.0106,
+            0.0288
+          ]
+        },
+        "recall": {
+          "value": 0.6162,
+          "ci95": [
+            0.6049,
+            0.6278
+          ]
+        },
+        "precision": {
+          "value": 0.9958,
+          "ci95": [
+            0.9935,
+            0.9975
+          ]
+        },
+        "f1": {
+          "value": 0.7613,
+          "ci95": [
+            0.7522,
+            0.7706
+          ]
+        },
+        "accuracy": {
+          "value": 0.6618,
+          "ci95": [
+            0.651,
+            0.6724
+          ]
+        },
+        "brier": {
+          "value": 0.073,
+          "ci95": [
+            0.0696,
+            0.0758
+          ]
+        },
+        "ece": {
+          "value": 0.0302,
+          "ci95": [
+            0.0275,
+            0.0367
+          ]
+        },
+        "brier_uncalibrated": {
+          "value": 0.0731,
+          "ci95": [
+            0.0697,
+            0.076
+          ]
+        },
+        "ece_uncalibrated": {
+          "value": 0.0278,
+          "ci95": [
+            0.0247,
+            0.0342
+          ]
+        }
+      },
+      "human": {
+        "texts": 937,
+        "called_authentic": 0.1249,
+        "inconclusive": 0.857,
+        "flagged_ai": 0.0181
+      },
+      "ai": {
+        "texts": 6568,
+        "called_authentic": 0.007,
+        "inconclusive": 0.3768,
+        "flagged_ai": 0.6162
+      },
+      "generator": {
+        "AI: chatgpt": {
+          "texts": 941,
+          "called_authentic": 0.0,
+          "inconclusive": 0.0128,
+          "flagged_ai": 0.9872
+        },
+        "AI: gpt2": {
+          "texts": 938,
+          "called_authentic": 0.0149,
+          "inconclusive": 0.7377,
+          "flagged_ai": 0.2473
+        },
+        "AI: gpt3": {
+          "texts": 940,
+          "called_authentic": 0.0043,
+          "inconclusive": 0.7064,
+          "flagged_ai": 0.2894
+        },
+        "AI: gpt4": {
+          "texts": 941,
+          "called_authentic": 0.0,
+          "inconclusive": 0.1296,
+          "flagged_ai": 0.8704
+        },
+        "AI: llama-chat": {
+          "texts": 939,
+          "called_authentic": 0.0,
+          "inconclusive": 0.1161,
+          "flagged_ai": 0.8839
+        },
+        "AI: mpt": {
+          "texts": 930,
+          "called_authentic": 0.029,
+          "inconclusive": 0.5495,
+          "flagged_ai": 0.4215
+        },
+        "AI: mpt-chat": {
+          "texts": 939,
+          "called_authentic": 0.0011,
+          "inconclusive": 0.3887,
+          "flagged_ai": 0.6102
+        },
+        "human: human": {
+          "texts": 937,
+          "called_authentic": 0.1249,
+          "inconclusive": 0.857,
+          "flagged_ai": 0.0181
+        }
+      },
+      "domain": {
+        "AI: reviews": {
+          "texts": 6568,
+          "called_authentic": 0.007,
+          "inconclusive": 0.3768,
+          "flagged_ai": 0.6162
+        },
+        "human: reviews": {
+          "texts": 937,
+          "called_authentic": 0.1249,
+          "inconclusive": 0.857,
+          "flagged_ai": 0.0181
+        }
+      }
+    },
+    "hc3": {
+      "metrics": {
+        "roc_auc": {
+          "value": 0.8746,
+          "ci95": [
+            0.8644,
+            0.884
+          ]
+        },
+        "recall_at_1pct_fpr": {
+          "value": 0.2195,
+          "ci95": [
+            0.1264,
+            0.2725
+          ]
+        },
+        "false_positive_rate": {
+          "value": 0.0135,
+          "ci95": [
+            0.0085,
+            0.019
+          ]
+        },
+        "recall": {
+          "value": 0.263,
+          "ci95": [
+            0.244,
+            0.279
+          ]
+        },
+        "precision": {
+          "value": 0.9512,
+          "ci95": [
+            0.9312,
+            0.9687
+          ]
+        },
+        "f1": {
+          "value": 0.4121,
+          "ci95": [
+            0.3885,
+            0.4324
+          ]
+        },
+        "accuracy": {
+          "value": 0.6248,
+          "ci95": [
+            0.6152,
+            0.6338
+          ]
+        },
+        "brier": {
+          "value": 0.1484,
+          "ci95": [
+            0.1424,
+            0.1543
+          ]
+        },
+        "ece": {
+          "value": 0.0663,
+          "ci95": [
+            0.0587,
+            0.0747
+          ]
+        },
+        "brier_uncalibrated": {
+          "value": 0.1485,
+          "ci95": [
+            0.1424,
+            0.1545
+          ]
+        },
+        "ece_uncalibrated": {
+          "value": 0.0669,
+          "ci95": [
+            0.0592,
+            0.0758
+          ]
+        }
+      },
+      "human": {
+        "texts": 2000,
+        "called_authentic": 0.26,
+        "inconclusive": 0.7265,
+        "flagged_ai": 0.0135
+      },
+      "ai": {
+        "texts": 2000,
+        "called_authentic": 0.013,
+        "inconclusive": 0.724,
+        "flagged_ai": 0.263
+      },
+      "generator": {
+        "AI: chatgpt": {
+          "texts": 2000,
+          "called_authentic": 0.013,
+          "inconclusive": 0.724,
+          "flagged_ai": 0.263
+        },
+        "human: human": {
+          "texts": 2000,
+          "called_authentic": 0.26,
+          "inconclusive": 0.7265,
+          "flagged_ai": 0.0135
+        }
+      },
+      "domain": {
+        "AI: finance": {
+          "texts": 309,
+          "called_authentic": 0.0227,
+          "inconclusive": 0.712,
+          "flagged_ai": 0.2654
+        },
+        "AI: medicine": {
+          "texts": 106,
+          "called_authentic": 0.0,
+          "inconclusive": 0.6887,
+          "flagged_ai": 0.3113
+        },
+        "AI: open_qa": {
+          "texts": 94,
+          "called_authentic": 0.0106,
+          "inconclusive": 0.8298,
+          "flagged_ai": 0.1596
+        },
+        "AI: reddit_eli5": {
+          "texts": 1424,
+          "called_authentic": 0.0126,
+          "inconclusive": 0.7317,
+          "flagged_ai": 0.2556
+        },
+        "AI: wiki_csai": {
+          "texts": 67,
+          "called_authentic": 0.0,
+          "inconclusive": 0.5224,
+          "flagged_ai": 0.4776
+        },
+        "human: finance": {
+          "texts": 399,
+          "called_authentic": 0.3083,
+          "inconclusive": 0.6842,
+          "flagged_ai": 0.0075
+        },
+        "human: medicine": {
+          "texts": 122,
+          "called_authentic": 0.3279,
+          "inconclusive": 0.6557,
+          "flagged_ai": 0.0164
+        },
+        "human: open_qa": {
+          "texts": 12,
+          "called_authentic": 0.4167,
+          "inconclusive": 0.5833,
+          "flagged_ai": 0.0
+        },
+        "human: reddit_eli5": {
+          "texts": 1374,
+          "called_authentic": 0.2482,
+          "inconclusive": 0.7387,
+          "flagged_ai": 0.0131
+        },
+        "human: wiki_csai": {
+          "texts": 93,
+          "called_authentic": 0.1183,
+          "inconclusive": 0.8387,
+          "flagged_ai": 0.043
+        }
+      }
+    },
+    "attack_paraphrase": {
+      "metrics": {
+        "roc_auc": {
+          "value": 0.894,
+          "ci95": [
+            0.8869,
+            0.9007
+          ]
+        },
+        "recall_at_1pct_fpr": {
+          "value": 0.3907,
+          "ci95": [
+            0.3419,
+            0.4373
+          ]
+        },
+        "false_positive_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "recall": {
+          "value": 0.1783,
+          "ci95": [
+            0.1643,
+            0.1927
+          ]
+        },
+        "precision": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "f1": {
+          "value": 0.3027,
+          "ci95": [
+            0.2823,
+            0.3231
+          ]
+        },
+        "accuracy": {
+          "value": 0.4965,
+          "ci95": [
+            0.4879,
+            0.5053
+          ]
+        },
+        "brier": {
+          "value": 0.1519,
+          "ci95": [
+            0.1465,
+            0.1575
+          ]
+        },
+        "ece": {
+          "value": 0.134,
+          "ci95": [
+            0.1272,
+            0.1416
+          ]
+        },
+        "brier_uncalibrated": {
+          "value": 0.1525,
+          "ci95": [
+            0.147,
+            0.1583
+          ]
+        },
+        "ece_uncalibrated": {
+          "value": 0.1344,
+          "ci95": [
+            0.1274,
+            0.142
+          ]
+        }
+      },
+      "human": {
+        "texts": 1896,
+        "called_authentic": 0.5939,
+        "inconclusive": 0.4061,
+        "flagged_ai": 0.0
+      },
+      "ai": {
+        "texts": 3000,
+        "called_authentic": 0.075,
+        "inconclusive": 0.7467,
+        "flagged_ai": 0.1783
+      },
+      "generator": {
+        "AI: chatgpt": {
+          "texts": 249,
+          "called_authentic": 0.0,
+          "inconclusive": 0.5462,
+          "flagged_ai": 0.4538
+        },
+        "AI: cohere": {
+          "texts": 101,
+          "called_authentic": 0.1782,
+          "inconclusive": 0.7822,
+          "flagged_ai": 0.0396
+        },
+        "AI: cohere-chat": {
+          "texts": 139,
+          "called_authentic": 0.1511,
+          "inconclusive": 0.7554,
+          "flagged_ai": 0.0935
+        },
+        "AI: gpt2": {
+          "texts": 394,
+          "called_authentic": 0.066,
+          "inconclusive": 0.8426,
+          "flagged_ai": 0.0914
+        },
+        "AI: gpt3": {
+          "texts": 241,
+          "called_authentic": 0.0581,
+          "inconclusive": 0.8631,
+          "flagged_ai": 0.0788
+        },
+        "AI: gpt4": {
+          "texts": 174,
+          "called_authentic": 0.0287,
+          "inconclusive": 0.6034,
+          "flagged_ai": 0.3678
+        },
+        "AI: llama-chat": {
+          "texts": 345,
+          "called_authentic": 0.0145,
+          "inconclusive": 0.5971,
+          "flagged_ai": 0.3884
+        },
+        "AI: mistral": {
+          "texts": 211,
+          "called_authentic": 0.2512,
+          "inconclusive": 0.6967,
+          "flagged_ai": 0.0521
+        },
+        "AI: mistral-chat": {
+          "texts": 203,
+          "called_authentic": 0.0296,
+          "inconclusive": 0.7488,
+          "flagged_ai": 0.2217
+        },
+        "AI: mpt": {
+          "texts": 472,
+          "called_authentic": 0.1165,
+          "inconclusive": 0.8114,
+          "flagged_ai": 0.072
+        },
+        "AI: mpt-chat": {
+          "texts": 471,
+          "called_authentic": 0.0467,
+          "inconclusive": 0.8217,
+          "flagged_ai": 0.1316
+        },
+        "human: human": {
+          "texts": 1896,
+          "called_authentic": 0.5939,
+          "inconclusive": 0.4061,
+          "flagged_ai": 0.0
+        }
+      },
+      "domain": {
+        "AI: abstracts": {
+          "texts": 416,
+          "called_authentic": 0.0649,
+          "inconclusive": 0.7476,
+          "flagged_ai": 0.1875
+        },
+        "AI: books": {
+          "texts": 374,
+          "called_authentic": 0.0508,
+          "inconclusive": 0.6337,
+          "flagged_ai": 0.3155
+        },
+        "AI: news": {
+          "texts": 308,
+          "called_authentic": 0.0519,
+          "inconclusive": 0.7662,
+          "flagged_ai": 0.1818
+        },
+        "AI: poetry": {
+          "texts": 320,
+          "called_authentic": 0.0906,
+          "inconclusive": 0.7656,
+          "flagged_ai": 0.1437
+        },
+        "AI: recipes": {
+          "texts": 279,
+          "called_authentic": 0.2473,
+          "inconclusive": 0.6416,
+          "flagged_ai": 0.1111
+        },
+        "AI: reddit": {
+          "texts": 192,
+          "called_authentic": 0.0573,
+          "inconclusive": 0.6927,
+          "flagged_ai": 0.25
+        },
+        "AI: reviews": {
+          "texts": 899,
+          "called_authentic": 0.0389,
+          "inconclusive": 0.8042,
+          "flagged_ai": 0.1568
+        },
+        "AI: wiki": {
+          "texts": 212,
+          "called_authentic": 0.0896,
+          "inconclusive": 0.8302,
+          "flagged_ai": 0.0802
+        },
+        "human: abstracts": {
+          "texts": 276,
+          "called_authentic": 0.5145,
+          "inconclusive": 0.4855,
+          "flagged_ai": 0.0
+        },
+        "human: books": {
+          "texts": 283,
+          "called_authentic": 0.5866,
+          "inconclusive": 0.4134,
+          "flagged_ai": 0.0
+        },
+        "human: news": {
+          "texts": 261,
+          "called_authentic": 0.5747,
+          "inconclusive": 0.4253,
+          "flagged_ai": 0.0
+        },
+        "human: poetry": {
+          "texts": 259,
+          "called_authentic": 0.5946,
+          "inconclusive": 0.4054,
+          "flagged_ai": 0.0
+        },
+        "human: recipes": {
+          "texts": 262,
+          "called_authentic": 0.916,
+          "inconclusive": 0.084,
+          "flagged_ai": 0.0
+        },
+        "human: reddit": {
+          "texts": 296,
+          "called_authentic": 0.5169,
+          "inconclusive": 0.4831,
+          "flagged_ai": 0.0
+        },
+        "human: wiki": {
+          "texts": 259,
+          "called_authentic": 0.4672,
+          "inconclusive": 0.5328,
+          "flagged_ai": 0.0
+        }
+      }
+    },
+    "attack_synonym": {
+      "metrics": {
+        "roc_auc": {
+          "value": 0.935,
+          "ci95": [
+            0.9286,
+            0.9403
+          ]
+        },
+        "recall_at_1pct_fpr": {
+          "value": 0.626,
+          "ci95": [
+            0.5869,
+            0.657
+          ]
+        },
+        "false_positive_rate": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "recall": {
+          "value": 0.42,
+          "ci95": [
+            0.4049,
+            0.4387
+          ]
+        },
+        "precision": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "f1": {
+          "value": 0.5915,
+          "ci95": [
+            0.5764,
+            0.6098
+          ]
+        },
+        "accuracy": {
+          "value": 0.6446,
+          "ci95": [
+            0.6354,
+            0.6561
+          ]
+        },
+        "brier": {
+          "value": 0.104,
+          "ci95": [
+            0.0994,
+            0.1092
+          ]
+        },
+        "ece": {
+          "value": 0.0593,
+          "ci95": [
+            0.0537,
+            0.0669
+          ]
+        },
+        "brier_uncalibrated": {
+          "value": 0.1042,
+          "ci95": [
+            0.0995,
+            0.1095
+          ]
+        },
+        "ece_uncalibrated": {
+          "value": 0.0595,
+          "ci95": [
+            0.0542,
+            0.0672
+          ]
+        }
+      },
+      "human": {
+        "texts": 1896,
+        "called_authentic": 0.5939,
+        "inconclusive": 0.4061,
+        "flagged_ai": 0.0
+      },
+      "ai": {
+        "texts": 3000,
+        "called_authentic": 0.0493,
+        "inconclusive": 0.5307,
+        "flagged_ai": 0.42
+      },
+      "generator": {
+        "AI: chatgpt": {
+          "texts": 310,
+          "called_authentic": 0.0,
+          "inconclusive": 0.2032,
+          "flagged_ai": 0.7968
+        },
+        "AI: cohere": {
+          "texts": 117,
+          "called_authentic": 0.1453,
+          "inconclusive": 0.7692,
+          "flagged_ai": 0.0855
+        },
+        "AI: cohere-chat": {
+          "texts": 181,
+          "called_authentic": 0.0663,
+          "inconclusive": 0.6519,
+          "flagged_ai": 0.2818
+        },
+        "AI: gpt2": {
+          "texts": 262,
+          "called_authentic": 0.0916,
+          "inconclusive": 0.6756,
+          "flagged_ai": 0.2328
+        },
+        "AI: gpt3": {
+          "texts": 212,
+          "called_authentic": 0.033,
+          "inconclusive": 0.6415,
+          "flagged_ai": 0.3255
+        },
+        "AI: gpt4": {
+          "texts": 230,
+          "called_authentic": 0.0,
+          "inconclusive": 0.3739,
+          "flagged_ai": 0.6261
+        },
+        "AI: llama-chat": {
+          "texts": 261,
+          "called_authentic": 0.0,
+          "inconclusive": 0.3027,
+          "flagged_ai": 0.6973
+        },
+        "AI: mistral": {
+          "texts": 313,
+          "called_authentic": 0.131,
+          "inconclusive": 0.7348,
+          "flagged_ai": 0.1342
+        },
+        "AI: mistral-chat": {
+          "texts": 287,
+          "called_authentic": 0.0314,
+          "inconclusive": 0.4808,
+          "flagged_ai": 0.4878
+        },
+        "AI: mpt": {
+          "texts": 473,
+          "called_authentic": 0.0782,
+          "inconclusive": 0.5877,
+          "flagged_ai": 0.334
+        },
+        "AI: mpt-chat": {
+          "texts": 354,
+          "called_authentic": 0.0028,
+          "inconclusive": 0.5565,
+          "flagged_ai": 0.4407
+        },
+        "human: human": {
+          "texts": 1896,
+          "called_authentic": 0.5939,
+          "inconclusive": 0.4061,
+          "flagged_ai": 0.0
+        }
+      },
+      "domain": {
+        "AI: abstracts": {
+          "texts": 201,
+          "called_authentic": 0.0199,
+          "inconclusive": 0.5473,
+          "flagged_ai": 0.4328
+        },
+        "AI: books": {
+          "texts": 337,
+          "called_authentic": 0.0653,
+          "inconclusive": 0.3947,
+          "flagged_ai": 0.5401
+        },
+        "AI: news": {
+          "texts": 265,
+          "called_authentic": 0.0604,
+          "inconclusive": 0.6453,
+          "flagged_ai": 0.2943
+        },
+        "AI: poetry": {
+          "texts": 195,
+          "called_authentic": 0.0974,
+          "inconclusive": 0.641,
+          "flagged_ai": 0.2615
+        },
+        "AI: recipes": {
+          "texts": 458,
+          "called_authentic": 0.0306,
+          "inconclusive": 0.3515,
+          "flagged_ai": 0.6179
+        },
+        "AI: reddit": {
+          "texts": 551,
+          "called_authentic": 0.0563,
+          "inconclusive": 0.677,
+          "flagged_ai": 0.2668
+        },
+        "AI: reviews": {
+          "texts": 607,
+          "called_authentic": 0.0231,
+          "inconclusive": 0.4399,
+          "flagged_ai": 0.5371
+        },
+        "AI: wiki": {
+          "texts": 386,
+          "called_authentic": 0.0725,
+          "inconclusive": 0.6528,
+          "flagged_ai": 0.2746
+        },
+        "human: abstracts": {
+          "texts": 276,
+          "called_authentic": 0.5145,
+          "inconclusive": 0.4855,
+          "flagged_ai": 0.0
+        },
+        "human: books": {
+          "texts": 283,
+          "called_authentic": 0.5866,
+          "inconclusive": 0.4134,
+          "flagged_ai": 0.0
+        },
+        "human: news": {
+          "texts": 261,
+          "called_authentic": 0.5747,
+          "inconclusive": 0.4253,
+          "flagged_ai": 0.0
+        },
+        "human: poetry": {
+          "texts": 259,
+          "called_authentic": 0.5946,
+          "inconclusive": 0.4054,
+          "flagged_ai": 0.0
+        },
+        "human: recipes": {
+          "texts": 262,
+          "called_authentic": 0.916,
+          "inconclusive": 0.084,
+          "flagged_ai": 0.0
+        },
+        "human: reddit": {
+          "texts": 296,
+          "called_authentic": 0.5169,
+          "inconclusive": 0.4831,
+          "flagged_ai": 0.0
+        },
+        "human: wiki": {
+          "texts": 259,
+          "called_authentic": 0.4672,
+          "inconclusive": 0.5328,
+          "flagged_ai": 0.0
+        }
+      }
+    }
+  }
+}

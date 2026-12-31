@@ -24,6 +24,8 @@ class Settings(BaseSettings):
     max_image_pixels: int = Field(default=50_000_000, gt=0)
     detections_per_minute: int = Field(default=30, gt=0)
     image_model: str = "image_face_generated_vit_small"
+    max_text_characters: int = Field(default=50_000, gt=0)
+    text_model: str = "text_generated_distilroberta"
 
     db_host: str = "127.0.0.1"
     db_port: int = 5432

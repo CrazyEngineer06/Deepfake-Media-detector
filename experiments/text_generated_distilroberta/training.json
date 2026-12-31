@@ -1,0 +1,118 @@
+{
+  "config": {
+    "name": "text_generated_distilroberta",
+    "pretrained": "distilroberta-base",
+    "seed": 0,
+    "batch_size": 8,
+    "accumulation": 4,
+    "lr": 2e-05,
+    "weight_decay": 0.01,
+    "warmup_fraction": 0.06,
+    "epochs": 5
+  },
+  "torch": "2.14.1+cu126",
+  "device": "NVIDIA GeForce RTX 2050",
+  "texts_sha256": "0e95d3b2a889b78e6b959a4ec90efa9400124158a60825380b8c95dfc9f996fb",
+  "epochs": [
+    {
+      "epoch": 0,
+      "texts": 17130,
+      "train_loss": 0.4012,
+      "validation": {
+        "roc_auc": 0.9407,
+        "recall_at_1pct_fpr": 0.5283,
+        "by_generator": {
+          "chatgpt": 0.7192,
+          "gpt2": 0.3849,
+          "gpt3": 0.4641,
+          "gpt4": 0.5694,
+          "human": 0.0099,
+          "llama-chat": 0.6272,
+          "mpt": 0.353,
+          "mpt-chat": 0.5784
+        }
+      },
+      "minutes": 3.91
+    },
+    {
+      "epoch": 1,
+      "texts": 17130,
+      "train_loss": 0.2562,
+      "validation": {
+        "roc_auc": 0.9657,
+        "recall_at_1pct_fpr": 0.6997,
+        "by_generator": {
+          "chatgpt": 0.8703,
+          "gpt2": 0.4762,
+          "gpt3": 0.5474,
+          "gpt4": 0.7666,
+          "human": 0.0099,
+          "llama-chat": 0.8016,
+          "mpt": 0.6204,
+          "mpt-chat": 0.8144
+        }
+      },
+      "minutes": 3.84
+    },
+    {
+      "epoch": 2,
+      "texts": 17130,
+      "train_loss": 0.2172,
+      "validation": {
+        "roc_auc": 0.9648,
+        "recall_at_1pct_fpr": 0.6682,
+        "by_generator": {
+          "chatgpt": 0.8284,
+          "gpt2": 0.5082,
+          "gpt3": 0.5136,
+          "gpt4": 0.7025,
+          "human": 0.0091,
+          "llama-chat": 0.7588,
+          "mpt": 0.603,
+          "mpt-chat": 0.7616
+        }
+      },
+      "minutes": 3.8
+    },
+    {
+      "epoch": 3,
+      "texts": 17130,
+      "train_loss": 0.2011,
+      "validation": {
+        "roc_auc": 0.9692,
+        "recall_at_1pct_fpr": 0.728,
+        "by_generator": {
+          "chatgpt": 0.8703,
+          "gpt2": 0.5888,
+          "gpt3": 0.6125,
+          "gpt4": 0.7609,
+          "human": 0.0099,
+          "llama-chat": 0.8033,
+          "mpt": 0.642,
+          "mpt-chat": 0.8168
+        }
+      },
+      "minutes": 3.83
+    },
+    {
+      "epoch": 4,
+      "texts": 17130,
+      "train_loss": 0.1871,
+      "validation": {
+        "roc_auc": 0.9699,
+        "recall_at_1pct_fpr": 0.7367,
+        "by_generator": {
+          "chatgpt": 0.853,
+          "gpt2": 0.6242,
+          "gpt3": 0.6125,
+          "gpt4": 0.7609,
+          "human": 0.0099,
+          "llama-chat": 0.7926,
+          "mpt": 0.6935,
+          "mpt-chat": 0.8193
+        }
+      },
+      "minutes": 3.87
+    }
+  ]
+}

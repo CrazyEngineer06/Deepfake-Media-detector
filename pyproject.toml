@@ -21,6 +21,7 @@ dependencies = [
     "timm",
     "torch==2.14.1",
     "torchvision==0.29.1",
+    "transformers>=5.27.1",
     "uvicorn",
 ]
 

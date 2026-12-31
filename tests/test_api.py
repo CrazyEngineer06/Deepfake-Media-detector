@@ -16,7 +16,7 @@ class StubDetector:
 def client(monkeypatch):
     monkeypatch.setattr(main, "database_is_available", lambda _: True)
     settings = Settings(_env_file=None, device="cpu", max_request_bytes=LIMIT)
-    app = main.create_app(settings, image_detector=StubDetector())
+    app = main.create_app(settings, image_detector=StubDetector(), text_detector=StubDetector())
 
     @app.post("/echo-size")
     async def echo_size(request: Request) -> int:

@@ -3,18 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Is this person real? AI photo check</title>
+  <title>AI photo and writing check</title>
   <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
   <header>
-    <h1>Is this person real?</h1>
-    <p>Check a photo for signs that AI made the person in it.</p>
+    <nav aria-label="What to check">
+      <a href="#photo" id="to-photo">Photo</a>
+      <a href="#writing" id="to-writing">Writing</a>
+    </nav>
+    <h1 id="question">Is this person real?</h1>
+    <p id="tagline">Check a photo for signs that AI made the person in it.</p>
   </header>
 
   <main>
-    <section class="stage" id="stage" aria-label="Photo">
+    <section class="stage" id="stage" aria-label="What you are checking">
       <div class="backdrop" aria-hidden="true"></div>
       <input type="file" id="file" accept="image/jpeg,image/png,image/webp">
       <label class="print drop" id="drop" for="file">
@@ -39,18 +43,38 @@
         </label>
       </figure>
       <label class="button" id="controls" for="file" hidden>Check another photo</label>
+
+      <form class="print sheet" id="sheet" hidden>
+        <label class="sheet-title" for="text">Paste the text here</label>
+        <textarea id="text" spellcheck="false" placeholder="At least a few paragraphs in English work best."></textarea>
+        <div class="sheet-foot">
+          <span id="count">0 words</span>
+          <input type="file" id="text-file" accept=".txt,text/plain">
+          <label class="plain" for="text-file">Open a text file</label>
+          <button class="button" id="check-text">Check text</button>
+        </div>
+      </form>
+      <article class="print sheet read" id="read" aria-label="Your text" tabindex="0" hidden></article>
+      <button class="button" id="edit-text" hidden>Check another text</button>
     </section>
 
     <section class="result" aria-live="polite">
       <div id="intro">
         <h2>How it works</h2>
+        <div class="for-photo">
         <p>It finds the largest clear face, compares it with patterns learned from thousands of real and AI-made people, and shows how sure it is.</p>
         <p>For the best result, use the original file. Screenshots and photos forwarded in chat apps lose detail.</p>
         <p>The check runs on this computer. Your photo is not saved, only its file name and result.</p>
+        </div>
+        <div class="for-writing">
+        <p>It compares the wording with patterns learned from thousands of human and AI-written texts, and shows how sure it is.</p>
+        <p>Longer text gives a better answer. Short text gets no verdict.</p>
+        <p>The check runs on this computer. Your text is not saved, only its result.</p>
+        </div>
       </div>
 
       <div id="working" hidden>
-        <h2>Checking the photo</h2>
+        <h2 id="working-title">Checking the photo</h2>
         <progress aria-label="Checking"></progress>
       </div>
 
@@ -68,15 +92,18 @@
             <span class="real"></span><span class="unsure"></span><span class="ai"></span>
           </div>
           <div class="names" id="names" aria-hidden="true">
-            <span>Real</span><span>Can’t tell</span><span>AI</span>
+            <span id="low-name">Real</span><span>Can’t tell</span><span>AI</span>
           </div>
         </div>
         <ul id="reasons"></ul>
         <p id="heatmap-note" hidden>On the photo, red areas influenced this result most. They do not show where a photo was edited.</p>
+        <p id="passage-note" hidden>In the text, <mark class="ai">red</mark> sentences look AI-written, <mark class="unsure">yellow</mark> ones are unclear and <mark class="real">blue</mark> ones look human. They show what influenced the result, not who wrote which part.</p>
+        <dl id="facts" hidden></dl>
         <details>
           <summary>What this check can miss</summary>
           <ul id="limitations"></ul>
-          <p id="evidence" hidden>In tests on people from AI tools it had never seen, it flagged 36%, could not tell on 43%, and wrongly called 21% real. It wrongly flagged about 2% of real people.</p>
+          <p id="evidence" data-for="person_generated" hidden>In tests on people from AI tools it had never seen, it flagged 36%, could not tell on 43%, and wrongly called 21% real. It wrongly flagged about 2% of real people.</p>
+          <p data-for="text_generated" hidden>In tests on AI models it had never seen, it flagged 53% of their texts, could not tell on 43%, and wrongly called 4% human. When AI text was reworded, it flagged about half. It wrongly flagged 1 to 2% of human texts on unfamiliar topics.</p>
         </details>
       </div>
     </section>
@@ -85,7 +112,7 @@
   <section class="recent" id="recent" hidden>
     <h2>Recent checks</h2>
     <table>
-      <thead><tr><th scope="col">Photo</th><th scope="col">Result</th><th scope="col">Checked</th></tr></thead>
+      <thead><tr><th scope="col" id="item-name">Photo</th><th scope="col">Result</th><th scope="col">Checked</th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
   </section>

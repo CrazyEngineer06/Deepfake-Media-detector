@@ -16,7 +16,7 @@ from backend.limits import RateLimiter, RequestSizeLimitMiddleware
 from common.config import REPO_ROOT, Settings, get_settings
 from common.device import describe_device, select_device
 from common.logging import configure_logging
-from detectors.base import ImageDetector
+from detectors.base import ImageDetector, TextDetector
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/v1")
@@ -48,12 +48,12 @@ class Health(BaseModel):
 def health(request: Request) -> Health:
     state = request.app.state
     database_ok = database_is_available(state.engine)
-    detector = state.image_detector
+    detectors = [state.image_detector, state.text_detector]
     return Health(
-        status="ok" if database_ok and detector else "degraded",
+        status="ok" if database_ok and all(detectors) else "degraded",
         database="ok" if database_ok else "unavailable",
         device=DeviceInfo(type=state.device.type, name=describe_device(state.device)),
-        models={detector.name: detector.version} if detector else {},
+        models={d.name: d.version for d in detectors if d},
     )
 
 
@@ -75,10 +75,21 @@ def load_image_detector(settings: Settings, device) -> ImageDetector | None:
     return SyntheticImageDetector(folder, device)
 
 
+def load_text_detector(settings: Settings, device) -> TextDetector | None:
+    folder = settings.model_dir / settings.text_model
+    if not (folder / "calibration.json").exists():
+        logger.warning("No text model in %s; text detection is off", folder)
+        return None
+    from detectors.text.inference import GeneratedTextDetector
+
+    return GeneratedTextDetector(folder, device)
+
+
 def create_app(
     settings: Settings | None = None,
     image_detector: ImageDetector | None = None,
     engine: Engine | None = None,
+    text_detector: TextDetector | None = None,
 ) -> FastAPI:
     """Build the application. Tests pass their own detector and engine."""
     settings = settings or get_settings()
@@ -89,6 +100,7 @@ def create_app(
     app.state.device = select_device(settings.device)
     app.state.engine = engine or make_engine(settings.database_url)
     app.state.image_detector = image_detector or load_image_detector(settings, app.state.device)
+    app.state.text_detector = text_detector or load_text_detector(settings, app.state.device)
     app.state.rate_limiter = RateLimiter(settings.detections_per_minute)
 
     app.add_middleware(RequestSizeLimitMiddleware, max_bytes=settings.max_request_bytes)

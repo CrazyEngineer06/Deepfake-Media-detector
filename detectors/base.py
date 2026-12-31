@@ -1,7 +1,7 @@
 """What the backend needs from a detector. The backend never imports a model directly."""
 
 from dataclasses import dataclass, field
-from typing import Literal, Protocol
+from typing import Any, Literal, Protocol
 
 from PIL import Image
 
@@ -20,6 +20,7 @@ class Detection:
     heatmap_png: bytes | None = None
     band_limits: tuple[float, float] | None = None  # probabilities where the bands change
     limitations: list[str] = field(default_factory=list)
+    explanation: dict[str, Any] = field(default_factory=dict)  # details for this modality
 
 
 class ImageDetector(Protocol):
@@ -27,3 +28,10 @@ class ImageDetector(Protocol):
     version: str
 
     def detect(self, image: Image.Image) -> Detection: ...
+
+
+class TextDetector(Protocol):
+    name: str
+    version: str
+
+    def detect(self, text: str) -> Detection: ...

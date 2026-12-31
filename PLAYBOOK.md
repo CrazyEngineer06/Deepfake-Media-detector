@@ -1,6 +1,6 @@
 # Project Playbook: Multimodal Deepfake Detection & Digital Forensics Engine
 
-Status: **Phase 1 complete. Phase 2 complete. Phase 3 not started.** Facts checked 30 December 2026.
+Status: **Phases 1, 2 and 3 complete. Phase 4 not started.** Facts checked 30 December 2026.
 
 How to use this: read Part 1 and make the decisions in it. Then work through the phases in Part 4 in order. Each phase ends in a gate, and you don't start the next phase until the gate passes.
 
@@ -176,7 +176,7 @@ One `analyses` table: `id`, `created_at`, `completed_at`, `modality`, `status`, 
 | **LAV-DF** | Video training and test | Non-commercial research and education; Hugging Face login, automatic approval. **Also binds you to VoxCeleb2's terms** | 25.6 GB | Lip-sync and audio edits, **not face swaps** |
 | *FaceForensics++, Celeb-DF v2, DeepSpeak* | Optional, later | Request forms; FaceForensics++ and DeepSpeak ask for a supervisor | – | Only with a real supervisor. Would add a true face-swap test |
 | **DFDC** | Optional extra video | **Terms not verified** | Not verified | Read Meta's terms before downloading |
-| **RAID** | Text training | MIT, open | 16.7 GB | 11 LLMs, 8 main domains, adversarial variants. Its official test split has no labels |
+| **RAID** | Text training | MIT, open | 0.8 GB without adversarial rows (all: 16.7 GB) | 11 LLMs, 8 main domains, adversarial variants. Its official test split has no labels |
 | **HC3** | Cross-dataset text test | CC BY-SA 4.0 (stricter where a source is) | 0.15 GB | Human versus ChatGPT answers |
 
 Pretrained weights: ViT-Small, EfficientNet-B0 and DistilRoBERTa are Apache 2.0. RoBERTa-base is MIT.
@@ -337,7 +337,15 @@ Before the full run, confirm the model can overfit 64 images. If it can't, there
 
 **Evaluation:** unseen LLMs, unseen domain, HC3, RAID paraphrase and synonym attacks, and a small human-edited set. Focus on false positives: wrongly accusing a human writer is the most harmful error. Published research has also reported higher false positives for non-native English writers, so test for it where data allows.
 
-**Gate:** transformer compared with the TF-IDF baseline; results by LLM, domain and length; false positive rate reported.
+**Gate:** transformer compared with the TF-IDF baseline; results by LLM, domain and length; false positive rate reported. **Passed 1 January 2027.**
+
+**Results.** DistilRoBERTa beats TF-IDF on every test (ROC-AUC 0.992 against 0.969 on familiar text, 0.961 against 0.907 on unseen LLMs, 0.981 against 0.922 on the unseen domain). It wrongly flags 0.1% of human texts on familiar topics and 1 to 2% on unfamiliar ones, and flags about half of the text from unseen LLMs or reworded by another model. See the README. RAID's official file without adversarial rows is 802 MB, so the 11.8 GB file was not needed; the reworded texts were sampled from it.
+
+**Changed:** the upper limit is also set on half of HC3, because limits from RAID alone gave 7.3% false positives on the unseen domain.
+
+**Not done:** the human-edited set, the test on non-native writers, GPT-2 perplexity, RoBERTa-base and three seeds.
+
+**Next improvement:** add text from current AI models. RAID stops at GPT-4, and newer text is probably often missed.
 
 ### Phase 4: Video detection
 
@@ -486,10 +494,12 @@ If no face is found, return `inconclusive` with the reason rather than a confide
 - [ ] Generator exclusion list, before adding CommunityForensics shards
 
 **Phase 3: Text**
-- [ ] RAID subset with grouped splits
-- [ ] TF-IDF baseline
-- [ ] DistilRoBERTa fine-tuning and evaluation
-- [ ] Text API
+- [x] RAID subset with grouped splits
+- [x] TF-IDF baseline
+- [x] DistilRoBERTa fine-tuning and evaluation
+- [x] Text API
+- [ ] Text from current AI models
+- [ ] Human-edited and non-native writer tests
 
 **Phase 4: Video**
 - [ ] Frame extraction, face detection, alignment

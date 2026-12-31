@@ -14,7 +14,7 @@ from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException
 
 from backend.database import Analysis
-from backend.uploads import open_image, read_limited
+from backend.uploads import open_image, read_limited, read_text
 from detectors.base import Band, Detection
 
 router = APIRouter(prefix="/api/v1", tags=["analyses"])
@@ -100,7 +100,7 @@ def detail(row: Analysis) -> AnalysisDetail:
     )
 
 
-def image_report(detection: Detection, file: dict[str, Any]) -> dict[str, Any]:
+def build_report(detection: Detection, file: dict[str, Any]) -> dict[str, Any]:
     heatmap = None
     if detection.heatmap_png:
         encoded = base64.b64encode(detection.heatmap_png).decode()
@@ -123,17 +123,49 @@ def image_report(detection: Detection, file: dict[str, Any]) -> dict[str, Any]:
                 }
             ],
         },
-        "explanation": {"heatmap_url": heatmap},
+        "explanation": {"heatmap_url": heatmap, **detection.explanation},
         "file": file,
         "limitations": detection.limitations,
     }
+
+
+def store(
+    session: Session,
+    modality: str,
+    content: bytes,
+    filename: str | None,
+    started: datetime,
+    detection: Detection,
+    facts: dict[str, Any],
+) -> AnalysisDetail:
+    """Save the hash and the report. The content itself is not kept."""
+    row = Analysis(
+        created_at=started,
+        completed_at=datetime.now(UTC),
+        modality=modality,
+        status="done",
+        sha256=hashlib.sha256(content).hexdigest(),
+        original_filename=(filename or "").replace("\x00", "")[:255] or None,
+        probability=detection.probability,
+        uncertainty=detection.uncertainty,
+        model_version=detection.version,
+        result=build_report(detection, facts),
+    )
+    session.add(row)
+    session.commit()
+    return detail(row)
+
+
+def limit_rate(request: Request) -> None:
+    client = request.client.host if request.client else "unknown"
+    request.app.state.rate_limiter.check(client)
 
 
 # Plain functions, so FastAPI runs the blocking work in worker threads.
 @router.post("/detect/image")
 def detect_image(request: Request, file: UploadFile, session: SessionDep) -> AnalysisDetail:
     state = request.app.state
-    state.rate_limiter.check(request.client.host if request.client else "unknown")
+    limit_rate(request)
     if state.image_detector is None:
         raise HTTPException(503, "The image model is not installed.")
 
@@ -143,21 +175,47 @@ def detect_image(request: Request, file: UploadFile, session: SessionDep) -> Ana
     started = datetime.now(UTC)
     detection = state.image_detector.detect(image)
 
-    row = Analysis(
-        created_at=started,
-        completed_at=datetime.now(UTC),
-        modality="image",
-        status="done",
-        sha256=hashlib.sha256(content).hexdigest(),
-        original_filename=(file.filename or "").replace("\x00", "")[:255] or None,
-        probability=detection.probability,
-        uncertainty=detection.uncertainty,
-        model_version=detection.version,
-        result=image_report(detection, facts),
-    )
-    session.add(row)
-    session.commit()
-    return detail(row)
+    return store(session, "image", content, file.filename, started, detection, facts)
+
+
+@router.post(
+    "/detect/text",
+    openapi_extra={
+        "requestBody": {
+            "required": True,
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "type": "object",
+                        "required": ["text"],
+                        "properties": {"text": {"type": "string"}},
+                    }
+                },
+                "multipart/form-data": {
+                    "schema": {
+                        "type": "object",
+                        "required": ["file"],
+                        "properties": {"file": {"type": "string", "format": "binary"}},
+                    }
+                },
+            },
+        }
+    },
+)
+def detect_text(
+    request: Request,
+    _: Annotated[None, Depends(limit_rate)],
+    source: Annotated[tuple[str, str | None], Depends(read_text)],
+    session: SessionDep,
+) -> AnalysisDetail:
+    detector = request.app.state.text_detector
+    if detector is None:
+        raise HTTPException(503, "The text model is not installed.")
+    text, name = source
+    started = datetime.now(UTC)
+    detection = detector.detect(text)
+    facts = {"format": "TXT" if name else "pasted", "characters": len(text)}
+    return store(session, "text", text.encode(), name, started, detection, facts)
 
 
 # Declared before /analysis/{analysis_id}, which would otherwise capture "history".

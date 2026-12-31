@@ -1,0 +1,14 @@
+{
+  "length_only": {
+    "roc_auc": 0.5177,
+    "recall_at_1pct_fpr": 0.0098
+  },
+  "shortcut": {
+    "roc_auc": 0.5982,
+    "recall_at_1pct_fpr": 0.025
+  },
+  "tfidf": {
+    "roc_auc": 0.9208,
+    "recall_at_1pct_fpr": 0.5621
+  }
+}

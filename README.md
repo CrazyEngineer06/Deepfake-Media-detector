@@ -2,7 +2,7 @@
 
 A non-commercial portfolio project that estimates whether an image, video or text was generated or manipulated by AI. The estimate is not proof.
 
-**Status:** Phase 2 of 7 complete. Detection of generated people works through a web page and an API. Text and video are not built yet, and the page covers images only. See [PLAYBOOK.md](PLAYBOOK.md) for the plan and [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) for the requirements.
+**Status:** Phase 3 of 7 complete. Detection of generated people and of AI-written English text works through a web page and an API. Video is not built yet. See [PLAYBOOK.md](PLAYBOOK.md) for the plan and [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) for the requirements.
 
 ## Generated-person detector (used by the API)
 
@@ -28,6 +28,36 @@ The model is a ViT-Small trained on 15,351 faces from eight files of [OpenFake](
 - **Damage (validation faces):** mild blur, half-size copies, JPEG quality 40 and simulated messaging-app copies flag at most 1% of real faces; strong blur flags 3.3%. Recall falls from 74% to about 50% after heavy compression.
 - **Content:** drawn and explicit images were removed by generator name and caption. OpenFake focuses on public figures and news. Fairness across groups of people has not been measured.
 - **Single run:** results come from one training seed.
+
+## Text detector
+
+It answers one question: *was this English text written by AI?* Below 50 words, or if the text is not English, it gives no verdict.
+
+The model is a DistilRoBERTa trained on [RAID](https://huggingface.co/datasets/liamdugan/raid): 8,565 human texts, and each epoch as many AI texts from seven models. Two model families (Cohere and Mistral) and one domain (reviews) were never used for training or tuning. A TF-IDF word model is the baseline. Both were tuned the same way.
+
+| Test | Texts (human / AI) | Model | ROC-AUC (95% interval) | AI flagged | AI called human | Human wrongly flagged |
+|---|---|---|---|---|---|---|
+| Familiar AI models and topics | 1,896 / 13,256 | **DistilRoBERTa** | 0.992 (0.991 to 0.994) | 72.7% | 0.5% | 0.1% |
+| | | TF-IDF | 0.969 (0.967 to 0.972) | 63.3% | 1.8% | 0.0% |
+| Unseen AI models | 1,896 / 7,601 | **DistilRoBERTa** | 0.961 (0.958 to 0.965) | 53.0% | 4.0% | 0.1% |
+| | | TF-IDF | 0.907 (0.901 to 0.912) | 39.1% | 7.4% | 0.0% |
+| Unseen topic (reviews) | 937 / 6,568 | **DistilRoBERTa** | 0.981 (0.978 to 0.985) | 85.6% | 0.1% | **1.9%** |
+| | | TF-IDF | 0.922 (0.915 to 0.928) | 61.6% | 0.7% | 1.8% |
+| HC3, ChatGPT answers | 2,000 / 2,000 | **DistilRoBERTa** | 0.997 (0.996 to 0.998) | 94.9% | 0.0% | 1.0% |
+| | | TF-IDF | 0.875 (0.864 to 0.884) | 26.3% | 1.3% | 1.4% |
+| AI text reworded by another model | 1,896 / 3,000 | **DistilRoBERTa** | 0.974 (0.971 to 0.977) | 49.7% | 1.8% | 0.1% |
+| AI text with synonyms swapped in | 1,896 / 3,000 | **DistilRoBERTa** | 0.971 (0.968 to 0.976) | 57.6% | 2.8% | 0.1% |
+
+The remaining texts are reported as inconclusive. "Unseen AI models" and the two reworded tests reuse the human texts of the first row.
+
+- **Current AI models are the main weakness.** RAID stops at GPT-4. Two texts written by a 2026 Claude model were tried by hand: one was inconclusive and one was called human. Two texts are an anecdote, not a measurement, but they fit the drop on unseen models.
+- **Many human texts get no verdict on unfamiliar topics:** 82% of reviews and 75% of HC3 answers are inconclusive. This is the price of few false accusations.
+- **The limits were changed once after seeing test results.** Set on RAID validation texts alone, the upper limit wrongly flagged 7.3% of human reviews and 4.2% of human HC3 answers. It is now also set on a separate half of HC3. Reviews were not used to choose it, so 1.9% is the best estimate for unfamiliar topics. HC3 is no longer a fully independent test.
+- **Length matters:** on validation texts cut to 50, 100 and 200 words, 35%, 69% and 73% of AI texts are flagged.
+- **Weakest models:** flagged shares per model and topic are in `evaluation.json`. Base models without chat tuning, such as Cohere, are missed most.
+- **Calibration:** the error is 0.03 on familiar texts but 0.36 on HC3, so the page shows a position on a scale, not a percentage.
+- **Shortcuts:** text is cleaned the same way for both classes. Passage length alone scores 0.518 and length with punctuation 0.598; TF-IDF scores 0.921 and DistilRoBERTa 0.970 on the same passages.
+- **Not measured:** fairness to non-native writers, which published work reports as a real problem, and AI text edited by people. Results come from one training seed.
 
 ## Whole-image detector (earlier model)
 
@@ -98,15 +128,16 @@ You need [uv](https://docs.astral.sh/uv/) and Docker. An NVIDIA GPU is optional 
    uv run uvicorn --factory backend.main:create_app
    ```
 
-4. Open <http://127.0.0.1:8000> to check a photo. The API is described at `/docs`, or send an image directly:
+4. Open <http://127.0.0.1:8000> to check a photo or a text. The API is described at `/docs`, or send a file directly:
 
    ```
    curl -F "file=@photo.jpg" http://127.0.0.1:8000/api/v1/detect/image
+   curl -F "file=@essay.txt" http://127.0.0.1:8000/api/v1/detect/text
    ```
 
-The trained weights are not in this repository. Without them the API starts, but image detection returns an error. To train them, run the steps below.
+The trained weights are not in this repository. Without them the API starts, but detection returns an error. To train them, run the steps below.
 
-Uploaded images are never stored. The database keeps the file's hash and name, the scores, and the report with its heatmap.
+Uploaded images and texts are never stored. The database keeps the hash and file name, the scores, and the report: a heatmap for images, statistics and passage positions for texts.
 
 ## Reproducing the generated-person model
 
@@ -119,6 +150,21 @@ uv run python -m detectors.image.train_faces configs/image_face_generated_vit_sm
 uv run python -m detectors.image.evaluate_faces image_face_generated_vit_small
 uv run python -m detectors.image.face_robustness image_face_generated_vit_small
 ```
+
+## Reproducing the text model
+
+Download [`train_none.csv`](https://dataset.raid-bench.xyz/train_none.csv) (802 MB) to `raid/raw/` and HC3's [`all.jsonl`](https://huggingface.co/datasets/Hello-SimpleAI/HC3) (74 MB) to `hc3/` in your data folder, and [distilroberta-base](https://huggingface.co/distilbert/distilroberta-base) to your model folder.
+
+```
+uv run python -m data.build_raid_manifest
+uv run python -m scripts.download_raid_attacks           # up to 300 MB of reworded texts
+uv run python -m detectors.text.baseline
+uv run python -m detectors.text.train configs/text_generated_distilroberta.yaml
+uv run python -m detectors.text.evaluate text_generated_tfidf
+uv run python -m detectors.text.evaluate text_generated_distilroberta
+```
+
+Training took about 20 minutes on a 4 GB RTX 2050.
 
 ## Reproducing the whole-image model
 

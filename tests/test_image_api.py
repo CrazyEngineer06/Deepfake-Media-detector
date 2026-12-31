@@ -51,7 +51,9 @@ def client():
         max_image_pixels=1_000_000,
         detections_per_minute=12,
     )
-    return TestClient(create_app(settings, StubDetector(), engine), raise_server_exceptions=False)
+    return TestClient(
+        create_app(settings, StubDetector(), engine, StubDetector()), raise_server_exceptions=False
+    )
 
 
 def encoded(format: str = "PNG", size=(300, 300), **options) -> bytes:

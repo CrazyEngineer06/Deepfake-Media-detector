@@ -1,6 +1,6 @@
 # HC3
 
-- **Use here:** cross-dataset text test. Never used for training or tuning
+- **Use here:** cross-dataset text test. Never used for training. Half of the questions help set the upper decision limit; the other half are only for testing
 - **Source:** <https://huggingface.co/datasets/Hello-SimpleAI/HC3>
 - **Licence:** CC BY-SA 4.0, or stricter where a source dataset is stricter
 - **Contents:** human and ChatGPT answers to the same questions
