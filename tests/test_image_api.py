@@ -178,3 +178,12 @@ def test_a_missing_probability_is_stored_as_null(client):
     assert body["result"]["scores"][0]["probability"] is None
     stored = client.get(f"/api/v1/analysis/{body['analysis_id']}").json()
     assert stored["result"] == body["result"]
+
+
+def test_the_upload_page_and_its_files_are_served(client):
+    page = client.get("/")
+    assert page.status_code == 200
+    assert "default-src 'self'" in page.headers["content-security-policy"]
+    for name in ("style.css", "app.js", "icon.svg"):
+        assert f"/static/{name}" in page.text
+        assert client.get(f"/static/{name}").status_code == 200

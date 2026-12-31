@@ -144,5 +144,9 @@ class GeneratedPersonDetector:
             uncertainty=level,
             reasons=reasons,
             heatmap_png=face_heatmap(cams, region_box(faces[0], rgb.size), rgb.size),
+            band_limits=tuple(
+                float(1 / (1 + np.exp(-limit / self.temperature)))
+                for limit in (self.low, self.high)
+            ),
             limitations=LIMITATIONS,
         )

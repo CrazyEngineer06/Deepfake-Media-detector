@@ -148,5 +148,9 @@ class SyntheticImageDetector:
             uncertainty=level,
             reasons=reasons,
             heatmap_png=self.heatmap(crops, logit, ensure_min_side(rgb).size),
+            band_limits=tuple(
+                float(1 / (1 + np.exp(-limit / self.temperature)))
+                for limit in (self.low, self.high)
+            ),
             limitations=LIMITATIONS,
         )

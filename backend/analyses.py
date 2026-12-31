@@ -26,6 +26,7 @@ class Score(BaseModel):
     question: str
     probability: float | None
     band: Band
+    band_limits: tuple[float, float] | None = None
 
 
 class Uncertainty(BaseModel):
@@ -118,6 +119,7 @@ def image_report(detection: Detection, file: dict[str, Any]) -> dict[str, Any]:
                     if detection.probability is None
                     else round(detection.probability, 4),
                     "band": detection.band,
+                    "band_limits": detection.band_limits,
                 }
             ],
         },

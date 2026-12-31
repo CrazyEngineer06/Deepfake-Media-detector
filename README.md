@@ -2,7 +2,7 @@
 
 A non-commercial portfolio project that estimates whether an image, video or text was generated or manipulated by AI. The estimate is not proof.
 
-**Status:** Phase 2 of 7 complete. Detection of generated people works through an API. Text, video and the web interface are not built yet. See [PLAYBOOK.md](PLAYBOOK.md) for the plan and [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) for the requirements.
+**Status:** Phase 2 of 7 complete. Detection of generated people works through a web page and an API. Text and video are not built yet, and the page covers images only. See [PLAYBOOK.md](PLAYBOOK.md) for the plan and [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) for the requirements.
 
 ## Generated-person detector (used by the API)
 
@@ -92,13 +92,13 @@ You need [uv](https://docs.astral.sh/uv/) and Docker. An NVIDIA GPU is optional 
    uv run alembic upgrade head
    ```
 
-3. Start the API:
+3. Start the server:
 
    ```
    uv run uvicorn --factory backend.main:create_app
    ```
 
-4. Open <http://127.0.0.1:8000/docs>, or send an image:
+4. Open <http://127.0.0.1:8000> to check a photo. The API is described at `/docs`, or send an image directly:
 
    ```
    curl -F "file=@photo.jpg" http://127.0.0.1:8000/api/v1/detect/image

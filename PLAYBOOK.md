@@ -387,6 +387,8 @@ If no face is found, return `inconclusive` with the reason rather than a confide
 
 **Build:** the six pages listed in `PROJECT_CONTEXT.md`, using React, Vite, Tailwind and Recharts.
 
+**Already there, 31 December 2026:** a plain HTML page for checking one photo, served by the API from `frontend/`. The React application replaces it in this phase.
+
 1. App shell, API client with typed responses, and shared loading, empty and error states.
 2. Shared result card: headline band, each score labelled with the question it answers, uncertainty, limitations.
 3. Image page: preview, heatmap overlay with opacity control, metadata.

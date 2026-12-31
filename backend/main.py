@@ -4,6 +4,8 @@ import logging
 from typing import Literal
 
 from fastapi import APIRouter, FastAPI, Request
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from sqlalchemy import Engine
 
@@ -11,13 +13,22 @@ from backend import analyses
 from backend.database import database_is_available, make_engine
 from backend.errors import install_error_handlers
 from backend.limits import RateLimiter, RequestSizeLimitMiddleware
-from common.config import Settings, get_settings
+from common.config import REPO_ROOT, Settings, get_settings
 from common.device import describe_device, select_device
 from common.logging import configure_logging
 from detectors.base import ImageDetector
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/v1")
+
+FRONTEND = REPO_ROOT / "frontend"
+PAGE_HEADERS = {  # the page may only load its own files and show local photos
+    "Content-Security-Policy": "default-src 'self'; img-src 'self' blob: data:; "
+    "style-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "no-referrer",
+    "Cache-Control": "no-cache",
+}
 
 
 class DeviceInfo(BaseModel):
@@ -44,6 +55,10 @@ def health(request: Request) -> Health:
         device=DeviceInfo(type=state.device.type, name=describe_device(state.device)),
         models={detector.name: detector.version} if detector else {},
     )
+
+
+def upload_page() -> FileResponse:
+    return FileResponse(FRONTEND / "index.html", headers=PAGE_HEADERS)
 
 
 def load_image_detector(settings: Settings, device) -> ImageDetector | None:
@@ -80,4 +95,6 @@ def create_app(
     install_error_handlers(app)
     app.include_router(router)
     app.include_router(analyses.router)
+    app.add_api_route("/", upload_page, include_in_schema=False)
+    app.mount("/static", StaticFiles(directory=FRONTEND), name="static")
     return app

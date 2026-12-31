@@ -79,7 +79,10 @@ def test_only_non_jpeg_images_get_an_extra_compression_pass():
 def test_bands_follow_the_thresholds(detector, monkeypatch):
     for logit, band in [(6, "likely_manipulated"), (0, "inconclusive"), (-6, "likely_authentic")]:
         monkeypatch.setattr(detector, "view_logits", lambda _, value=logit: np.full(5, value))
-        assert detector.detect(noise()).band == band
+        result = detector.detect(noise())
+        low, high = result.band_limits
+        assert result.band == band
+        assert (result.probability > high, result.probability < low) == (logit > 5, logit < -5)
 
 
 @pytest.mark.parametrize(

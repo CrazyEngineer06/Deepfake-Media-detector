@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Is this person real? AI photo check</title>
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Is this person real?</h1>
+    <p>Check a photo for signs that AI made the person in it.</p>
+  </header>
+
+  <main>
+    <section class="stage" id="stage" aria-label="Photo">
+      <label class="drop" id="drop" for="file">
+        <span class="drop-title">Drop a photo here</span>
+        <span>or choose one from your device. You can also paste it.</span>
+        <span class="button">Choose photo</span>
+        <span class="small">JPEG, PNG or WebP, up to 20 MB</span>
+      </label>
+      <input type="file" id="file" accept="image/jpeg,image/png,image/webp">
+      <figure id="figure" hidden>
+        <div class="photo" id="photo">
+          <img id="preview" alt="The photo you are checking">
+          <img id="heatmap" alt="" hidden>
+        </div>
+      </figure>
+      <div class="controls" id="controls" hidden>
+        <label class="slider" id="slider" hidden>
+          <span>Heatmap</span>
+          <input type="range" id="opacity" min="0" max="100" value="75">
+        </label>
+        <label class="button" for="file">Check another photo</label>
+      </div>
+    </section>
+
+    <section class="result" aria-live="polite">
+      <div id="intro">
+        <h2>How it works</h2>
+        <p>It finds the largest clear face, compares it with patterns learned from thousands of real and AI-made people, and shows how sure it is.</p>
+        <p>For the best result, use the original file. Screenshots and photos forwarded in chat apps lose detail.</p>
+        <p>The check runs on this computer. Your photo is not saved, only its file name and result.</p>
+      </div>
+
+      <div id="working" hidden>
+        <h2>Checking the photo</h2>
+        <progress aria-label="Checking"></progress>
+      </div>
+
+      <div id="problem" hidden>
+        <h2 id="problem-title"></h2>
+        <p id="problem-text"></p>
+      </div>
+
+      <div id="report" hidden>
+        <h2 id="verdict"></h2>
+        <p id="meaning"></p>
+        <div class="scale" id="scale">
+          <div class="score" id="score"><span id="score-text"></span></div>
+          <div class="zones" id="zones" aria-hidden="true">
+            <span class="real"></span><span class="unsure"></span><span class="ai"></span>
+          </div>
+          <div class="names" id="names" aria-hidden="true">
+            <span>Real</span><span>Can’t tell</span><span>AI</span>
+          </div>
+        </div>
+        <ul id="reasons"></ul>
+        <p id="heatmap-note" hidden>On the photo, red areas influenced this result most. They do not show where a photo was edited.</p>
+        <details>
+          <summary>What this check can miss</summary>
+          <ul id="limitations"></ul>
+          <p id="evidence" hidden>In tests on people from AI tools it had never seen, it flagged 36%, could not tell on 43%, and wrongly called 21% real. It wrongly flagged about 2% of real people.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <section class="recent" id="recent" hidden>
+    <h2>Recent checks</h2>
+    <table>
+      <thead><tr><th scope="col">Photo</th><th scope="col">Result</th><th scope="col">Checked</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+
+  <noscript><p>This page needs JavaScript to check photos.</p></noscript>
+  <script src="/static/app.js"></script>
+</body>
+</html>

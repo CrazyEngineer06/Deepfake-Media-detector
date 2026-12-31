@@ -18,6 +18,7 @@ class Detection:
     uncertainty: Literal["low", "medium", "high"]
     reasons: list[str] = field(default_factory=list)
     heatmap_png: bytes | None = None
+    band_limits: tuple[float, float] | None = None  # probabilities where the bands change
     limitations: list[str] = field(default_factory=list)
 
 
