@@ -23,7 +23,7 @@ class Settings(BaseSettings):
     max_image_bytes: int = Field(default=20 * 1024 * 1024, gt=0)
     max_image_pixels: int = Field(default=50_000_000, gt=0)
     detections_per_minute: int = Field(default=30, gt=0)
-    image_model: str = "image_synthetic_vit_small"
+    image_model: str = "image_face_generated_vit_small"
 
     db_host: str = "127.0.0.1"
     db_port: int = 5432

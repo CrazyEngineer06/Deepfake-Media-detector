@@ -34,6 +34,7 @@ class StubDetector:
             band="likely_manipulated",
             uncertainty="low",
             heatmap_png=b"png",
+            limitations=["An estimate, not proof."],
         )
 
 
@@ -160,3 +161,20 @@ def test_rate_limit_is_per_client_and_expires():
     assert error.value.headers == {"Retry-After": "61"}
     now[0] = 60.0
     limiter.check("a")
+
+
+def test_a_missing_probability_is_stored_as_null(client):
+    detector = client.app.state.image_detector
+    detector.detect = lambda _image: Detection(
+        model="stub",
+        version="v0",
+        question="person_generated",
+        probability=None,
+        band="inconclusive",
+        uncertainty="high",
+        reasons=["No clear face was found."],
+    )
+    body = upload(client, encoded()).json()
+    assert body["result"]["scores"][0]["probability"] is None
+    stored = client.get(f"/api/v1/analysis/{body['analysis_id']}").json()
+    assert stored["result"] == body["result"]

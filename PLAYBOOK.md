@@ -171,7 +171,7 @@ One `analyses` table: `id`, `created_at`, `completed_at`, `modality`, `status`, 
 | **Tiny-GenImage** | First image model | CC BY-NC-SA 4.0, open | 8.4 GB | 35,000 images: 17,500 real and 2,500 from each of 7 generators. SD 1.4 is listed but absent |
 | **CommunityForensics-Small** | Better generalisation | CC BY-NC-SA 4.0, open | 260 GB | 278K generated images from 4,803 generators, plus 278K real. Use selected shards only, after filtering out held-out generators (Phase 2, next improvement) |
 | **CommunityForensics-Eval** | External image test | CC BY-NC-SA 4.0, open | 206 GB | 21 generators. Stream a fixed sample |
-| **OpenFake** | Test on newer generators | CC BY-NC 4.0, open | 3.4 TB (core) | Stream a small sample only |
+| **OpenFake** | Train and test `image_face_generated` on people | CC BY-NC 4.0, open | 3.4 TB (core) | 66.6 GB sample; raw files deleted after cropping |
 | **FFHQ** | Real faces for `image_face` | CC BY-NC-SA 4.0; open. Not for facial recognition work | 89 GB at 1024 px; 2 GB at 128 px | 70,000 faces. Download only part of the 1024 px set; 128 px is too small |
 | **LAV-DF** | Video training and test | Non-commercial research and education; Hugging Face login, automatic approval. **Also binds you to VoxCeleb2's terms** | 25.6 GB | Lip-sync and audio edits, **not face swaps** |
 | *FaceForensics++, Celeb-DF v2, DeepSpeak* | Optional, later | Request forms; FaceForensics++ and DeepSpeak ask for a supervisor | – | Only with a real supervisor. Would add a true face-swap test |
@@ -314,7 +314,9 @@ Before the full run, confirm the model can overfit 64 images. If it can't, there
 - The heatmap passes the deletion test: hiding the hottest fifth of patches weakens the verdict 1.9 times as much as hiding a random fifth, and matters more in 68% of images. The normal BigGAN result is partly due to this effect.
 - Calibration changed little (temperature 0.995), and probabilities are poorly calibrated on Midjourney (calibration error 0.12).
 
-**Next improvement:** add CommunityForensics-Small shards and stronger blur augmentation. Many generators usually matter more than many images from a few.
+**Update, 31 December 2026.** At the owner's request the API now uses a new model, `image_face_generated`, trained only on people from OpenFake (66.6 GB sample). It is much better on people than the first model on Reddit images (ROC-AUC 0.880 against 0.669) and flags fewer real people, but still flags only about a third of people made by unseen generators. See the README. It is separate from the planned `image_face` model for face swaps.
+
+**Next improvement for the whole-image model:** add CommunityForensics-Small shards and stronger blur augmentation. Many generators usually matter more than many images from a few.
 
 **Protect the unseen test first.** With 4,803 generators, these shards may include the held-out ones. Before training:
 

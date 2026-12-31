@@ -1,0 +1,1139 @@
+{
+  "temperature": 2.0939,
+  "low": -1.4771,
+  "high": 5.1219,
+  "validation": {
+    "real": 558,
+    "generated": 531,
+    "new": {
+      "roc_auc": {
+        "value": 0.967,
+        "ci95": [
+          0.9574,
+          0.9747
+        ]
+      },
+      "recall_at_1pct_fpr": {
+        "value": 0.7043,
+        "ci95": [
+          0.5945,
+          0.7891
+        ]
+      },
+      "recall": {
+        "value": 0.7043,
+        "ci95": [
+          0.6685,
+          0.7383
+        ]
+      },
+      "false_positive_rate": {
+        "value": 0.009,
+        "ci95": [
+          0.0036,
+          0.0179
+        ]
+      },
+      "ece": {
+        "value": 0.0387,
+        "ci95": [
+          0.0328,
+          0.0562
+        ]
+      },
+      "bands_real": {
+        "likely_authentic": 0.8297,
+        "inconclusive": 0.1613,
+        "likely_manipulated": 0.009
+      },
+      "bands_generated": {
+        "likely_authentic": 0.0508,
+        "inconclusive": 0.2448,
+        "likely_manipulated": 0.7043
+      },
+      "bands_by_source": {
+        "chroma": {
+          "images": 12,
+          "likely_authentic": 0.1667,
+          "inconclusive": 0.25,
+          "likely_manipulated": 0.5833
+        },
+        "cyberrealistic-xl-v9.0": {
+          "images": 9,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.2222,
+          "likely_manipulated": 0.7778
+        },
+        "dalle-3": {
+          "images": 13,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.0769,
+          "likely_manipulated": 0.9231
+        },
+        "flux-1.1-pro": {
+          "images": 15,
+          "likely_authentic": 0.2,
+          "inconclusive": 0.0667,
+          "likely_manipulated": 0.7333
+        },
+        "flux-amateursnapshotphotos": {
+          "images": 15,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.3333,
+          "likely_manipulated": 0.6667
+        },
+        "flux-mvc5000": {
+          "images": 9,
+          "likely_authentic": 0.1111,
+          "inconclusive": 0.2222,
+          "likely_manipulated": 0.6667
+        },
+        "flux-realism": {
+          "images": 11,
+          "likely_authentic": 0.0909,
+          "inconclusive": 0.5455,
+          "likely_manipulated": 0.3636
+        },
+        "flux.1-dev": {
+          "images": 17,
+          "likely_authentic": 0.0588,
+          "inconclusive": 0.1765,
+          "likely_manipulated": 0.7647
+        },
+        "flux.1-schnell": {
+          "images": 12,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.0,
+          "likely_manipulated": 1.0
+        },
+        "flux.2-dev": {
+          "images": 13,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.2308,
+          "likely_manipulated": 0.7692
+        },
+        "flux.2-klein-4b": {
+          "images": 18,
+          "likely_authentic": 0.1111,
+          "inconclusive": 0.5,
+          "likely_manipulated": 0.3889
+        },
+        "flux.2-klein-base-4b": {
+          "images": 18,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.0,
+          "likely_manipulated": 1.0
+        },
+        "gpt-image-1": {
+          "images": 13,
+          "likely_authentic": 0.0769,
+          "inconclusive": 0.3077,
+          "likely_manipulated": 0.6154
+        },
+        "grok-2-image-1212": {
+          "images": 19,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.2632,
+          "likely_manipulated": 0.7368
+        },
+        "hidream-i1-full": {
+          "images": 13,
+          "likely_authentic": 0.1538,
+          "inconclusive": 0.2308,
+          "likely_manipulated": 0.6154
+        },
+        "ideogram-3.0": {
+          "images": 11,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.2727,
+          "likely_manipulated": 0.7273
+        },
+        "imagen-3.0-002": {
+          "images": 20,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.35,
+          "likely_manipulated": 0.65
+        },
+        "imagen-4.0": {
+          "images": 10,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.5,
+          "likely_manipulated": 0.5
+        },
+        "kolors-v1.0": {
+          "images": 4,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.0,
+          "likely_manipulated": 1.0
+        },
+        "laion": {
+          "images": 408,
+          "likely_authentic": 0.7966,
+          "inconclusive": 0.1936,
+          "likely_manipulated": 0.0098
+        },
+        "midjourney-6": {
+          "images": 3,
+          "likely_authentic": 0.3333,
+          "inconclusive": 0.6667,
+          "likely_manipulated": 0.0
+        },
+        "mystic": {
+          "images": 15,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.3333,
+          "likely_manipulated": 0.6667
+        },
+        "nano-banana-2": {
+          "images": 4,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.25,
+          "likely_manipulated": 0.75
+        },
+        "pexels": {
+          "images": 150,
+          "likely_authentic": 0.92,
+          "inconclusive": 0.0733,
+          "likely_manipulated": 0.0067
+        },
+        "playground-v2.5-1024px-aesthetic": {
+          "images": 26,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.1923,
+          "likely_manipulated": 0.8077
+        },
+        "qwen-image": {
+          "images": 12,
+          "likely_authentic": 0.3333,
+          "inconclusive": 0.4167,
+          "likely_manipulated": 0.25
+        },
+        "realistic_vision_v5.1_novae": {
+          "images": 16,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.125,
+          "likely_manipulated": 0.875
+        },
+        "sd-1.5": {
+          "images": 9,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.5556,
+          "likely_manipulated": 0.4444
+        },
+        "sd-1.5-dreamshaper": {
+          "images": 10,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.0,
+          "likely_manipulated": 1.0
+        },
+        "sd-1.5-epicdream": {
+          "images": 14,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.2857,
+          "likely_manipulated": 0.7143
+        },
+        "sd-2.1": {
+          "images": 10,
+          "likely_authentic": 0.1,
+          "inconclusive": 0.1,
+          "likely_manipulated": 0.8
+        },
+        "sd-3.5": {
+          "images": 12,
+          "likely_authentic": 0.1667,
+          "inconclusive": 0.1667,
+          "likely_manipulated": 0.6667
+        },
+        "sd-turbo": {
+          "images": 10,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.2,
+          "likely_manipulated": 0.8
+        },
+        "sd-xl-v1.0-vae-fix": {
+          "images": 3,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.0,
+          "likely_manipulated": 1.0
+        },
+        "sdxl": {
+          "images": 15,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.0,
+          "likely_manipulated": 1.0
+        },
+        "sdxl-1.0": {
+          "images": 4,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.25,
+          "likely_manipulated": 0.75
+        },
+        "sdxl-epic-realism": {
+          "images": 11,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.1818,
+          "likely_manipulated": 0.8182
+        },
+        "sdxl-juggernaut": {
+          "images": 21,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.1905,
+          "likely_manipulated": 0.8095
+        },
+        "sdxl-realvis-v5": {
+          "images": 16,
+          "likely_authentic": 0.1875,
+          "inconclusive": 0.6875,
+          "likely_manipulated": 0.125
+        },
+        "sdxl-touchofrealism": {
+          "images": 10,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.0,
+          "likely_manipulated": 1.0
+        },
+        "sdxl-turbo": {
+          "images": 6,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.3333,
+          "likely_manipulated": 0.6667
+        },
+        "seedream-v4.0": {
+          "images": 5,
+          "likely_authentic": 0.2,
+          "inconclusive": 0.6,
+          "likely_manipulated": 0.2
+        },
+        "seedream-v4.5": {
+          "images": 6,
+          "likely_authentic": 0.3333,
+          "inconclusive": 0.3333,
+          "likely_manipulated": 0.3333
+        },
+        "stable-diffusion-v1-4": {
+          "images": 10,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.3,
+          "likely_manipulated": 0.7
+        },
+        "stable-diffusion-v1-5": {
+          "images": 8,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.375,
+          "likely_manipulated": 0.625
+        },
+        "stable-diffusion-xl-base-1.0": {
+          "images": 20,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.1,
+          "likely_manipulated": 0.9
+        },
+        "wan-video-2.2": {
+          "images": 3,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.3333,
+          "likely_manipulated": 0.6667
+        }
+      }
+    },
+    "old": {
+      "roc_auc": {
+        "value": 0.7501,
+        "ci95": [
+          0.7223,
+          0.7816
+        ]
+      },
+      "recall_at_1pct_fpr": {
+        "value": 0.1375,
+        "ci95": [
+          0.0865,
+          0.1677
+        ]
+      },
+      "recall": {
+        "value": 0.3446,
+        "ci95": [
+          0.3088,
+          0.3842
+        ]
+      },
+      "false_positive_rate": {
+        "value": 0.0753,
+        "ci95": [
+          0.0537,
+          0.095
+        ]
+      },
+      "ece": {
+        "value": 0.2413,
+        "ci95": [
+          0.2222,
+          0.2672
+        ]
+      },
+      "bands_real": {
+        "likely_authentic": 0.6559,
+        "inconclusive": 0.2688,
+        "likely_manipulated": 0.0753
+      },
+      "bands_generated": {
+        "likely_authentic": 0.2863,
+        "inconclusive": 0.3691,
+        "likely_manipulated": 0.3446
+      },
+      "bands_by_source": {
+        "chroma": {
+          "images": 12,
+          "likely_authentic": 0.25,
+          "inconclusive": 0.4167,
+          "likely_manipulated": 0.3333
+        },
+        "cyberrealistic-xl-v9.0": {
+          "images": 9,
+          "likely_authentic": 0.2222,
+          "inconclusive": 0.5556,
+          "likely_manipulated": 0.2222
+        },
+        "dalle-3": {
+          "images": 13,
+          "likely_authentic": 0.1538,
+          "inconclusive": 0.6154,
+          "likely_manipulated": 0.2308
+        },
+        "flux-1.1-pro": {
+          "images": 15,
+          "likely_authentic": 0.1333,
+          "inconclusive": 0.7333,
+          "likely_manipulated": 0.1333
+        },
+        "flux-amateursnapshotphotos": {
+          "images": 15,
+          "likely_authentic": 0.4,
+          "inconclusive": 0.4,
+          "likely_manipulated": 0.2
+        },
+        "flux-mvc5000": {
+          "images": 9,
+          "likely_authentic": 0.5556,
+          "inconclusive": 0.3333,
+          "likely_manipulated": 0.1111
+        },
+        "flux-realism": {
+          "images": 11,
+          "likely_authentic": 0.4545,
+          "inconclusive": 0.4545,
+          "likely_manipulated": 0.0909
+        },
+        "flux.1-dev": {
+          "images": 17,
+          "likely_authentic": 0.5294,
+          "inconclusive": 0.1765,
+          "likely_manipulated": 0.2941
+        },
+        "flux.1-schnell": {
+          "images": 12,
+          "likely_authentic": 0.3333,
+          "inconclusive": 0.4167,
+          "likely_manipulated": 0.25
+        },
+        "flux.2-dev": {
+          "images": 13,
+          "likely_authentic": 0.0769,
+          "inconclusive": 0.5385,
+          "likely_manipulated": 0.3846
+        },
+        "flux.2-klein-4b": {
+          "images": 18,
+          "likely_authentic": 0.9444,
+          "inconclusive": 0.0556,
+          "likely_manipulated": 0.0
+        },
+        "flux.2-klein-base-4b": {
+          "images": 18,
+          "likely_authentic": 0.2778,
+          "inconclusive": 0.5,
+          "likely_manipulated": 0.2222
+        },
+        "gpt-image-1": {
+          "images": 13,
+          "likely_authentic": 0.3846,
+          "inconclusive": 0.2308,
+          "likely_manipulated": 0.3846
+        },
+        "grok-2-image-1212": {
+          "images": 19,
+          "likely_authentic": 0.5263,
+          "inconclusive": 0.4737,
+          "likely_manipulated": 0.0
+        },
+        "hidream-i1-full": {
+          "images": 13,
+          "likely_authentic": 0.3846,
+          "inconclusive": 0.4615,
+          "likely_manipulated": 0.1538
+        },
+        "ideogram-3.0": {
+          "images": 11,
+          "likely_authentic": 0.0909,
+          "inconclusive": 0.8182,
+          "likely_manipulated": 0.0909
+        },
+        "imagen-3.0-002": {
+          "images": 20,
+          "likely_authentic": 0.5,
+          "inconclusive": 0.3,
+          "likely_manipulated": 0.2
+        },
+        "imagen-4.0": {
+          "images": 10,
+          "likely_authentic": 0.3,
+          "inconclusive": 0.6,
+          "likely_manipulated": 0.1
+        },
+        "kolors-v1.0": {
+          "images": 4,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.75,
+          "likely_manipulated": 0.25
+        },
+        "laion": {
+          "images": 408,
+          "likely_authentic": 0.7353,
+          "inconclusive": 0.2206,
+          "likely_manipulated": 0.0441
+        },
+        "midjourney-6": {
+          "images": 3,
+          "likely_authentic": 0.6667,
+          "inconclusive": 0.3333,
+          "likely_manipulated": 0.0
+        },
+        "mystic": {
+          "images": 15,
+          "likely_authentic": 0.1333,
+          "inconclusive": 0.5333,
+          "likely_manipulated": 0.3333
+        },
+        "nano-banana-2": {
+          "images": 4,
+          "likely_authentic": 0.75,
+          "inconclusive": 0.25,
+          "likely_manipulated": 0.0
+        },
+        "pexels": {
+          "images": 150,
+          "likely_authentic": 0.44,
+          "inconclusive": 0.4,
+          "likely_manipulated": 0.16
+        },
+        "playground-v2.5-1024px-aesthetic": {
+          "images": 26,
+          "likely_authentic": 0.2692,
+          "inconclusive": 0.5385,
+          "likely_manipulated": 0.1923
+        },
+        "qwen-image": {
+          "images": 12,
+          "likely_authentic": 0.3333,
+          "inconclusive": 0.6667,
+          "likely_manipulated": 0.0
+        },
+        "realistic_vision_v5.1_novae": {
+          "images": 16,
+          "likely_authentic": 0.125,
+          "inconclusive": 0.375,
+          "likely_manipulated": 0.5
+        },
+        "sd-1.5": {
+          "images": 9,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.0,
+          "likely_manipulated": 1.0
+        },
+        "sd-1.5-dreamshaper": {
+          "images": 10,
+          "likely_authentic": 0.2,
+          "inconclusive": 0.3,
+          "likely_manipulated": 0.5
+        },
+        "sd-1.5-epicdream": {
+          "images": 14,
+          "likely_authentic": 0.4286,
+          "inconclusive": 0.4286,
+          "likely_manipulated": 0.1429
+        },
+        "sd-2.1": {
+          "images": 10,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.2,
+          "likely_manipulated": 0.8
+        },
+        "sd-3.5": {
+          "images": 12,
+          "likely_authentic": 0.25,
+          "inconclusive": 0.4167,
+          "likely_manipulated": 0.3333
+        },
+        "sd-turbo": {
+          "images": 10,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.1,
+          "likely_manipulated": 0.9
+        },
+        "sd-xl-v1.0-vae-fix": {
+          "images": 3,
+          "likely_authentic": 0.3333,
+          "inconclusive": 0.3333,
+          "likely_manipulated": 0.3333
+        },
+        "sdxl": {
+          "images": 15,
+          "likely_authentic": 0.2,
+          "inconclusive": 0.2,
+          "likely_manipulated": 0.6
+        },
+        "sdxl-1.0": {
+          "images": 4,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.25,
+          "likely_manipulated": 0.75
+        },
+        "sdxl-epic-realism": {
+          "images": 11,
+          "likely_authentic": 0.2727,
+          "inconclusive": 0.2727,
+          "likely_manipulated": 0.4545
+        },
+        "sdxl-juggernaut": {
+          "images": 21,
+          "likely_authentic": 0.1429,
+          "inconclusive": 0.2381,
+          "likely_manipulated": 0.619
+        },
+        "sdxl-realvis-v5": {
+          "images": 16,
+          "likely_authentic": 0.1875,
+          "inconclusive": 0.375,
+          "likely_manipulated": 0.4375
+        },
+        "sdxl-touchofrealism": {
+          "images": 10,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.1,
+          "likely_manipulated": 0.9
+        },
+        "sdxl-turbo": {
+          "images": 6,
+          "likely_authentic": 0.1667,
+          "inconclusive": 0.0,
+          "likely_manipulated": 0.8333
+        },
+        "seedream-v4.0": {
+          "images": 5,
+          "likely_authentic": 0.8,
+          "inconclusive": 0.2,
+          "likely_manipulated": 0.0
+        },
+        "seedream-v4.5": {
+          "images": 6,
+          "likely_authentic": 1.0,
+          "inconclusive": 0.0,
+          "likely_manipulated": 0.0
+        },
+        "stable-diffusion-v1-4": {
+          "images": 10,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.0,
+          "likely_manipulated": 1.0
+        },
+        "stable-diffusion-v1-5": {
+          "images": 8,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.0,
+          "likely_manipulated": 1.0
+        },
+        "stable-diffusion-xl-base-1.0": {
+          "images": 20,
+          "likely_authentic": 0.05,
+          "inconclusive": 0.5,
+          "likely_manipulated": 0.45
+        },
+        "wan-video-2.2": {
+          "images": 3,
+          "likely_authentic": 0.3333,
+          "inconclusive": 0.0,
+          "likely_manipulated": 0.6667
+        }
+      }
+    }
+  },
+  "test_unseen": {
+    "real": 70,
+    "generated": 2804,
+    "new": {
+      "roc_auc": {
+        "value": 0.793,
+        "ci95": [
+          0.7567,
+          0.8324
+        ]
+      },
+      "recall_at_1pct_fpr": {
+        "value": 0.1883,
+        "ci95": [
+          0.1762,
+          0.4269
+        ]
+      },
+      "recall": {
+        "value": 0.3616,
+        "ci95": [
+          0.3452,
+          0.3798
+        ]
+      },
+      "false_positive_rate": {
+        "value": 0.0286,
+        "ci95": [
+          0.0,
+          0.0714
+        ]
+      },
+      "ece": {
+        "value": 0.3054,
+        "ci95": [
+          0.2926,
+          0.3152
+        ]
+      },
+      "bands_real": {
+        "likely_authentic": 0.5714,
+        "inconclusive": 0.4,
+        "likely_manipulated": 0.0286
+      },
+      "bands_generated": {
+        "likely_authentic": 0.2061,
+        "inconclusive": 0.4322,
+        "likely_manipulated": 0.3616
+      },
+      "bands_by_source": {
+        "aurora-20-1-25": {
+          "images": 13,
+          "likely_authentic": 0.0769,
+          "inconclusive": 0.4615,
+          "likely_manipulated": 0.4615
+        },
+        "docci": {
+          "images": 30,
+          "likely_authentic": 0.3333,
+          "inconclusive": 0.6333,
+          "likely_manipulated": 0.0333
+        },
+        "ernie-image": {
+          "images": 27,
+          "likely_authentic": 0.1111,
+          "inconclusive": 0.2963,
+          "likely_manipulated": 0.5926
+        },
+        "ernie-image-turbo": {
+          "images": 49,
+          "likely_authentic": 0.2041,
+          "inconclusive": 0.2041,
+          "likely_manipulated": 0.5918
+        },
+        "flux.2-klein-9b": {
+          "images": 910,
+          "likely_authentic": 0.311,
+          "inconclusive": 0.5231,
+          "likely_manipulated": 0.1659
+        },
+        "frames-23-1-25": {
+          "images": 4,
+          "likely_authentic": 0.5,
+          "inconclusive": 0.25,
+          "likely_manipulated": 0.25
+        },
+        "gpt-image-1.5": {
+          "images": 283,
+          "likely_authentic": 0.1943,
+          "inconclusive": 0.4664,
+          "likely_manipulated": 0.3392
+        },
+        "gpt-image-2": {
+          "images": 21,
+          "likely_authentic": 0.1905,
+          "inconclusive": 0.5238,
+          "likely_manipulated": 0.2857
+        },
+        "halfmoon-4-4-25": {
+          "images": 5,
+          "likely_authentic": 0.6,
+          "inconclusive": 0.2,
+          "likely_manipulated": 0.2
+        },
+        "ideogram-2.0": {
+          "images": 9,
+          "likely_authentic": 0.2222,
+          "inconclusive": 0.5556,
+          "likely_manipulated": 0.2222
+        },
+        "imagenet": {
+          "images": 40,
+          "likely_authentic": 0.75,
+          "inconclusive": 0.225,
+          "likely_manipulated": 0.025
+        },
+        "lumina-17-2-25": {
+          "images": 7,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.1429,
+          "likely_manipulated": 0.8571
+        },
+        "midjourney-7": {
+          "images": 229,
+          "likely_authentic": 0.1572,
+          "inconclusive": 0.4367,
+          "likely_manipulated": 0.4061
+        },
+        "nano-banana-pro": {
+          "images": 15,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.3333,
+          "likely_manipulated": 0.6667
+        },
+        "recraft-v2": {
+          "images": 7,
+          "likely_authentic": 0.1429,
+          "inconclusive": 0.7143,
+          "likely_manipulated": 0.1429
+        },
+        "recraft-v3": {
+          "images": 36,
+          "likely_authentic": 0.6667,
+          "inconclusive": 0.3056,
+          "likely_manipulated": 0.0278
+        },
+        "seedream-v5.0": {
+          "images": 34,
+          "likely_authentic": 0.0882,
+          "inconclusive": 0.6471,
+          "likely_manipulated": 0.2647
+        },
+        "sora-2": {
+          "images": 22,
+          "likely_authentic": 0.1818,
+          "inconclusive": 0.3636,
+          "likely_manipulated": 0.4545
+        },
+        "veo-3": {
+          "images": 112,
+          "likely_authentic": 0.0804,
+          "inconclusive": 0.375,
+          "likely_manipulated": 0.5446
+        },
+        "wan-video-2.5": {
+          "images": 66,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.1818,
+          "likely_manipulated": 0.8182
+        },
+        "z-image-turbo": {
+          "images": 955,
+          "likely_authentic": 0.1445,
+          "inconclusive": 0.3728,
+          "likely_manipulated": 0.4827
+        }
+      }
+    },
+    "old": {
+      "roc_auc": {
+        "value": 0.7278,
+        "ci95": [
+          0.6676,
+          0.7775
+        ]
+      },
+      "recall_at_1pct_fpr": {
+        "value": 0.1098,
+        "ci95": [
+          0.0981,
+          0.2711
+        ]
+      },
+      "recall": {
+        "value": 0.2265,
+        "ci95": [
+          0.2118,
+          0.2397
+        ]
+      },
+      "false_positive_rate": {
+        "value": 0.0286,
+        "ci95": [
+          0.0,
+          0.0857
+        ]
+      },
+      "ece": {
+        "value": 0.6834,
+        "ci95": [
+          0.6705,
+          0.6972
+        ]
+      },
+      "bands_real": {
+        "likely_authentic": 0.7714,
+        "inconclusive": 0.2,
+        "likely_manipulated": 0.0286
+      },
+      "bands_generated": {
+        "likely_authentic": 0.5082,
+        "inconclusive": 0.2653,
+        "likely_manipulated": 0.2265
+      },
+      "bands_by_source": {
+        "aurora-20-1-25": {
+          "images": 13,
+          "likely_authentic": 0.7692,
+          "inconclusive": 0.1538,
+          "likely_manipulated": 0.0769
+        },
+        "docci": {
+          "images": 30,
+          "likely_authentic": 0.5,
+          "inconclusive": 0.4333,
+          "likely_manipulated": 0.0667
+        },
+        "ernie-image": {
+          "images": 27,
+          "likely_authentic": 0.4074,
+          "inconclusive": 0.4074,
+          "likely_manipulated": 0.1852
+        },
+        "ernie-image-turbo": {
+          "images": 49,
+          "likely_authentic": 0.5918,
+          "inconclusive": 0.3265,
+          "likely_manipulated": 0.0816
+        },
+        "flux.2-klein-9b": {
+          "images": 910,
+          "likely_authentic": 0.8747,
+          "inconclusive": 0.1099,
+          "likely_manipulated": 0.0154
+        },
+        "frames-23-1-25": {
+          "images": 4,
+          "likely_authentic": 0.25,
+          "inconclusive": 0.75,
+          "likely_manipulated": 0.0
+        },
+        "gpt-image-1.5": {
+          "images": 283,
+          "likely_authentic": 0.8233,
+          "inconclusive": 0.1166,
+          "likely_manipulated": 0.0601
+        },
+        "gpt-image-2": {
+          "images": 21,
+          "likely_authentic": 0.7143,
+          "inconclusive": 0.2381,
+          "likely_manipulated": 0.0476
+        },
+        "halfmoon-4-4-25": {
+          "images": 5,
+          "likely_authentic": 0.2,
+          "inconclusive": 0.6,
+          "likely_manipulated": 0.2
+        },
+        "ideogram-2.0": {
+          "images": 9,
+          "likely_authentic": 0.1111,
+          "inconclusive": 0.5556,
+          "likely_manipulated": 0.3333
+        },
+        "imagenet": {
+          "images": 40,
+          "likely_authentic": 0.975,
+          "inconclusive": 0.025,
+          "likely_manipulated": 0.0
+        },
+        "lumina-17-2-25": {
+          "images": 7,
+          "likely_authentic": 0.0,
+          "inconclusive": 0.1429,
+          "likely_manipulated": 0.8571
+        },
+        "midjourney-7": {
+          "images": 229,
+          "likely_authentic": 0.2576,
+          "inconclusive": 0.4716,
+          "likely_manipulated": 0.2707
+        },
+        "nano-banana-pro": {
+          "images": 15,
+          "likely_authentic": 0.1333,
+          "inconclusive": 0.2667,
+          "likely_manipulated": 0.6
+        },
+        "recraft-v2": {
+          "images": 7,
+          "likely_authentic": 0.4286,
+          "inconclusive": 0.5714,
+          "likely_manipulated": 0.0
+        },
+        "recraft-v3": {
+          "images": 36,
+          "likely_authentic": 0.6389,
+          "inconclusive": 0.25,
+          "likely_manipulated": 0.1111
+        },
+        "seedream-v5.0": {
+          "images": 34,
+          "likely_authentic": 0.6765,
+          "inconclusive": 0.2059,
+          "likely_manipulated": 0.1176
+        },
+        "sora-2": {
+          "images": 22,
+          "likely_authentic": 0.5455,
+          "inconclusive": 0.2727,
+          "likely_manipulated": 0.1818
+        },
+        "veo-3": {
+          "images": 112,
+          "likely_authentic": 0.2768,
+          "inconclusive": 0.4464,
+          "likely_manipulated": 0.2768
+        },
+        "wan-video-2.5": {
+          "images": 66,
+          "likely_authentic": 0.1364,
+          "inconclusive": 0.2576,
+          "likely_manipulated": 0.6061
+        },
+        "z-image-turbo": {
+          "images": 955,
+          "likely_authentic": 0.1738,
+          "inconclusive": 0.377,
+          "likely_manipulated": 0.4492
+        }
+      }
+    }
+  },
+  "test_reddit": {
+    "real": 229,
+    "generated": 1928,
+    "new": {
+      "roc_auc": {
+        "value": 0.8804,
+        "ci95": [
+          0.8603,
+          0.9025
+        ]
+      },
+      "recall_at_1pct_fpr": {
+        "value": 0.362,
+        "ci95": [
+          0.2707,
+          0.4164
+        ]
+      },
+      "recall": {
+        "value": 0.3714,
+        "ci95": [
+          0.3454,
+          0.3968
+        ]
+      },
+      "false_positive_rate": {
+        "value": 0.0175,
+        "ci95": [
+          0.0044,
+          0.0349
+        ]
+      },
+      "ece": {
+        "value": 0.2648,
+        "ci95": [
+          0.25,
+          0.2758
+        ]
+      },
+      "bands_real": {
+        "likely_authentic": 0.7991,
+        "inconclusive": 0.1834,
+        "likely_manipulated": 0.0175
+      },
+      "bands_generated": {
+        "likely_authentic": 0.2064,
+        "inconclusive": 0.4222,
+        "likely_manipulated": 0.3714
+      },
+      "bands_by_source": {
+        "reddit": {
+          "images": 2157,
+          "likely_authentic": 0.2694,
+          "inconclusive": 0.3968,
+          "likely_manipulated": 0.3338
+        }
+      }
+    },
+    "old": {
+      "roc_auc": {
+        "value": 0.6688,
+        "ci95": [
+          0.6364,
+          0.7036
+        ]
+      },
+      "recall_at_1pct_fpr": {
+        "value": 0.0711,
+        "ci95": [
+          0.0244,
+          0.1381
+        ]
+      },
+      "recall": {
+        "value": 0.3579,
+        "ci95": [
+          0.3339,
+          0.3766
+        ]
+      },
+      "false_positive_rate": {
+        "value": 0.1354,
+        "ci95": [
+          0.0873,
+          0.1834
+        ]
+      },
+      "ece": {
+        "value": 0.4433,
+        "ci95": [
+          0.4302,
+          0.4625
+        ]
+      },
+      "bands_real": {
+        "likely_authentic": 0.4192,
+        "inconclusive": 0.4454,
+        "likely_manipulated": 0.1354
+      },
+      "bands_generated": {
+        "likely_authentic": 0.2391,
+        "inconclusive": 0.403,
+        "likely_manipulated": 0.3579
+      },
+      "bands_by_source": {
+        "reddit": {
+          "images": 2157,
+          "likely_authentic": 0.2582,
+          "inconclusive": 0.4075,
+          "likely_manipulated": 0.3343
+        }
+      }
+    }
+  }
+}

@@ -51,6 +51,10 @@ def load_image_detector(settings: Settings, device) -> ImageDetector | None:
     if not (folder / "model.safetensors").exists():
         logger.warning("No image model in %s; image detection is off", folder)
         return None
+    if settings.image_model.startswith("image_face"):
+        from detectors.image.face_inference import GeneratedPersonDetector
+
+        return GeneratedPersonDetector(folder, device)
     from detectors.image.inference import SyntheticImageDetector
 
     return SyntheticImageDetector(folder, device)

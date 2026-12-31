@@ -13,11 +13,12 @@ class Detection:
     model: str
     version: str
     question: str
-    probability: float
+    probability: float | None  # None when the model was not run
     band: Band
     uncertainty: Literal["low", "medium", "high"]
     reasons: list[str] = field(default_factory=list)
     heatmap_png: bytes | None = None
+    limitations: list[str] = field(default_factory=list)
 
 
 class ImageDetector(Protocol):

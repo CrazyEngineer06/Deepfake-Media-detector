@@ -19,19 +19,12 @@ from detectors.base import Band, Detection
 
 router = APIRouter(prefix="/api/v1", tags=["analyses"])
 
-IMAGE_LIMITATIONS = [
-    "This is an estimate, not proof that an image is generated or authentic.",
-    "Only whole-image generation is assessed. Edited photos and face swaps are not.",
-    "Images from newer or unfamiliar generators are often missed.",
-    "The heatmap shows what influenced the model, not where an image was changed.",
-]
-
 
 class Score(BaseModel):
     model: str
     version: str
     question: str
-    probability: float
+    probability: float | None
     band: Band
 
 
@@ -121,14 +114,16 @@ def image_report(detection: Detection, file: dict[str, Any]) -> dict[str, Any]:
                     "model": detection.model,
                     "version": detection.version,
                     "question": detection.question,
-                    "probability": round(detection.probability, 4),
+                    "probability": None
+                    if detection.probability is None
+                    else round(detection.probability, 4),
                     "band": detection.band,
                 }
             ],
         },
         "explanation": {"heatmap_url": heatmap},
         "file": file,
-        "limitations": IMAGE_LIMITATIONS,
+        "limitations": detection.limitations,
     }
 
 

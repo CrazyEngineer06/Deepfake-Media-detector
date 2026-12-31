@@ -8,6 +8,7 @@ dependencies = [
     "fastapi",
     "huggingface-hub>=2.8.0",
     "numpy",
+    "opencv-python-headless>=5.1.0.95",
     "pillow>=13.0.0",
     "psycopg[binary]",
     "pyarrow>=27.0.0",

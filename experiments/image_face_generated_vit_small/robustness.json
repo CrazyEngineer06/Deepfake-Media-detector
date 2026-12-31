@@ -1,0 +1,86 @@
+{
+  "none": {
+    "real": {
+      "likely_authentic": 0.8,
+      "inconclusive": 0.1933,
+      "likely_manipulated": 0.0067
+    },
+    "generated": {
+      "likely_authentic": 0.0533,
+      "inconclusive": 0.21,
+      "likely_manipulated": 0.7367
+    }
+  },
+  "jpeg_40": {
+    "real": {
+      "likely_authentic": 0.8967,
+      "inconclusive": 0.1033,
+      "likely_manipulated": 0.0
+    },
+    "generated": {
+      "likely_authentic": 0.1333,
+      "inconclusive": 0.3833,
+      "likely_manipulated": 0.4833
+    }
+  },
+  "resize_0.5": {
+    "real": {
+      "likely_authentic": 0.79,
+      "inconclusive": 0.2033,
+      "likely_manipulated": 0.0067
+    },
+    "generated": {
+      "likely_authentic": 0.0533,
+      "inconclusive": 0.2167,
+      "likely_manipulated": 0.73
+    }
+  },
+  "resize_0.25": {
+    "real": {
+      "likely_authentic": 0.6833,
+      "inconclusive": 0.3167,
+      "likely_manipulated": 0.0
+    },
+    "generated": {
+      "likely_authentic": 0.06,
+      "inconclusive": 0.3967,
+      "likely_manipulated": 0.5433
+    }
+  },
+  "blur_1": {
+    "real": {
+      "likely_authentic": 0.7833,
+      "inconclusive": 0.2067,
+      "likely_manipulated": 0.01
+    },
+    "generated": {
+      "likely_authentic": 0.0567,
+      "inconclusive": 0.2267,
+      "likely_manipulated": 0.7167
+    }
+  },
+  "blur_2": {
+    "real": {
+      "likely_authentic": 0.5667,
+      "inconclusive": 0.4,
+      "likely_manipulated": 0.0333
+    },
+    "generated": {
+      "likely_authentic": 0.0433,
+      "inconclusive": 0.3733,
+      "likely_manipulated": 0.5833
+    }
+  },
+  "social": {
+    "real": {
+      "likely_authentic": 0.8067,
+      "inconclusive": 0.1867,
+      "likely_manipulated": 0.0067
+    },
+    "generated": {
+      "likely_authentic": 0.1167,
+      "inconclusive": 0.38,
+      "likely_manipulated": 0.5033
+    }
+  }
+}

@@ -21,6 +21,13 @@ HEATMAP_SIDE = 256
 CROP_DISAGREEMENT = 4.0  # logit spread between crops that is worth a warning
 LOW_JPEG_QUALITY = 50
 
+LIMITATIONS = [
+    "This is an estimate, not proof that an image is generated or authentic.",
+    "Only whole-image generation is assessed. Edited photos and face swaps are not.",
+    "Images from newer or unfamiliar generators are often missed.",
+    "The heatmap shows what influenced the model, not where an image was changed.",
+]
+
 MIN_SHARPNESS = 0.09  # chosen on validation images; see sharpness()
 
 
@@ -141,4 +148,5 @@ class SyntheticImageDetector:
             uncertainty=level,
             reasons=reasons,
             heatmap_png=self.heatmap(crops, logit, ensure_min_side(rgb).size),
+            limitations=LIMITATIONS,
         )
