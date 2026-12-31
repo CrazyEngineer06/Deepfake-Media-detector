@@ -16,7 +16,7 @@ const VERDICTS = {
     meaning: "The signs are not strong enough either way. Treat this photo as neither real nor AI.",
   },
   likely_manipulated: {
-    title: "Likely AI-generated",
+    title: "Likely AI-\u2060generated", // the invisible joiner keeps it on one line
     short: "Likely AI",
     style: "ai",
     meaning: "The person closely matches patterns seen in AI-made people. This is a strong hint, not proof.",
@@ -35,6 +35,7 @@ let photoUrl = null;
 
 function show(panel) {
   for (const id of ["intro", "working", "problem", "report"]) $(id).hidden = id !== panel;
+  if (panel !== "report") delete document.body.dataset.verdict; // take the coloured backdrop away
 }
 
 function showProblem(title, text) {
@@ -70,7 +71,6 @@ function showReport(body) {
   const score = result.scores[0];
   const verdict = VERDICTS[result.verdict_band];
   const skipped = score.probability === null; // no usable face, so no score
-  $("report").className = `is-${verdict.style}`;
   $("verdict").textContent = verdict.title;
   $("meaning").textContent = skipped ? "This photo could not be judged." : verdict.meaning;
   fillList($("reasons"), result.uncertainty.reasons);
@@ -80,6 +80,7 @@ function showReport(body) {
   $("heatmap").hidden = $("slider").hidden = $("heatmap-note").hidden = !heatmap;
   if (heatmap) $("heatmap").src = heatmap;
   show("report");
+  document.body.dataset.verdict = verdict.style; // rolls the backdrop down
   showScore(score);
 }
 

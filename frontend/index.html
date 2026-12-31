@@ -15,26 +15,30 @@
 
   <main>
     <section class="stage" id="stage" aria-label="Photo">
-      <label class="drop" id="drop" for="file">
-        <span class="drop-title">Drop a photo here</span>
-        <span>or choose one from your device. You can also paste it.</span>
-        <span class="button">Choose photo</span>
-        <span class="small">JPEG, PNG or WebP, up to 20 MB</span>
-      </label>
+      <div class="backdrop" aria-hidden="true"></div>
       <input type="file" id="file" accept="image/jpeg,image/png,image/webp">
-      <figure id="figure" hidden>
+      <label class="print drop" id="drop" for="file">
+        <svg class="sitter" viewBox="0 0 280 230" aria-hidden="true">
+          <path class="body" d="M22 230c4-44 38-58 84-66v-30h68v30c46 8 80 22 84 66z"/>
+          <ellipse class="body" cx="140" cy="88" rx="55" ry="72"/>
+          <path class="guide" d="M58 16h164M58 160h164"/>
+        </svg>
+        <span class="drop-title">Drop a photo here</span>
+        <span>One clear face works best</span>
+        <span class="button">Choose photo</span>
+        <span class="small">You can also paste one. JPEG, PNG or WebP, up to 20 MB.</span>
+      </label>
+      <figure class="print" id="figure" hidden>
         <div class="photo" id="photo">
           <img id="preview" alt="The photo you are checking">
           <img id="heatmap" alt="" hidden>
         </div>
-      </figure>
-      <div class="controls" id="controls" hidden>
         <label class="slider" id="slider" hidden>
           <span>Heatmap</span>
           <input type="range" id="opacity" min="0" max="100" value="75">
         </label>
-        <label class="button" for="file">Check another photo</label>
-      </div>
+      </figure>
+      <label class="button" id="controls" for="file" hidden>Check another photo</label>
     </section>
 
     <section class="result" aria-live="polite">
