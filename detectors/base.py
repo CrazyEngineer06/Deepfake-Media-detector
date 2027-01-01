@@ -1,6 +1,7 @@
 """What the backend needs from a detector. The backend never imports a model directly."""
 
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any, Literal, Protocol
 
 from PIL import Image
@@ -28,6 +29,13 @@ class ImageDetector(Protocol):
     version: str
 
     def detect(self, image: Image.Image) -> Detection: ...
+
+
+class VideoDetector(Protocol):
+    name: str
+    version: str
+
+    def detect(self, path: Path) -> Detection: ...
 
 
 class TextDetector(Protocol):

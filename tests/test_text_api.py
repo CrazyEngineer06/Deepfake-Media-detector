@@ -43,7 +43,7 @@ def client():
     settings = Settings(
         _env_file=None, device="cpu", max_text_characters=1000, detections_per_minute=5
     )
-    app = create_app(settings, Unused(), engine, StubTextDetector())
+    app = create_app(settings, Unused(), engine, StubTextDetector(), Unused())
     return TestClient(app, raise_server_exceptions=False)
 
 

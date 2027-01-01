@@ -52,7 +52,8 @@ def client():
         detections_per_minute=12,
     )
     return TestClient(
-        create_app(settings, StubDetector(), engine, StubDetector()), raise_server_exceptions=False
+        create_app(settings, StubDetector(), engine, StubDetector(), StubDetector()),
+        raise_server_exceptions=False,
     )
 
 

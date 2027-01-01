@@ -27,6 +27,9 @@ class Settings(BaseSettings):
     max_text_characters: int = Field(default=50_000, gt=0)
     text_model: str = "text_generated_distilroberta"
 
+    max_video_bytes: int = Field(default=95 * 1024 * 1024, gt=0)
+    video_model: str = "video_face_vit_small"
+
     db_host: str = "127.0.0.1"
     db_port: int = 5432
     db_name: str = "deepfake"

@@ -1,0 +1,62 @@
+{
+  "chosen_on_dev": "12.5 max",
+  "dev_roc_auc_by_choice": {
+    "12.5 mean": 0.7323,
+    "12.5 max": 0.9215,
+    "12.5 top_3": 0.9126,
+    "12.5 top_10_percent": 0.8632,
+    "12.5 smooth_max_3": 0.9162,
+    "12.5 smooth_max_5": 0.8934,
+    "6.25 mean": 0.7315,
+    "6.25 max": 0.9146,
+    "6.25 top_3": 0.8839,
+    "6.25 top_10_percent": 0.8609,
+    "6.25 smooth_max_3": 0.8808,
+    "6.25 smooth_max_5": 0.8423,
+    "4.2 mean": 0.73,
+    "4.2 max": 0.904,
+    "4.2 top_3": 0.8575,
+    "4.2 top_10_percent": 0.8566,
+    "4.2 smooth_max_3": 0.8466,
+    "4.2 smooth_max_5": 0.8046
+  },
+  "dev_moments": {
+    "altered_vs_real_clips": 0.976,
+    "altered_vs_other_moments_of_the_same_clips": 0.9266,
+    "altered_vs_audio_only_clips": 0.9272,
+    "control_untouched_moments_vs_real_clips": 0.7701,
+    "control_audio_only_clips_vs_real_clips": 0.7701
+  },
+  "test_moments": {
+    "altered_vs_real_clips": 0.9771,
+    "altered_vs_other_moments_of_the_same_clips": 0.9266,
+    "altered_vs_audio_only_clips": 0.9276,
+    "control_untouched_moments_vs_real_clips": 0.771,
+    "control_audio_only_clips_vs_real_clips": 0.7686
+  },
+  "test_videos": {
+    "roc_auc": 0.9164,
+    "flagged": {
+      "audio": 0.0118,
+      "real": 0.005,
+      "video": 0.3117,
+      "video_and_audio": 0.3451
+    },
+    "called_real": {
+      "audio": 0.4672,
+      "real": 0.825,
+      "video": 0.065,
+      "video_and_audio": 0.0471
+    },
+    "clips": {
+      "audio": 595,
+      "real": 600,
+      "video": 600,
+      "video_and_audio": 594
+    },
+    "roc_auc_ci95": [
+      0.9047,
+      0.9267
+    ]
+  }
+}

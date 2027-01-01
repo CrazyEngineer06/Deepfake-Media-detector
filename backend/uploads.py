@@ -1,8 +1,11 @@
-"""Safe reading of uploaded images and texts."""
+"""Safe reading of uploaded images, texts and videos."""
 
+import hashlib
 import io
 import json
+import tempfile
 import warnings
+from pathlib import Path
 
 from fastapi import Request, UploadFile
 from PIL import Image
@@ -42,6 +45,32 @@ def open_image(content: bytes, max_pixels: int) -> Image.Image:
     except Exception as exc:
         raise HTTPException(422, "The image is damaged and cannot be read.") from exc
     return image
+
+
+def save_video(upload: UploadFile, max_bytes: int) -> tuple[Path, str, int]:
+    """Copy the upload to a temporary file. Returns its path, SHA-256 and size."""
+    digest, size = hashlib.sha256(), 0
+    with tempfile.NamedTemporaryFile(prefix="dfd-", suffix=".video", delete=False) as file:
+        path = Path(file.name)
+        while part := upload.file.read(1024 * 1024):
+            size += len(part)
+            if size > max_bytes:
+                break
+            digest.update(part)
+            file.write(part)
+    if size > max_bytes or size == 0:
+        path.unlink()
+        raise HTTPException(
+            *((413, "The file is too large.") if size else (422, "The file is empty."))
+        )
+    with path.open("rb") as file:
+        start = file.read(12)
+    # MP4 and MOV name their type at byte 4; WebM and MKV start with the EBML mark. Checking this
+    # keeps playlists and other formats that can point to other files away from the decoder.
+    if start[4:8] not in (b"ftyp", b"moov", b"wide", b"mdat") and start[:4] != b"\x1aE\xdf\xa3":
+        path.unlink()
+        raise HTTPException(415, "Only MP4, MOV and WebM videos are supported.")
+    return path, digest.hexdigest(), size
 
 
 async def read_text(request: Request) -> tuple[str, str | None]:

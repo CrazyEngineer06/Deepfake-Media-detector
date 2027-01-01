@@ -1,0 +1,80 @@
+{
+  "chosen_on_dev": "12.5 max",
+  "dev_roc_auc_by_choice": {
+    "12.5 mean": 0.7045,
+    "12.5 max": 0.9117,
+    "12.5 top_3": 0.9025,
+    "12.5 top_10_percent": 0.8473,
+    "12.5 smooth_max_3": 0.9046,
+    "12.5 smooth_max_5": 0.8835,
+    "6.25 mean": 0.7035,
+    "6.25 max": 0.9067,
+    "6.25 top_3": 0.8713,
+    "6.25 top_10_percent": 0.8443,
+    "6.25 smooth_max_3": 0.8691,
+    "6.25 smooth_max_5": 0.8318,
+    "4.2 mean": 0.7009,
+    "4.2 max": 0.8933,
+    "4.2 top_3": 0.8404,
+    "4.2 top_10_percent": 0.8388,
+    "4.2 smooth_max_3": 0.8327,
+    "4.2 smooth_max_5": 0.7939
+  },
+  "dev_moments": {
+    "altered_vs_real_clips": 0.957,
+    "altered_vs_other_moments_of_the_same_clips": 0.9247,
+    "altered_vs_audio_only_clips": 0.9261,
+    "control_untouched_moments_vs_real_clips": 0.6124,
+    "control_audio_only_clips_vs_real_clips": 0.6096
+  },
+  "test_moments": {
+    "altered_vs_real_clips": 0.9534,
+    "altered_vs_other_moments_of_the_same_clips": 0.9203,
+    "altered_vs_audio_only_clips": 0.9222,
+    "control_untouched_moments_vs_real_clips": 0.6055,
+    "control_audio_only_clips_vs_real_clips": 0.6023
+  },
+  "test_videos": {
+    "roc_auc": 0.9014,
+    "flagged": {
+      "audio": 0.0218,
+      "real": 0.0117,
+      "video": 0.315,
+      "video_and_audio": 0.4074
+    },
+    "called_real": {
+      "audio": 0.479,
+      "real": 0.7,
+      "video": 0.055,
+      "video_and_audio": 0.0421
+    },
+    "clips": {
+      "audio": 595,
+      "real": 600,
+      "video": 600,
+      "video_and_audio": 594
+    },
+    "roc_auc_ci95": [
+      0.8897,
+      0.9145
+    ]
+  },
+  "test_imitated_long_real_videos_flagged": {
+    "10": {
+      "one_limit": 0.0107,
+      "limit_by_length": 0.0107
+    },
+    "20": {
+      "one_limit": 0.0373,
+      "limit_by_length": 0.0333
+    },
+    "30": {
+      "one_limit": 0.04,
+      "limit_by_length": 0.0347
+    },
+    "60": {
+      "one_limit": 0.0987,
+      "limit_by_length": 0.086
+    }
+  }
+}

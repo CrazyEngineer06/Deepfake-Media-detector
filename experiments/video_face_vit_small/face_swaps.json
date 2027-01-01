@@ -1,0 +1,40 @@
+{
+  "deepfakeface": {
+    "pairs": 745,
+    "accuracy": 0.9725,
+    "accuracy_ci95": [
+      0.9641,
+      0.9805
+    ],
+    "swaps_caught": 0.9678,
+    "real_wrongly_flagged": 0.0228,
+    "roc_auc": 0.9921,
+    "roc_auc_ci95": [
+      0.9875,
+      0.9958
+    ],
+    "strict_limit": {
+      "swaps_caught": 0.945,
+      "real_wrongly_flagged": 0.0094
+    }
+  },
+  "deepguard": {
+    "pairs": 5334,
+    "accuracy": 0.8721,
+    "accuracy_ci95": [
+      0.8666,
+      0.8781
+    ],
+    "swaps_caught": 0.7857,
+    "real_wrongly_flagged": 0.0414,
+    "roc_auc": 0.955,
+    "roc_auc_ci95": [
+      0.952,
+      0.9584
+    ],
+    "strict_limit": {
+      "swaps_caught": 0.6577,
+      "real_wrongly_flagged": 0.0139
+    }
+  }
+}

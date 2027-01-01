@@ -1,0 +1,142 @@
+{
+  "config": {
+    "name": "video_face_vit_small",
+    "start_from": "image_face_resaved_vit_small",
+    "seed": 0,
+    "batch_size": 32,
+    "accumulation": 1,
+    "lr": 3e-05,
+    "weight_decay": 0.05,
+    "warmup_fraction": 0.05,
+    "epochs": 6,
+    "blended_faces": 3000,
+    "workers": 4,
+    "only_resaved_clips": true,
+    "swap_pairs": 6000
+  },
+  "torch": "2.14.1+cu126",
+  "device": "NVIDIA GeForce RTX 2050",
+  "lavdf_frames_per_epoch": 22208,
+  "epochs": [
+    {
+      "epoch": 0,
+      "train_loss": 0.2198,
+      "dev_moments": {
+        "altered_vs_real_clips": 0.9509,
+        "altered_vs_other_moments_of_the_same_clips": 0.9153,
+        "altered_vs_audio_only_clips": 0.9174,
+        "control_untouched_moments_vs_real_clips": 0.6239,
+        "control_audio_only_clips_vs_real_clips": 0.6179
+      },
+      "blended": {
+        "roc_auc": 0.9815,
+        "recall_at_1pct_fpr": 0.837
+      },
+      "minutes": 9.86,
+      "swaps": {
+        "roc_auc": 0.973,
+        "recall_at_1pct_fpr": 0.8671
+      }
+    },
+    {
+      "epoch": 1,
+      "train_loss": 0.1864,
+      "dev_moments": {
+        "altered_vs_real_clips": 0.959,
+        "altered_vs_other_moments_of_the_same_clips": 0.9219,
+        "altered_vs_audio_only_clips": 0.9243,
+        "control_untouched_moments_vs_real_clips": 0.6492,
+        "control_audio_only_clips_vs_real_clips": 0.638
+      },
+      "blended": {
+        "roc_auc": 0.9802,
+        "recall_at_1pct_fpr": 0.8864
+      },
+      "minutes": 9.32,
+      "swaps": {
+        "roc_auc": 0.9829,
+        "recall_at_1pct_fpr": 0.8886
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.1532,
+      "dev_moments": {
+        "altered_vs_real_clips": 0.9532,
+        "altered_vs_other_moments_of_the_same_clips": 0.9232,
+        "altered_vs_audio_only_clips": 0.9263,
+        "control_untouched_moments_vs_real_clips": 0.621,
+        "control_audio_only_clips_vs_real_clips": 0.6095
+      },
+      "blended": {
+        "roc_auc": 0.9814,
+        "recall_at_1pct_fpr": 0.8773
+      },
+      "minutes": 9.57,
+      "swaps": {
+        "roc_auc": 0.9891,
+        "recall_at_1pct_fpr": 0.9195
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.1232,
+      "dev_moments": {
+        "altered_vs_real_clips": 0.9541,
+        "altered_vs_other_moments_of_the_same_clips": 0.922,
+        "altered_vs_audio_only_clips": 0.9261,
+        "control_untouched_moments_vs_real_clips": 0.6169,
+        "control_audio_only_clips_vs_real_clips": 0.6066
+      },
+      "blended": {
+        "roc_auc": 0.9834,
+        "recall_at_1pct_fpr": 0.881
+      },
+      "minutes": 10.55,
+      "swaps": {
+        "roc_auc": 0.9914,
+        "recall_at_1pct_fpr": 0.9262
+      }
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.0994,
+      "dev_moments": {
+        "altered_vs_real_clips": 0.9564,
+        "altered_vs_other_moments_of_the_same_clips": 0.925,
+        "altered_vs_audio_only_clips": 0.9274,
+        "control_untouched_moments_vs_real_clips": 0.6213,
+        "control_audio_only_clips_vs_real_clips": 0.6134
+      },
+      "blended": {
+        "roc_auc": 0.9837,
+        "recall_at_1pct_fpr": 0.8736
+      },
+      "minutes": 10.99,
+      "swaps": {
+        "roc_auc": 0.9922,
+        "recall_at_1pct_fpr": 0.9423
+      }
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.0874,
+      "dev_moments": {
+        "altered_vs_real_clips": 0.9563,
+        "altered_vs_other_moments_of_the_same_clips": 0.9256,
+        "altered_vs_audio_only_clips": 0.9286,
+        "control_untouched_moments_vs_real_clips": 0.62,
+        "control_audio_only_clips_vs_real_clips": 0.6113
+      },
+      "blended": {
+        "roc_auc": 0.9839,
+        "recall_at_1pct_fpr": 0.8846
+      },
+      "minutes": 11.08,
+      "swaps": {
+        "roc_auc": 0.9921,
+        "recall_at_1pct_fpr": 0.945
+      }
+    }
+  ]
+}

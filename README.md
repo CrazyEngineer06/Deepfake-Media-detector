@@ -2,7 +2,7 @@
 
 A non-commercial portfolio project that estimates whether an image, video or text was generated or manipulated by AI. The estimate is not proof.
 
-**Status:** Phase 3 of 7 complete. Detection of generated people and of AI-written English text works through a web page and an API. Video is not built yet. See [PLAYBOOK.md](PLAYBOOK.md) for the plan and [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) for the requirements.
+**Status:** Phases 1 to 3 of 7 complete, Phase 4 mostly. Detection of generated people, altered faces in video and AI-written English text works through a web page and an API. The temporal video model is not built yet. See [PLAYBOOK.md](PLAYBOOK.md) for the plan and [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) for the requirements.
 
 ## Generated-person detector (used by the API)
 
@@ -28,6 +28,38 @@ The model is a ViT-Small trained on 15,351 faces from eight files of [OpenFake](
 - **Damage (validation faces):** mild blur, half-size copies, JPEG quality 40 and simulated messaging-app copies flag at most 1% of real faces; strong blur flags 3.3%. Recall falls from 74% to about 50% after heavy compression.
 - **Content:** drawn and explicit images were removed by generator name and caption. OpenFake focuses on public figures and news. Fairness across groups of people has not been measured.
 - **Single run:** results come from one training seed.
+
+## Altered-face detector (video)
+
+It answers one question: *was the face in this video altered at some moment?* It looks at the largest face 12.5 times a second, and the most suspicious moment decides. The result has a timeline. Voices are not checked.
+
+One ViT-Small was trained in three steps: on self-blended faces made from 6,291 real photos, on lip-sync fakes from [LAV-DF](https://huggingface.co/datasets/ControlNet/LAV-DF) (1,800 source videos), and on face swaps from [DeepFakeFace](https://huggingface.co/datasets/OpenRL/DeepFakeFace) (8,827 swapped and 8,827 real faces).
+
+**Lip-sync videos: 2,389 LAV-DF test clips**
+
+| Model | ROC-AUC, whole videos (95% interval) | Altered videos flagged | Altered videos with "no signs" | Real videos wrongly flagged |
+|---|---|---|---|---|
+| Self-blended faces only | 0.571 (0.560 to 0.580) | 0.0% | not measured | 0.2% |
+| + LAV-DF | 0.899 (0.887 to 0.912) | 28.3% | 4.9% | 0.5% |
+| + LAV-DF + face swaps (**used**) | 0.901 (0.890 to 0.915) | 36.1% | 4.9% | 1.2% |
+
+**Face-swapped photos: 5,334 pairs from [DeepGuard](https://huggingface.co/datasets/Sowaiba01/Deepfake), never used for training or tuning**
+
+| Model | Accuracy (95% interval) | Swaps caught | Real wrongly flagged | ROC-AUC |
+|---|---|---|---|---|
+| + LAV-DF | 79.0% (78.3 to 79.8) | 82.8% | 24.8% | 0.871 |
+| + LAV-DF + face swaps (**used**) | **87.2%** (86.7 to 87.8) | 78.6% | 4.1% | 0.955 |
+
+On DeepFakeFace's own validation people the accuracy is 97.3%. The limit was chosen there, so that number is flattering.
+
+- **Face swaps were tested in photos only.** There is no result for face-swap videos. Training and test swaps were both made with InsightFace, so other tools are untested too.
+- **Accuracy assumes half of all pictures are fake.** Where fakes are rare, a larger share of the alarms is wrong.
+- **Most lip-sync fakes end as "can't tell".** Edits last about 0.6 seconds, and only the mouth changes.
+- **Self-made fakes did not transfer.** The first model scored 0.994 on its own kind of fake and 0.571 on real lip-sync fakes.
+- **A shortcut was found and reduced.** LAV-DF's fakes were encoded a second time. A first version told untouched moments of fake videos from real videos with a ROC-AUC of 0.77, where 0.5 is ideal. Training only against other re-encoded clips lowered this to 0.61. Within one video, altered and untouched moments are told apart with 0.920.
+- **Longer videos give more false alarms**, because they have more moments. On imitated real videos, 1.1% of 10-second, 3.5% of 30-second and 8.6% of 60-second ones were flagged, even with limits adjusted to the length. Videos over 30 seconds are therefore refused.
+- **LAV-DF splits:** the speakers' identities are not in the metadata, so a speaker may occur in both training and test clips.
+- **Single run:** results come from one training seed. Fairness has not been measured.
 
 ## Text detector
 
@@ -128,16 +160,17 @@ You need [uv](https://docs.astral.sh/uv/) and Docker. An NVIDIA GPU is optional 
    uv run uvicorn --factory backend.main:create_app
    ```
 
-4. Open <http://127.0.0.1:8000> to check a photo or a text. The API is described at `/docs`, or send a file directly:
+4. Open <http://127.0.0.1:8000> to check a photo, a video or a text. The API is described at `/docs`, or send a file directly:
 
    ```
    curl -F "file=@photo.jpg" http://127.0.0.1:8000/api/v1/detect/image
    curl -F "file=@essay.txt" http://127.0.0.1:8000/api/v1/detect/text
+   curl -F "file=@clip.mp4" http://127.0.0.1:8000/api/v1/detect/video    # then GET /api/v1/analysis/{analysis_id}
    ```
 
 The trained weights are not in this repository. Without them the API starts, but detection returns an error. To train them, run the steps below.
 
-Uploaded images and texts are never stored. The database keeps the hash and file name, the scores, and the report: a heatmap for images, statistics and passage positions for texts.
+Uploaded images and texts are never stored. A video is written to a temporary file and deleted after the analysis. The database keeps the hash and file name, the scores, and the report: a heatmap for images, statistics and passage positions for texts.
 
 ## Reproducing the generated-person model
 
@@ -165,6 +198,21 @@ uv run python -m detectors.text.evaluate text_generated_distilroberta
 ```
 
 Training took about 20 minutes on a 4 GB RTX 2050.
+
+## Reproducing the video model
+
+Accept the terms of [LAV-DF](https://huggingface.co/datasets/ControlNet/LAV-DF) and put `LAV-DF.tar` (25.6 GB) in `lav-df/` in your data folder. Put DeepFakeFace's `wiki.zip` and `insight.zip` in `deepfakeface/raw/`, and DeepGuard in `deepguard/`. The real faces come from the generated-person model's data.
+
+```
+uv run python -m detectors.video.train_blend configs/image_face_swap_vit_small.yaml
+uv run python -m data.extract_lav_df
+uv run python -m data.extract_face_swaps deepfakeface
+uv run python -m data.extract_face_swaps deepguard
+uv run python -m detectors.video.train_lavdf configs/image_face_resaved_vit_small.yaml
+uv run python -m detectors.video.train_lavdf configs/video_face_vit_small.yaml
+uv run python -m detectors.video.evaluate_lavdf video_face_vit_small
+uv run python -m detectors.video.evaluate_swaps video_face_vit_small
+```
 
 ## Reproducing the whole-image model
 

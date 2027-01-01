@@ -11,6 +11,7 @@
   <header>
     <nav aria-label="What to check">
       <a href="#photo" id="to-photo">Photo</a>
+      <a href="#video" id="to-video">Video</a>
       <a href="#writing" id="to-writing">Writing</a>
     </nav>
     <h1 id="question">Is this person real?</h1>
@@ -44,6 +45,28 @@
       </figure>
       <label class="button" id="controls" for="file" hidden>Check another photo</label>
 
+      <input type="file" id="video-file" class="hidden-file" accept="video/mp4,video/quicktime,video/webm">
+      <label class="print drop" id="video-drop" for="video-file" hidden>
+        <svg class="sitter" viewBox="0 0 280 230" aria-hidden="true">
+          <path class="body" d="M22 230c4-44 38-58 84-66v-30h68v30c46 8 80 22 84 66z"/>
+          <ellipse class="body" cx="140" cy="88" rx="55" ry="72"/>
+          <path class="guide" d="M12 12v206M268 12v206"/>
+          <path class="guide holes" d="M4 12v206M276 12v206"/>
+        </svg>
+        <span class="drop-title">Drop a video here</span>
+        <span>One person talking, face visible</span>
+        <span class="button">Choose video</span>
+        <span class="small">MP4, MOV or WebM, up to 30 seconds and 95 MB.</span>
+      </label>
+      <figure class="print" id="video-figure" hidden>
+        <video id="player" controls playsinline muted></video>
+        <div id="timeline-box" hidden>
+          <div class="timeline" id="timeline" role="img"></div>
+          <p class="ends"><span>Start</span><span id="video-end"></span></p>
+        </div>
+      </figure>
+      <label class="button" id="another-video" for="video-file" hidden>Check another video</label>
+
       <form class="print sheet" id="sheet" hidden>
         <label class="sheet-title" for="text">Paste the text here</label>
         <textarea id="text" spellcheck="false" placeholder="At least a few paragraphs in English work best."></textarea>
@@ -65,6 +88,11 @@
         <p>It finds the largest clear face, compares it with patterns learned from thousands of real and AI-made people, and shows how sure it is.</p>
         <p>For the best result, use the original file. Screenshots and photos forwarded in chat apps lose detail.</p>
         <p>The check runs on this computer. Your photo is not saved, only its file name and result.</p>
+        </div>
+        <div class="for-video">
+        <p>It follows the largest face, looks at it several times a second, and compares it with patterns learned from real and altered videos.</p>
+        <p>It looks for a face or mouth that was changed in a real video. It does not check the voice.</p>
+        <p>The check runs on this computer and can take up to half a minute. Your video is deleted afterwards, only its file name and result are kept.</p>
         </div>
         <div class="for-writing">
         <p>It compares the wording with patterns learned from thousands of human and AI-written texts, and shows how sure it is.</p>
@@ -92,17 +120,20 @@
             <span class="real"></span><span class="unsure"></span><span class="ai"></span>
           </div>
           <div class="names" id="names" aria-hidden="true">
-            <span id="low-name">Real</span><span>Can’t tell</span><span>AI</span>
+            <span id="low-name">Real</span><span>Can’t tell</span><span id="high-name">AI</span>
           </div>
         </div>
         <ul id="reasons"></ul>
         <p id="heatmap-note" hidden>On the photo, red areas influenced this result most. They do not show where a photo was edited.</p>
         <p id="passage-note" hidden>In the text, <mark class="ai">red</mark> sentences look AI-written, <mark class="unsure">yellow</mark> ones are unclear and <mark class="real">blue</mark> ones look human. They show what influenced the result, not who wrote which part.</p>
+        <p id="timeline-note" hidden>Each bar under the video is one moment. Tall <mark class="ai">red</mark> bars look altered. Choose a bar to go to that moment.</p>
+        <p id="jump" hidden><button class="button" id="jump-button"></button></p>
         <dl id="facts" hidden></dl>
         <details>
           <summary>What this check can miss</summary>
           <ul id="limitations"></ul>
           <p id="evidence" data-for="person_generated" hidden>In tests on people from AI tools it had never seen, it flagged 36%, could not tell on 43%, and wrongly called 21% real. It wrongly flagged about 2% of real people.</p>
+          <p data-for="face_altered" hidden>In tests on 2,389 short clips, it flagged 36% of lip-sync fakes, could not tell on 59%, and found no signs in 5%. It wrongly flagged about 1% of real clips. Edits often last only half a second, which makes them hard to find.</p>
           <p data-for="text_generated" hidden>In tests on AI models it had never seen, it flagged 53% of their texts, could not tell on 43%, and wrongly called 4% human. When AI text was reworded, it flagged about half. It wrongly flagged 1 to 2% of human texts on unfamiliar topics.</p>
         </details>
       </div>

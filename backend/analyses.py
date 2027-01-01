@@ -14,7 +14,8 @@ from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException
 
 from backend.database import Analysis
-from backend.uploads import open_image, read_limited, read_text
+from backend.uploads import open_image, read_limited, read_text, save_video
+from backend.video_jobs import INTERRUPTED
 from detectors.base import Band, Detection
 
 router = APIRouter(prefix="/api/v1", tags=["analyses"])
@@ -48,6 +49,7 @@ class AnalysisSummary(BaseModel):
     status: Literal["queued", "running", "done", "failed"]
     original_filename: str | None
     verdict_band: Band | None
+    error: str | None = None
 
 
 class AnalysisDetail(AnalysisSummary):
@@ -85,6 +87,7 @@ def summary(row: Analysis) -> dict[str, Any]:
         "status": row.status,
         "original_filename": row.original_filename,
         "verdict_band": report.get("result", {}).get("verdict_band"),
+        "error": row.error,
     }
 
 
@@ -218,6 +221,38 @@ def detect_text(
     return store(session, "text", text.encode(), name, started, detection, facts)
 
 
+@router.post("/detect/video", status_code=202)
+def detect_video(
+    request: Request, _: Annotated[None, Depends(limit_rate)], file: UploadFile, session: SessionDep
+) -> AnalysisDetail:
+    """Starts the analysis. Ask /analysis/{analysis_id} until its status is done or failed."""
+    state = request.app.state
+    if state.video_detector is None:
+        raise HTTPException(503, "The video model is not installed.")
+    job = uuid.uuid4()
+    state.video_jobs.reserve(job)
+    path = None
+    try:
+        path, digest, size = save_video(file, state.settings.max_video_bytes)
+        row = Analysis(
+            id=job,
+            modality="video",
+            status="queued",
+            sha256=digest,
+            original_filename=(file.filename or "").replace("\x00", "")[:255] or None,
+        )
+        session.add(row)
+        session.commit()
+        answer = detail(row)
+        state.video_jobs.submit(job, state.video_detector, path, {"bytes": size})
+    except BaseException:
+        state.video_jobs.active.discard(job)
+        if path:
+            path.unlink(missing_ok=True)
+        raise
+    return answer
+
+
 # Declared before /analysis/{analysis_id}, which would otherwise capture "history".
 @router.get("/analysis/history")
 def history(
@@ -236,8 +271,12 @@ def history(
 
 
 @router.get("/analysis/{analysis_id}")
-def get_analysis(analysis_id: uuid.UUID, session: SessionDep) -> AnalysisDetail:
+def get_analysis(request: Request, analysis_id: uuid.UUID, session: SessionDep) -> AnalysisDetail:
+    active = analysis_id in request.app.state.video_jobs.active  # read before the row
     row = session.get(Analysis, analysis_id)
     if row is None:
         raise HTTPException(404, "No analysis has this ID.")
+    if row.status in ("queued", "running") and not active:
+        row.status, row.error = "failed", INTERRUPTED
+        session.commit()
     return detail(row)

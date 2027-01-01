@@ -31,7 +31,8 @@ nav { display: flex; gap: 1.5rem; margin-bottom: 2rem; font-weight: 600; }
 nav a { padding-bottom: 0.2rem; color: var(--quiet); text-decoration: none; border-bottom: 3px solid transparent; }
 nav a:hover { color: var(--ink); }
 nav a[aria-current] { color: var(--ink); border-color: var(--ink); }
-[data-mode="photo"] .for-writing, [data-mode="writing"] .for-photo { display: none; }
+.for-photo, .for-video, .for-writing { display: none; }
+[data-mode="photo"] .for-photo, [data-mode="video"] .for-video, [data-mode="writing"] .for-writing { display: block; }
 
 h1, h2, .drop-title { font-stretch: 75%; font-weight: 700; line-height: 1; }
 h1 { margin: 0; max-width: 8ch; font-size: clamp(3.25rem, 7.4vw, 7rem); line-height: 0.9; letter-spacing: -0.015em; }
@@ -109,8 +110,20 @@ figure { padding: 0.9rem; }
 
 .stage.over .print,
 #file:focus-visible ~ .drop,
-#file:focus-visible ~ .button { outline: 4px solid var(--ink); outline-offset: 5px; }
+#file:focus-visible ~ #controls,
+#video-file:focus-visible ~ #video-drop,
+#video-file:focus-visible ~ #another-video { outline: 4px solid var(--ink); outline-offset: 5px; }
 :is(summary, input[type="range"], a, textarea, button, .read):focus-visible, #text-file:focus-visible + .plain { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+/* Video: a strip of bars under the picture, one for each moment */
+.hidden-file { position: absolute; width: 1px; height: 1px; opacity: 0; }
+#player { display: block; max-width: 100%; max-height: calc(100vh - 19rem); min-width: min(20rem, 100%); background: #000; }
+.timeline { display: flex; align-items: end; height: 4rem; margin-top: 0.9rem; border-bottom: 2px solid var(--ink); cursor: pointer; }
+.timeline i { flex: 1; min-width: 0; min-height: 3px; background: var(--real); }
+.timeline i.unsure { background: var(--unsure); }
+.timeline i.ai { background: var(--ai); }
+.timeline i.none { background: none; }
+.ends { display: flex; justify-content: space-between; max-width: none; margin: 0.3rem 0 0; font-size: 0.9375rem; color: var(--quiet); }
 
 /* Writing: the print becomes a sheet of paper */
 .sheet { display: flex; flex-direction: column; gap: 0.75rem; width: min(40rem, 100%); height: min(44rem, 100%); padding: 1.5rem 1.75rem; }
@@ -165,8 +178,8 @@ mark.real { background: #cfe3f8; }
 #reasons, #limitations { margin: 0 0 1rem; padding-left: 1.1rem; max-width: 58ch; }
 #reasons:empty { display: none; }
 #reasons li, #limitations li { margin-bottom: 0.35rem; }
-#heatmap-note, #passage-note { color: var(--quiet); }
-#passage-note mark { padding: 0.1em 0.3em; color: var(--ink); }
+#heatmap-note, #passage-note, #timeline-note { color: var(--quiet); }
+#passage-note mark, #timeline-note mark { padding: 0.1em 0.3em; color: var(--ink); }
 #facts { display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 1.25rem; max-width: 58ch; margin: 0 0 1.25rem; }
 #facts dt { color: var(--quiet); }
 #facts dd { margin: 0; }

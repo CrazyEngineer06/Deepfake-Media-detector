@@ -11,6 +11,15 @@ const MODES = {
     item: "Photo",
     modality: "image",
   },
+  video: {
+    question: "Was this face altered?",
+    tagline: "Check a video for signs that the face or mouth was changed.",
+    working: "Checking the video",
+    low: "Unaltered",
+    high: "Altered",
+    item: "Video",
+    modality: "video",
+  },
   writing: {
     question: "Did a person write this?",
     tagline: "Check English text for signs that AI wrote it.",
@@ -39,6 +48,31 @@ const TEXT_VERDICTS = {
     style: "ai",
     meaning: "The wording closely matches AI-written text. This is a hint, not proof. Do not accuse anyone based on this alone.",
   },
+};
+const VIDEO_VERDICTS = {
+  likely_authentic: {
+    title: "No signs of altering",
+    short: "No signs",
+    style: "real",
+    meaning: "The check found no clear signs that the face was changed. This is not proof: it can miss fakes, above all kinds it does not know.",
+  },
+  inconclusive: {
+    title: "Can’t tell",
+    short: "Can’t tell",
+    style: "unsure",
+    meaning: "The signs are not strong enough either way. Treat this video as neither real nor altered.",
+  },
+  likely_manipulated: {
+    title: "Likely altered",
+    short: "Likely altered",
+    style: "ai",
+    meaning: "At some moments the face closely matches altered videos. This is a strong hint, not proof.",
+  },
+};
+const VIDEO_PROBLEMS = {
+  413: ["This video is too large", "Use a video under 95 MB. You can cut out the part you want to check."],
+  415: ["This file type does not work", "Use an MP4, MOV or WebM video."],
+  429: ["Too many checks at once", "Wait a minute, then try again."],
 };
 const PHOTO_VERDICTS = {
   likely_authentic: {
@@ -78,7 +112,8 @@ const $ = (id) => document.getElementById(id);
 let current = 0; // the newest check; answers to older ones are ignored
 let photoUrl = null;
 let mode = "photo";
-const verdicts = () => (mode === "photo" ? PHOTO_VERDICTS : TEXT_VERDICTS);
+const verdicts = () => ({ photo: PHOTO_VERDICTS, video: VIDEO_VERDICTS, writing: TEXT_VERDICTS })[mode];
+const NOUNS = { photo: "photo", video: "video", writing: "text" };
 
 function show(panel) {
   for (const id of ["intro", "working", "problem", "report"]) $(id).hidden = id !== panel;
@@ -112,7 +147,7 @@ function showScore(score) {
   if ($("scale").hidden) return;
   // For text the upper limit is close to 100%, so percentages would hide the AI zone.
   // It gets three equal zones instead, and no number.
-  const even = score.question === "text_generated";
+  const even = score.question !== "person_generated" && score.question !== "whole_image_generated";
   const [low, high] = even ? [1 / 3, 2 / 3] : score.band_limits;
   const scale = $("scale").style;
   scale.setProperty("--low", `${low * 100}%`);
@@ -121,7 +156,7 @@ function showScore(score) {
   const p = even ? evenPosition(score) : score.probability;
   scale.setProperty("--nudge", p < 0.2 ? "calc(50% - 2px)" : p > 0.8 ? "calc(-50% + 2px)" : "0");
   const percent = p > 0.99 ? "over 99%" : p < 0.01 ? "under 1%" : `${Math.round(p * 100)}%`;
-  $("score-text").textContent = even ? "This text" : `AI score ${percent}`;
+  $("score-text").textContent = even ? `This ${NOUNS[mode]}` : `AI score ${percent}`;
   scale.setProperty("--at", "0%");
   requestAnimationFrame(() => requestAnimationFrame(() => scale.setProperty("--at", `${p * 100}%`)));
 }
@@ -132,7 +167,7 @@ function showReport(body) {
   const verdict = verdicts()[result.verdict_band];
   const skipped = score.probability === null; // no usable face, so no score
   $("verdict").textContent = verdict.title;
-  $("meaning").textContent = skipped ? `This ${mode === "photo" ? "photo" : "text"} could not be judged.` : verdict.meaning;
+  $("meaning").textContent = skipped ? `This ${NOUNS[mode]} could not be judged.` : verdict.meaning;
   fillList($("reasons"), result.uncertainty.reasons);
   fillList($("limitations"), limitations);
   for (const note of document.querySelectorAll("[data-for]")) note.hidden = note.dataset.for !== score.question;
@@ -181,6 +216,97 @@ function showText(text, body) {
   $("sheet").hidden = true;
   $("read").hidden = $("edit-text").hidden = false;
   $("read").scrollTop = 0;
+}
+
+let videoUrl = null;
+
+function resetVideo() {
+  if (videoUrl) URL.revokeObjectURL(videoUrl);
+  videoUrl = null;
+  $("player").removeAttribute("src");
+  $("player").load();
+  $("video-figure").hidden = $("another-video").hidden = $("timeline-box").hidden = true;
+  $("timeline-note").hidden = $("jump").hidden = true;
+  $("video-drop").hidden = mode !== "video";
+}
+
+const clock = (seconds) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
+
+/** Bars for every checked moment. Several moments share one bar when there are many. */
+function showTimeline(explanation, limits) {
+  const { timeline, seconds } = explanation;
+  const known = Boolean(timeline?.length && limits);
+  $("timeline-box").hidden = $("timeline-note").hidden = !known;
+  $("jump").hidden = true;
+  if (!known) return;
+  const count = Math.max(1, Math.min(120, Math.round(seconds * explanation.frames_per_second) + 1));
+  const length = Math.max(seconds, 0.01) / count;
+  const bars = Array(count).fill(null);
+  let highest = timeline[0];
+  for (const moment of timeline) {
+    const i = Math.min(count - 1, Math.floor(moment.time / length));
+    bars[i] = Math.max(bars[i] ?? 0, moment.probability);
+    if (moment.probability > highest.probability) highest = moment;
+  }
+  $("timeline").replaceChildren(
+    ...bars.map((p) => {
+      const bar = document.createElement("i");
+      const where = p === null ? 0 : evenPosition({ probability: p, band_limits: limits });
+      bar.className = p === null ? "none" : p > limits[1] ? "ai" : p < limits[0] ? "real" : "unsure";
+      bar.style.height = `${Math.round(where * 100)}%`;
+      return bar;
+    }),
+  );
+  $("timeline").setAttribute("aria-label", `Most suspicious moment at ${highest.time.toFixed(1)} seconds`);
+  $("video-end").textContent = clock(seconds);
+  if (highest.probability > limits[1]) {
+    $("jump-button").textContent = `Go to the suspicious moment at ${highest.time.toFixed(1)}\u00a0s`;
+    $("jump-button").onclick = () => seek(highest.time);
+    $("jump").hidden = false;
+  }
+}
+
+function seek(time) {
+  $("player").pause();
+  $("player").currentTime = time;
+}
+
+const pause = (ms) => new Promise((done) => setTimeout(done, ms));
+
+async function checkVideo(file) {
+  const id = ++current;
+  resetVideo();
+  const named = /\.(mp4|m4v|mov|webm)$/i.test(file.name);
+  if (!named && !file.type.startsWith("video/")) return showProblem(...VIDEO_PROBLEMS[415]);
+  if (file.size > 95 * 1024 * 1024) return showProblem(...VIDEO_PROBLEMS[413]);
+  videoUrl = URL.createObjectURL(file);
+  $("player").src = videoUrl;
+  $("video-drop").hidden = true;
+  $("video-figure").hidden = $("another-video").hidden = false;
+  show("working");
+
+  const form = new FormData();
+  form.append("file", file, file.name || "video.mp4");
+  try {
+    let response = await fetch("/api/v1/detect/video", { method: "POST", body: form });
+    let body = await response.json();
+    while (id === current && response.ok && ["queued", "running"].includes(body.status)) {
+      await pause(700);
+      response = await fetch(`/api/v1/analysis/${body.analysis_id}`);
+      body = await response.json();
+    }
+    if (id !== current) return;
+    if (!response.ok) {
+      const known = VIDEO_PROBLEMS[response.status] ?? PROBLEMS[response.status];
+      return showProblem(...(known ?? ["The video could not be checked", body.error?.message ?? "Try again."]));
+    }
+    if (body.status === "failed") return showProblem("The video could not be checked", body.error ?? "Try again.");
+    showTimeline(body.explanation, body.result.scores[0].band_limits);
+    showReport(body);
+    loadRecent();
+  } catch {
+    if (id === current) showProblem(...NO_ANSWER);
+  }
 }
 
 function editText() {
@@ -242,7 +368,7 @@ async function openTextFile(file) {
 
 function setMode() {
   current++; // an answer for the other mode must not appear here
-  mode = location.hash === "#writing" ? "writing" : "photo";
+  mode = MODES[location.hash.slice(1)] ? location.hash.slice(1) : "photo";
   const words = MODES[mode];
   const photo = mode === "photo";
   document.body.dataset.mode = mode;
@@ -251,8 +377,9 @@ function setMode() {
   $("tagline").textContent = words.tagline;
   $("working-title").textContent = words.working;
   $("low-name").textContent = words.low;
+  $("high-name").textContent = words.high ?? "AI";
   $("item-name").textContent = words.item;
-  for (const name of ["photo", "writing"]) {
+  for (const name of Object.keys(MODES)) {
     if (name === mode) $(`to-${name}`).setAttribute("aria-current", "page");
     else $(`to-${name}`).removeAttribute("aria-current");
   }
@@ -262,7 +389,9 @@ function setMode() {
   $("read").hidden = $("edit-text").hidden = true;
   $("drop").hidden = !photo;
   $("file").disabled = !photo;
-  $("sheet").hidden = photo;
+  $("sheet").hidden = mode !== "writing";
+  $("video-file").disabled = mode !== "video";
+  resetVideo();
   show("intro");
   $("recent").hidden = true;
   loadRecent();
@@ -271,12 +400,14 @@ function setMode() {
 /** A dropped or pasted file decides the mode itself. */
 function checkFile(file) {
   const isText = file.type === "text/plain" || /\.txt$/i.test(file.name);
-  const wanted = isText ? "writing" : "photo";
-  if (wanted !== mode && (isText || file.type.startsWith("image/"))) {
+  const isVideo = file.type.startsWith("video/");
+  const wanted = isText ? "writing" : isVideo ? "video" : "photo";
+  if (wanted !== mode && (isText || isVideo || file.type.startsWith("image/"))) {
     history.replaceState(null, "", `#${wanted}`);
     setMode();
   }
   if (mode === "photo") check(file);
+  else if (mode === "video") checkVideo(file);
   else openTextFile(file);
 }
 
@@ -331,7 +462,7 @@ async function loadRecent() {
         const row = document.createElement("tr");
         const verdict = verdicts()[item.verdict_band];
         const time = new Date(item.created_at).toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
-        for (const text of [item.original_filename ?? (mode === "photo" ? "Unnamed photo" : "Pasted text"), verdict.short, time]) {
+        for (const text of [item.original_filename ?? (mode === "writing" ? "Pasted text" : `Unnamed ${mode}`), verdict.short, time]) {
           row.insertCell().textContent = text;
         }
         row.cells[1].className = verdict.style;
@@ -379,6 +510,15 @@ $("text-file").addEventListener("change", (event) => {
   const [file] = event.target.files;
   event.target.value = "";
   if (file) openTextFile(file);
+});
+$("video-file").addEventListener("change", (event) => {
+  const [file] = event.target.files;
+  event.target.value = "";
+  if (file) checkVideo(file);
+});
+$("timeline").addEventListener("click", (event) => {
+  const box = $("timeline").getBoundingClientRect();
+  seek(((event.clientX - box.left) / box.width) * $("player").duration || 0);
 });
 $("edit-text").addEventListener("click", editText);
 addEventListener("hashchange", setMode);

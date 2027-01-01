@@ -13,18 +13,20 @@ from backend import analyses
 from backend.database import database_is_available, make_engine
 from backend.errors import install_error_handlers
 from backend.limits import RateLimiter, RequestSizeLimitMiddleware
+from backend.video_jobs import VideoJobs
 from common.config import REPO_ROOT, Settings, get_settings
 from common.device import describe_device, select_device
 from common.logging import configure_logging
-from detectors.base import ImageDetector, TextDetector
+from detectors.base import ImageDetector, TextDetector, VideoDetector
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/v1")
 
 FRONTEND = REPO_ROOT / "frontend"
-PAGE_HEADERS = {  # the page may only load its own files and show local photos
+PAGE_HEADERS = {  # the page may only load its own files and show local photos and videos
     "Content-Security-Policy": "default-src 'self'; img-src 'self' blob: data:; "
-    "style-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+    "media-src 'self' blob:; style-src 'self'; base-uri 'none'; form-action 'none'; "
+    "frame-ancestors 'none'",
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "no-referrer",
     "Cache-Control": "no-cache",
@@ -48,7 +50,7 @@ class Health(BaseModel):
 def health(request: Request) -> Health:
     state = request.app.state
     database_ok = database_is_available(state.engine)
-    detectors = [state.image_detector, state.text_detector]
+    detectors = [state.image_detector, state.text_detector, state.video_detector]
     return Health(
         status="ok" if database_ok and all(detectors) else "degraded",
         database="ok" if database_ok else "unavailable",
@@ -85,11 +87,22 @@ def load_text_detector(settings: Settings, device) -> TextDetector | None:
     return GeneratedTextDetector(folder, device)
 
 
+def load_video_detector(settings: Settings, device) -> VideoDetector | None:
+    folder = settings.model_dir / settings.video_model
+    if not (folder / "calibration.json").exists():
+        logger.warning("No video model in %s; video detection is off", folder)
+        return None
+    from detectors.video.inference import AlteredFaceVideoDetector
+
+    return AlteredFaceVideoDetector(folder, device)
+
+
 def create_app(
     settings: Settings | None = None,
     image_detector: ImageDetector | None = None,
     engine: Engine | None = None,
     text_detector: TextDetector | None = None,
+    video_detector: VideoDetector | None = None,
 ) -> FastAPI:
     """Build the application. Tests pass their own detector and engine."""
     settings = settings or get_settings()
@@ -101,6 +114,8 @@ def create_app(
     app.state.engine = engine or make_engine(settings.database_url)
     app.state.image_detector = image_detector or load_image_detector(settings, app.state.device)
     app.state.text_detector = text_detector or load_text_detector(settings, app.state.device)
+    app.state.video_detector = video_detector or load_video_detector(settings, app.state.device)
+    app.state.video_jobs = VideoJobs(app.state.engine, analyses.build_report)
     app.state.rate_limiter = RateLimiter(settings.detections_per_minute)
 
     app.add_middleware(RequestSizeLimitMiddleware, max_bytes=settings.max_request_bytes)
