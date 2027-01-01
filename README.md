@@ -33,7 +33,9 @@ The model is a ViT-Small trained on 15,351 faces from eight files of [OpenFake](
 
 It answers one question: *was the face in this video altered at some moment?* It looks at the largest face 12.5 times a second, and the most suspicious moment decides. The result has a timeline. Voices are not checked.
 
-One ViT-Small was trained in three steps: on self-blended faces made from 6,291 real photos, on lip-sync fakes from [LAV-DF](https://huggingface.co/datasets/ControlNet/LAV-DF) (1,800 source videos), and on face swaps from [DeepFakeFace](https://huggingface.co/datasets/OpenRL/DeepFakeFace) (8,827 swapped and 8,827 real faces).
+Two models work together. A frame model judges each face by itself, and a temporal model compares it with the other moments of the video. Either one can raise the alarm. "No signs of altering" needs both.
+
+The frame model is a ViT-Small trained in three steps: on self-blended faces made from 6,291 real photos, on lip-sync fakes from [LAV-DF](https://huggingface.co/datasets/ControlNet/LAV-DF) (1,800 source videos), and on face swaps from [DeepFakeFace](https://huggingface.co/datasets/OpenRL/DeepFakeFace) (8,827 swapped and 8,827 real faces).
 
 **Lip-sync videos: 2,389 LAV-DF test clips**
 
@@ -41,7 +43,19 @@ One ViT-Small was trained in three steps: on self-blended faces made from 6,291 
 |---|---|---|---|---|
 | Self-blended faces only | 0.571 (0.560 to 0.580) | 0.0% | not measured | 0.2% |
 | + LAV-DF | 0.899 (0.887 to 0.912) | 28.3% | 4.9% | 0.5% |
-| + LAV-DF + face swaps (**used**) | 0.901 (0.890 to 0.915) | 36.1% | 4.9% | 1.2% |
+| + LAV-DF + face swaps (the frame model) | 0.901 (0.890 to 0.915) | 36.1% | 4.9% | 1.2% |
+| Frame model + temporal model (**used**) | **0.941** (0.930 to 0.951) | **61.4%** | 3.3% | 1.0% |
+
+**Does the temporal model really use time?** It is a small GRU that reads the frozen frame model's features. It was trained on 1,500 further LAV-DF groups that the frame model never saw. Three random starts, same test clips, whole-video ROC-AUC:
+
+| Model | Right order | Shuffled frames | Backwards |
+|---|---|---|---|
+| Control: same data, one frame at a time | 0.905 to 0.915 | the same | the same |
+| GRU | 0.953 to 0.956 | 0.941 to 0.942 | 0.947 to 0.955 |
+
+- **Yes, but only partly.** Shuffling costs 0.012 to 0.015, and every 95% interval excludes zero. About two thirds of its gain over the control survives shuffling, so most of it comes from comparing a face with the rest of the video, not from movement.
+- **A shortcut was found and reduced.** LAV-DF pastes short altered pieces into real clips. The first version relied partly on the cuts and flagged 6 to 8% of real 30-second videos with ordinary cuts (dev clips). Training with moved and joined real pieces lowered this to 2 to 4%, and separate limits for longer videos to about 1%.
+- **It does not replace the frame model.** Alone, the GRU scored 0.85 to 0.88 on DeepGuard swaps shown as still videos, against 0.96 for the frame model. Together they keep 0.955.
 
 **Face-swapped photos: 5,334 pairs from [DeepGuard](https://huggingface.co/datasets/Sowaiba01/Deepfake), never used for training or tuning**
 
@@ -52,12 +66,13 @@ One ViT-Small was trained in three steps: on self-blended faces made from 6,291 
 
 On DeepFakeFace's own validation people the accuracy is 97.3%. The limit was chosen there, so that number is flattering.
 
-- **Face swaps were tested in photos only.** There is no result for face-swap videos. Training and test swaps were both made with InsightFace, so other tools are untested too.
+- **Face swaps were tested in photos only.** There is no result for face-swap videos. The 87.2% uses a limit meant for photos. At the stricter limit for videos, only 17% of DeepGuard swaps shown as still videos were flagged, and 28% got "no signs". Training and test swaps were both made with InsightFace, so other tools are untested too.
 - **Accuracy assumes half of all pictures are fake.** Where fakes are rare, a larger share of the alarms is wrong.
-- **Most lip-sync fakes end as "can't tell".** Edits last about 0.6 seconds, and only the mouth changes.
+- **A third of the lip-sync fakes end as "can't tell".** Edits last about 0.6 seconds, and only the mouth changes.
 - **Self-made fakes did not transfer.** The first model scored 0.994 on its own kind of fake and 0.571 on real lip-sync fakes.
 - **A shortcut was found and reduced.** LAV-DF's fakes were encoded a second time. A first version told untouched moments of fake videos from real videos with a ROC-AUC of 0.77, where 0.5 is ideal. Training only against other re-encoded clips lowered this to 0.61. Within one video, altered and untouched moments are told apart with 0.920.
-- **Longer videos give more false alarms**, because they have more moments. On imitated real videos, 1.1% of 10-second, 3.5% of 30-second and 8.6% of 60-second ones were flagged, even with limits adjusted to the length. Videos over 30 seconds are therefore refused.
+- **Longer videos give more false alarms**, because they have more moments. With the frame model alone, 8.6% of imitated 60-second real videos were flagged, even with limits adjusted to the length. Both models together flag 2.9% of 10-second, 1.0% of 20-second and 0.8% of 30-second ones. Videos over 30 seconds are therefore refused.
+- **Repeated use of the test clips:** several versions were compared on them, so small differences mean little. The frame model comes from one training seed, the temporal model from three.
 - **LAV-DF splits:** the speakers' identities are not in the metadata, so a speaker may occur in both training and test clips.
 - **Single run:** results come from one training seed. Fairness has not been measured.
 
@@ -212,6 +227,10 @@ uv run python -m detectors.video.train_lavdf configs/image_face_resaved_vit_smal
 uv run python -m detectors.video.train_lavdf configs/video_face_vit_small.yaml
 uv run python -m detectors.video.evaluate_lavdf video_face_vit_small
 uv run python -m detectors.video.evaluate_swaps video_face_vit_small
+uv run python -m detectors.video.train_temporal configs/video_temporal_no_joins.yaml --dev-only
+uv run python -m detectors.video.train_temporal configs/video_temporal_no_joins.yaml --reuse
+uv run python -m detectors.video.check_temporal configs/video_temporal_no_joins.yaml gru test
+uv run python -m detectors.video.evaluate_combined configs/video_temporal_no_joins.yaml
 ```
 
 ## Reproducing the whole-image model

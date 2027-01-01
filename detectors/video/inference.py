@@ -8,6 +8,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 import torch
+from safetensors.torch import load_file
 
 from data.extract_lav_df import RATE, SIDE, ZOOM
 from detectors.base import Detection
@@ -16,14 +17,15 @@ from detectors.video.alignment import CROP, LandmarkFinder, align
 from detectors.video.evaluate_lavdf import COMBINE
 from detectors.video.frames import VideoError, sample_frames
 from detectors.video.lavdf import NATURAL
+from detectors.video.temporal import TemporalHead, combine
 
 MIN_FACE_SIDE = 64
 MIN_FACES = 12  # about one second with a visible face
 BATCH = 64
 LIMITATIONS = [
     "This is an estimate, not proof that a video is real or fake.",
-    "It was tested on videos whose lip movements were altered. How well it finds face swaps has "
-    "not been measured.",
+    "It was tested on videos in which the lips were altered for a short time. It has not been "
+    "tested on face-swap videos, and a face that is altered all the time is easier to miss.",
     "Only the picture is checked. A faked voice is not detected.",
     "Only the largest face in each frame is checked.",
     "Videos in which AI made the whole person or scene are not covered.",
@@ -52,11 +54,19 @@ class AlteredFaceVideoDetector:
         )
         self.low = calibration["authentic_logit_threshold"]
         self.step, self.combine = calibration["step"], COMBINE[calibration["combine"]]
-        with (folder / "model.safetensors").open("rb") as file:
-            digest = hashlib.file_digest(file, "sha256").hexdigest()
+        # With a temporal model, the folder holds only that and names its frame model.
+        self.parts = calibration.get("parts")
+        self.frame_low = calibration.get("authentic_frame_limit", np.inf)
+        frame_folder = folder.parent / calibration.get("frame_model", folder.name)
+        files, self.head = [frame_folder / "model.safetensors"], None
+        if self.parts:
+            files.append(folder / "temporal.safetensors")
+            self.head = TemporalHead("gru", calibration["width"]).to(device).eval()
+            self.head.load_state_dict(load_file(files[-1]))
+        digest = hashlib.sha256(b"".join(f.read_bytes() for f in files)).hexdigest()
         self.version = f"{folder.name}-{digest[:8]}"
         self.device = device
-        self.model = load_model(folder, device)
+        self.model = load_model(frame_folder, device)
         self.finder = LandmarkFinder(folder.parent)
         self.lock = threading.Lock()
 
@@ -70,7 +80,8 @@ class AlteredFaceVideoDetector:
     def probability(self, logit: float) -> float:
         return float(1 / (1 + np.exp(-(logit - self.bias) / self.temperature)))
 
-    def score(self, crops: list[np.ndarray]) -> list[float]:
+    def score(self, crops: list[np.ndarray]) -> np.ndarray:
+        """Features and logit of each crop, side by side."""
         batch = torch.from_numpy(np.stack(crops)).permute(0, 3, 1, 2).to(self.device)
         cuda = self.device.type == "cuda"
         with (
@@ -78,10 +89,25 @@ class AlteredFaceVideoDetector:
             torch.inference_mode(),
             torch.autocast(self.device.type, torch.bfloat16, enabled=cuda),
         ):
-            return self.model(batch).float().cpu().tolist()
+            backbone = self.model.backbone
+            images = (batch.float() - self.model.mean) / self.model.std
+            features = backbone.forward_head(backbone.forward_features(images), pre_logits=True)
+            logits = backbone.get_classifier()(features)
+            return torch.cat([features, logits], 1).float().cpu().numpy()
+
+    def in_context(self, scored: np.ndarray) -> np.ndarray:
+        """Judge each frame together with the frames around it."""
+        frame = scored[:, -1]
+        if self.head is None:
+            return frame
+        x = torch.from_numpy(scored).to(self.device)[None]
+        mask = torch.ones(x.shape[:2], dtype=torch.bool, device=self.device)
+        with self.lock, torch.inference_mode():
+            temporal = self.head(x, mask)[0].float().cpu().numpy()
+        return combine(frame, temporal, self.parts)
 
     def detect(self, path: Path) -> Detection:
-        times, crops, logits, last = [], [], [], 0.0
+        times, crops, scored, last = [], [], [], 0.0
         small = 0
         for time, frame in sample_frames(path, RATE / self.step):
             last = time
@@ -94,10 +120,11 @@ class AlteredFaceVideoDetector:
             times.append(time)
             crops.append(model_crop(frame, faces[0][1]))
             if len(crops) == BATCH:
-                logits += self.score(crops)
+                scored.append(self.score(crops))
                 crops = []
         if crops:
-            logits += self.score(crops)
+            scored.append(self.score(crops))
+        logits = self.in_context(np.concatenate(scored)) if scored else np.empty(0)
         seen = len(times)
         explanation = {
             "seconds": round(last, 2),
@@ -125,7 +152,9 @@ class AlteredFaceVideoDetector:
             return result(
                 probability=None, band="inconclusive", uncertainty="high", reasons=[reason]
             )
-        logit = float(self.combine(np.array(logits)))
+        logit = float(self.combine(logits))
+        if max(s[:, -1].max() for s in scored) >= self.frame_low:
+            logit = max(logit, self.low)  # not calm enough for "no signs of altering"
         band = "inconclusive"
         high = self.limit(last)
         if logit > high:

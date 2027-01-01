@@ -25,8 +25,10 @@ from detectors.video.frames import VideoError, sample_frames
 
 RATE = 12.5  # every second frame
 SIDE, ZOOM = 256, 0.9  # a little wider than the model's crop, so that training can move it
-GROUPS = {"train": 1800, "dev": 400, "test": 600}
-SHARDS = {"train": 12, "dev": 4, "test": 8}
+# "head" holds further training groups that the frame model never saw. The temporal model learns
+# from these, because features of clips the frame model was trained on look too good.
+GROUPS = {"train": 1800, "dev": 400, "test": 600, "head": 1500}
+SHARDS = {"train": 12, "dev": 4, "test": 8, "head": 20}
 
 
 def kind(row: dict) -> str:
@@ -42,16 +44,18 @@ def choose(metadata: list[dict], split: str) -> list[dict]:
     """
     groups: dict[str, dict[str, list[dict]]] = {}
     for row in metadata:
-        if row["split"] == split:
+        if row["split"] == ("train" if split == "head" else split):
             group = row["original"] or row["file"]
             groups.setdefault(group, {}).setdefault(kind(row), []).append(row)
     order = sorted(groups, key=lambda g: number("lav-df", g))
     chosen = []
-    for group in [g for g in order if "real" in groups[g] and "video" in groups[g]][
-        : GROUPS[split]
-    ]:
+    skip = GROUPS["train"] if split == "head" else 0
+    usable = [g for g in order if "real" in groups[g] and "video" in groups[g]]
+    for group in usable[skip : skip + GROUPS[split]]:
         pick = number("variant", group)
         wanted = ["real", "video", "video_and_audio", "audio"]
+        if split == "head":  # only clips that were saved again, see train_lavdf.py
+            wanted = ["video", "video_and_audio", "audio"]
         if split == "train":
             wanted = ["real", ("video", "video_and_audio", "audio")[pick % 3]]
             if wanted[1] == "audio":
@@ -149,7 +153,7 @@ def main() -> None:
     metadata = json.loads((root / "metadata.min.json").read_text(encoding="utf-8"))
     places = index_archive(root / "LAV-DF.tar")
     jobs = []
-    for split in ("dev", "test", "train"):
+    for split in ("dev", "test", "train", "head"):
         clips = choose(metadata, split)
         for clip in clips:
             clip["offset"], clip["size"] = places[clip["file"]]

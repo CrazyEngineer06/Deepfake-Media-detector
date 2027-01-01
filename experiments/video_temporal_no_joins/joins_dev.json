@@ -1,0 +1,105 @@
+{
+  "pieces": 734,
+  "median_frames_in_a_piece": 7.0,
+  "frame_model": {
+    "inside_only": 0.9564,
+    "real_30_s_flagged": 0.0117,
+    "moments": {
+      "altered_vs_real_clips": 0.957,
+      "altered_vs_other_moments_of_the_same_clips": 0.9247,
+      "altered_vs_audio_only_clips": 0.9261,
+      "control_untouched_moments_vs_real_clips": 0.6124,
+      "control_audio_only_clips_vs_real_clips": 0.6096
+    }
+  },
+  "frame_only_0": {
+    "inside_with_surroundings": 0.9654,
+    "inside_only": 0.9654,
+    "real_30_s_flagged_cuts_hidden": 0.0183,
+    "real_30_s_flagged": 0.0183,
+    "unaltered_clips_flagged": 0.0088,
+    "unaltered_clips_with_moved_piece_flagged": 0.0088,
+    "moments": {
+      "altered_vs_real_clips": 0.9651,
+      "altered_vs_other_moments_of_the_same_clips": 0.9325,
+      "altered_vs_audio_only_clips": 0.9336,
+      "control_untouched_moments_vs_real_clips": 0.6339,
+      "control_audio_only_clips_vs_real_clips": 0.6314
+    }
+  },
+  "frame_only_1": {
+    "inside_with_surroundings": 0.9677,
+    "inside_only": 0.9677,
+    "real_30_s_flagged_cuts_hidden": 0.0117,
+    "real_30_s_flagged": 0.0117,
+    "unaltered_clips_flagged": 0.0088,
+    "unaltered_clips_with_moved_piece_flagged": 0.0101,
+    "moments": {
+      "altered_vs_real_clips": 0.9674,
+      "altered_vs_other_moments_of_the_same_clips": 0.9327,
+      "altered_vs_audio_only_clips": 0.9339,
+      "control_untouched_moments_vs_real_clips": 0.6693,
+      "control_audio_only_clips_vs_real_clips": 0.6679
+    }
+  },
+  "frame_only_2": {
+    "inside_with_surroundings": 0.9642,
+    "inside_only": 0.9642,
+    "real_30_s_flagged_cuts_hidden": 0.005,
+    "real_30_s_flagged": 0.005,
+    "unaltered_clips_flagged": 0.0088,
+    "unaltered_clips_with_moved_piece_flagged": 0.0088,
+    "moments": {
+      "altered_vs_real_clips": 0.9634,
+      "altered_vs_other_moments_of_the_same_clips": 0.9293,
+      "altered_vs_audio_only_clips": 0.9306,
+      "control_untouched_moments_vs_real_clips": 0.6485,
+      "control_audio_only_clips_vs_real_clips": 0.6481
+    }
+  },
+  "gru_0": {
+    "inside_with_surroundings": 0.9915,
+    "inside_only": 0.9616,
+    "real_30_s_flagged_cuts_hidden": 0.0167,
+    "real_30_s_flagged": 0.0283,
+    "unaltered_clips_flagged": 0.0088,
+    "unaltered_clips_with_moved_piece_flagged": 0.0164,
+    "moments": {
+      "altered_vs_real_clips": 0.992,
+      "altered_vs_other_moments_of_the_same_clips": 0.9829,
+      "altered_vs_audio_only_clips": 0.9872,
+      "control_untouched_moments_vs_real_clips": 0.5635,
+      "control_audio_only_clips_vs_real_clips": 0.5208
+    }
+  },
+  "gru_1": {
+    "inside_with_surroundings": 0.9924,
+    "inside_only": 0.9651,
+    "real_30_s_flagged_cuts_hidden": 0.0283,
+    "real_30_s_flagged": 0.04,
+    "unaltered_clips_flagged": 0.0088,
+    "unaltered_clips_with_moved_piece_flagged": 0.0113,
+    "moments": {
+      "altered_vs_real_clips": 0.992,
+      "altered_vs_other_moments_of_the_same_clips": 0.9835,
+      "altered_vs_audio_only_clips": 0.9882,
+      "control_untouched_moments_vs_real_clips": 0.5184,
+      "control_audio_only_clips_vs_real_clips": 0.4749
+    }
+  },
+  "gru_2": {
+    "inside_with_surroundings": 0.9917,
+    "inside_only": 0.9602,
+    "real_30_s_flagged_cuts_hidden": 0.02,
+    "real_30_s_flagged": 0.0233,
+    "unaltered_clips_flagged": 0.0088,
+    "unaltered_clips_with_moved_piece_flagged": 0.0101,
+    "moments": {
+      "altered_vs_real_clips": 0.9914,
+      "altered_vs_other_moments_of_the_same_clips": 0.9824,
+      "altered_vs_audio_only_clips": 0.9871,
+      "control_untouched_moments_vs_real_clips": 0.5434,
+      "control_audio_only_clips_vs_real_clips": 0.4973
+    }
+  }
+}

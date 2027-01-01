@@ -1,0 +1,11 @@
+name: video_temporal_no_joins
+frame_model: video_face_vit_small   # frozen, only its saved features are used
+kinds: [frame_only, gru]   # frame_only is the control without time
+hide_joins: true        # see hide_joins in detectors/video/train_temporal.py
+seeds: [0, 1, 2]
+width: 128
+frames: 128            # longest piece of a clip in training, about 10 seconds
+batch_size: 32
+epochs: 12
+lr: 1.0e-3
+weight_decay: 0.05

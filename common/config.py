@@ -28,7 +28,7 @@ class Settings(BaseSettings):
     text_model: str = "text_generated_distilroberta"
 
     max_video_bytes: int = Field(default=95 * 1024 * 1024, gt=0)
-    video_model: str = "video_face_vit_small"
+    video_model: str = "video_temporal_no_joins"
 
     db_host: str = "127.0.0.1"
     db_port: int = 5432

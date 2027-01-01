@@ -1,0 +1,10 @@
+name: video_temporal
+frame_model: video_face_vit_small   # frozen, only its saved features are used
+kinds: [frame_only, gru, transformer]   # frame_only is the control without time
+seeds: [0, 1, 2]
+width: 128
+frames: 128            # longest piece of a clip in training, about 10 seconds
+batch_size: 32
+epochs: 12
+lr: 1.0e-3
+weight_decay: 0.05
