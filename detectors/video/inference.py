@@ -24,8 +24,8 @@ MIN_FACES = 12  # about one second with a visible face
 BATCH = 64
 LIMITATIONS = [
     "This is an estimate, not proof that a video is real or fake.",
-    "It was tested on videos in which the lips were altered for a short time. It has not been "
-    "tested on face-swap videos, and a face that is altered all the time is easier to miss.",
+    "It works best when the lips were altered for a short time. It misses most face-swap videos: "
+    "in a test it flagged 11% and found no signs in 31%.",
     "Only the picture is checked. A faked voice is not detected.",
     "Only the largest face in each frame is checked.",
     "Videos in which AI made the whole person or scene are not covered.",

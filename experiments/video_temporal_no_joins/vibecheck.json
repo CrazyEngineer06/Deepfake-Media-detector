@@ -1,0 +1,137 @@
+{
+  "model": "video_temporal_no_joins-73d47b9b",
+  "results": {
+    "dreamidv": {
+      "clips": 40,
+      "likely_manipulated": 0.025,
+      "inconclusive": 0.775,
+      "likely_authentic": 0.2,
+      "flagged_ci95": [
+        0.004,
+        0.129
+      ],
+      "median_probability": 0.437
+    },
+    "all face_swap_video": {
+      "clips": 220,
+      "likely_manipulated": 0.114,
+      "inconclusive": 0.573,
+      "likely_authentic": 0.314,
+      "flagged_ci95": [
+        0.078,
+        0.162
+      ],
+      "median_probability": 0.376
+    },
+    "bfs_video": {
+      "clips": 40,
+      "likely_manipulated": 0.075,
+      "inconclusive": 0.6,
+      "likely_authentic": 0.325,
+      "flagged_ci95": [
+        0.026,
+        0.199
+      ],
+      "median_probability": 0.516
+    },
+    "ff_inswapper": {
+      "clips": 40,
+      "likely_manipulated": 0.125,
+      "inconclusive": 0.65,
+      "likely_authentic": 0.225,
+      "flagged_ci95": [
+        0.055,
+        0.261
+      ],
+      "median_probability": 0.379
+    },
+    "ff_hyperswap": {
+      "clips": 40,
+      "likely_manipulated": 0.0,
+      "inconclusive": 0.375,
+      "likely_authentic": 0.625,
+      "flagged_ci95": [
+        0.0,
+        0.088
+      ],
+      "median_probability": 0.058
+    },
+    "ff_alphaface": {
+      "clips": 30,
+      "likely_manipulated": 0.333,
+      "inconclusive": 0.467,
+      "likely_authentic": 0.2,
+      "flagged_ci95": [
+        0.192,
+        0.512
+      ],
+      "median_probability": 0.74
+    },
+    "ff_simswap": {
+      "clips": 30,
+      "likely_manipulated": 0.2,
+      "inconclusive": 0.533,
+      "likely_authentic": 0.267,
+      "flagged_ci95": [
+        0.095,
+        0.373
+      ],
+      "median_probability": 0.666
+    },
+    "liveportrait": {
+      "clips": 40,
+      "likely_manipulated": 0.175,
+      "inconclusive": 0.375,
+      "likely_authentic": 0.45,
+      "flagged_ci95": [
+        0.087,
+        0.32
+      ],
+      "median_probability": 0.264
+    },
+    "all reenactment": {
+      "clips": 40,
+      "likely_manipulated": 0.175,
+      "inconclusive": 0.375,
+      "likely_authentic": 0.45,
+      "flagged_ci95": [
+        0.087,
+        0.32
+      ],
+      "median_probability": 0.264
+    },
+    "xdub": {
+      "clips": 40,
+      "likely_manipulated": 0.1,
+      "inconclusive": 0.475,
+      "likely_authentic": 0.425,
+      "flagged_ci95": [
+        0.04,
+        0.231
+      ],
+      "median_probability": 0.53
+    },
+    "all lip_sync": {
+      "clips": 80,
+      "likely_manipulated": 0.05,
+      "inconclusive": 0.388,
+      "likely_authentic": 0.562,
+      "flagged_ci95": [
+        0.02,
+        0.122
+      ],
+      "median_probability": 0.052
+    },
+    "infinitetalk": {
+      "clips": 40,
+      "likely_manipulated": 0.0,
+      "inconclusive": 0.3,
+      "likely_authentic": 0.7,
+      "flagged_ci95": [
+        0.0,
+        0.088
+      ],
+      "median_probability": 0.019
+    }
+  }
+}

@@ -383,7 +383,8 @@ If no face is found, return `inconclusive` with the reason rather than a confide
 - At the owner's request, face swaps were added to the training (DeepFakeFace, open licence) and tested on a different dataset (DeepGuard): **87.2% accuracy**, 78.6% of swaps caught, 4.1% of real faces wrongly flagged. These are photos made with one swapping tool. Face-swap video is still unmeasured.
 - OpenCV reads the videos, so FFmpeg did not have to be installed. The chosen rate is 12.5 frames per second, and the limit is 30 seconds because longer videos gave too many false alarms.
 - **Temporal model, 2 January 2027:** kept. It beats the frame model (0.953 to 0.956 against 0.901) and a control that sees one frame at a time (0.905 to 0.915), and it drops to 0.941 when the frames are shuffled. Most of its gain comes from comparing moments, not from their order. It uses every second frame, not consecutive ones. Used together with the frame model: 0.941, 61% of altered videos flagged at 1.0% false alarms.
-- **Open:** mouth crops, compression tests, three seeds, and a face-swap video test.
+- **Face-swap videos, 2 January 2027:** tested on 220 clips from six tools in VIBECHECK (340 clips in all). Only 11% were flagged and 31% got "no signs". The detector does not generalise to these fakes. VIBECHECK stays a test set: nothing may be tuned on these 340 clips.
+- **Open:** better generalisation to face-swap videos, mouth crops, compression tests, and three seeds for the frame model.
 
 ### Phase 5: Scoring and explainability
 

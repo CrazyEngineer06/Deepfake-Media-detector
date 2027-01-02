@@ -66,7 +66,24 @@ The frame model is a ViT-Small trained in three steps: on self-blended faces mad
 
 On DeepFakeFace's own validation people the accuracy is 97.3%. The limit was chosen there, so that number is flattering.
 
-- **Face swaps were tested in photos only.** There is no result for face-swap videos. The 87.2% uses a limit meant for photos. At the stricter limit for videos, only 17% of DeepGuard swaps shown as still videos were flagged, and 28% got "no signs". Training and test swaps were both made with InsightFace, so other tools are untested too.
+**Videos from other tools: 340 clips from [VIBECHECK](https://huggingface.co/datasets/nask-deepfakes/VIBECHECK), never used for training or tuning**
+
+| Kind of fake | Clips | Flagged (95% interval) | Can't tell | "No signs" (wrong) |
+|---|---|---|---|---|
+| **Face swap, all six tools** | 220 | **11.4%** (7.8 to 16.2) | 57.3% | 31.4% |
+| AlphaFace | 30 | 33.3% | 46.7% | 20.0% |
+| SimSwap | 30 | 20.0% | 53.3% | 26.7% |
+| inswapper | 40 | 12.5% | 65.0% | 22.5% |
+| BFS-Video | 40 | 7.5% | 60.0% | 32.5% |
+| DreamID-V | 40 | 2.5% | 77.5% | 20.0% |
+| hyperswap | 40 | 0.0% | 37.5% | 62.5% |
+| Face animation (LivePortrait) | 40 | 17.5% | 37.5% | 45.0% |
+| Lip-sync, whole video (X-Dub, InfiniteTalk) | 80 | 5.0% | 38.8% | 56.3% |
+
+The dataset has only fakes, so it gives no accuracy and no false alarm rate. Its clips and frames are not published here. Dataset: A. Kordas, A. Martinek, E. Bartuzi-Trokielewicz, *VIBECHECK: A Synthetic Visual Dataset for Identity Verification and eKYC Procedures*, WWW Companion 2027.
+
+- **It does not generalise to unfamiliar video fakes.** It works on LAV-DF's short lip edits, but misses most face-swap videos and even lip-sync from newer tools, where the whole video is generated.
+- **The photo result does not carry over to video.** The 87.2% uses a limit meant for photos. At the stricter limit for videos, only 17% of DeepGuard swaps shown as still videos were flagged, and 28% got "no signs". Training and test swaps were both made with InsightFace, so other tools are untested too.
 - **Accuracy assumes half of all pictures are fake.** Where fakes are rare, a larger share of the alarms is wrong.
 - **A third of the lip-sync fakes end as "can't tell".** Edits last about 0.6 seconds, and only the mouth changes.
 - **Self-made fakes did not transfer.** The first model scored 0.994 on its own kind of fake and 0.571 on real lip-sync fakes.
@@ -231,6 +248,8 @@ uv run python -m detectors.video.train_temporal configs/video_temporal_no_joins.
 uv run python -m detectors.video.train_temporal configs/video_temporal_no_joins.yaml --reuse
 uv run python -m detectors.video.check_temporal configs/video_temporal_no_joins.yaml gru test
 uv run python -m detectors.video.evaluate_combined configs/video_temporal_no_joins.yaml
+uv run python -m data.download_vibecheck   # needs accepted license and two listing files, see data/cards/vibecheck.md
+uv run python -m detectors.video.evaluate_vibecheck
 ```
 
 ## Reproducing the whole-image model
